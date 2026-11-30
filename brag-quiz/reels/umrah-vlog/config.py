@@ -23,7 +23,7 @@ PANELS = [
      "law samaḥt, ayna …?"),
     (("0140", 8.1), ("0140", 9.84), "THE MARKET", [("لَوْ سَمَحْتَ", "excuse me", ("0140", 8.28)), ("أَيْنَ", "where is", ("0140", 8.94)), ("السُّوقُ؟", "the market?", ("0140", 9.26))],
      "“Excuse me, where's the market?” · law samaḥt, ayna s-sūq?"),
-    (("0141", 3.8), ("0141", 8.28), "THE NEAREST TOILET", [("لَوْ سَمَحْتَ", "excuse me", ("0141", 3.94)), ("أَيْنَ", "where is", ("0141", 5.2)), ("أَقْرَبُ", "the nearest", ("0141", 5.36)), ("حَمّامٍ؟", "toilet?", ("0141", 5.98))],
+    (("0141", 3.8), ("0141", 8.28), "THE NEAREST TOILET", [("لَوْ سَمَحْتَ", "excuse me", ("0141", 3.94)), ("أَيْنَ", "where is", ("0141", 5.2)), ("أَقْرَبُ", "the nearest", ("0141", 5.36)), ("حَمّامٍ؟", "toilet?", ("0141", 6.1))],
      "“Where's the nearest toilet?” · ayna aqrab ḥammām?"),
     (("0141", 9.6), ("0141", 14.16), "THE NEAREST RESTAURANT", [("أَيْنَ", "where is", ("0141", 9.82)), ("أَقْرَبُ", "the nearest", ("0141", 9.96)), ("مَطْعَمٍ؟", "restaurant?", ("0141", 10.46))],
      "“Where's the nearest restaurant?” · ayna aqrab maṭʿam?"),

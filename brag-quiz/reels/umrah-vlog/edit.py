@@ -50,6 +50,15 @@ for clip, a, b, kind in SPANS:
     for k in range(k0, k1):
         if ws[k + 1]["s"] - ws[k]["e"] > 0.8: segs.append((clip, round(t, 3), round(ws[k]["e"] + 0.3, 3))); t = ws[k + 1]["s"] - 0.12
     segs.append((clip, round(t, 3), round(s1, 3)))
+# Words taken out inside a line (owner, 30 Nov 2026): the "al" of "ayna aqrab al-ḥammām" (the course teaches أَقْرَبُ حَمّامٍ):
+# between the quiet dips after "aqrab" (5.84) and before "ḥammām" (6.08).
+REMOVE = [("0141", 5.84, 6.08)]
+for clip, x0, x1 in REMOVE:
+    out = []
+    for c, a, b in segs:
+        if c == clip and a < x0 and x1 < b: out += [(c, a, x0), (c, x1, b)]
+        else: out.append((c, a, b))
+    segs = out
 parts = []
 for k, (clip, a, b) in enumerate(segs):
     out = os.path.abspath(os.path.join(W, f"seg{k:02d}.mov")); parts.append(out)
