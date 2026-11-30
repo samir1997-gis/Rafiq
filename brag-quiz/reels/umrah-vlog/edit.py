@@ -18,13 +18,16 @@ VLOG = [
 ]
 PHRASES = [
     ("0139", 27.5, 31.25, "talk"),  # I want to give you some key phrases that you will need if you're coming to Medina,
-    ("0139", 33.35, 35.45, "talk"), # a lot of people here don't actually speak English,
+    ("0139", 33.3, 35.6, "raw"),    # (by ear: speech ends 35.58, "like" starts 35.72) a lot of people here don't actually speak English.
     ("0139", 42.3, 45.7, "talk"),   # The first one is bikam, which is asking how much.
-    ("0139", 47.0, 54.6, "talk"),   # So for example, if you want to ask how much is it to the hotel, to your taxi, you can say: bikam ila l-funduq.
+    ("0145", 62.05, 68.5, "talk"),  # Or if you want your taxi driver to take you somewhere, you say: bikam ila funduq Hilton. (better than 0139's)
+    ("0145", 39.42, 46.85, "raw"),  # (by ear: "because" starts at 47.02) If you're able to say this to the shopkeepers or the taxi drivers, you won't get the tourist prices, you'll get the local prices.
     ("0140", 0.0, 12.0, "talk"),    # And if you want to ask where something is: law samaḥt, ayna … So if you're looking for a shopping mall: law samaḥt, ayna s-sūq.
-    ("0141", 0.0, 14.6, "talk"),    # Where's the nearest something: ayna aqrab al-ḥammām? … ayna aqrab maṭʿam?
+    ("0141", 0.0, 14.6, "talk"),    # Where's the nearest something: ayna aqrab ḥammām? … ayna aqrab maṭʿam?
+    ("0145", 0.0, 4.95, "talk"),    # And the last sentence that will really help you is asking someone what time is something:
+    ("0145", 12.1, 14.66, "raw"),   # you can say: matā ṣalāt al-maghrib? (his third go; the words file has no Arabic, so the edges are by ear)
 ]
-END = [("0134", 3.0, 6.0, "broll")]  # the sunrise over the courtyard, under the end card
+END = [("0143", 20.0, 23.5, "broll")]  # the umbrellas open over the courtyard, under the end card
 SPANS = (VLOG + PHRASES + END) if CUT == "full" else (PHRASES + END)
 
 def energy(clip):
@@ -38,7 +41,7 @@ def energy(clip):
 # (Whisper's word ends are early), never into a neighbouring word, each edge moved to the quietest 10 ms within 0.1 s.
 os.makedirs(W, exist_ok=True); segs = []
 for clip, a, b, kind in SPANS:
-    if kind == "broll": segs.append((clip, a, b)); continue
+    if kind in ("broll", "raw"): segs.append((clip, a, b)); continue
     ws = json.load(open(f"{SRC}/c{clip}.words.json")); e = energy(clip)
     inn = [k for k, w in enumerate(ws) if w["s"] >= a - 0.05 and w["s"] <= b]
     k0, k1 = inn[0], inn[-1]
@@ -50,6 +53,7 @@ for clip, a, b, kind in SPANS:
     for k in range(k0, k1):
         if ws[k + 1]["s"] - ws[k]["e"] > 0.8: segs.append((clip, round(t, 3), round(ws[k]["e"] + 0.3, 3))); t = ws[k + 1]["s"] - 0.12
     segs.append((clip, round(t, 3), round(s1, 3)))
+# 0145 (the taxi line) begins with "Or": kept, it reads as "or, to a taxi driver".
 # Words taken out inside a line (owner, 30 Nov 2026): the "al" of "ayna aqrab al-ḥammām" (the course teaches أَقْرَبُ حَمّامٍ):
 # between the quiet dips after "aqrab" (5.84) and before "ḥammām" (6.08).
 REMOVE = [("0141", 5.84, 6.08)]
