@@ -19,7 +19,7 @@
 """
 import json, os, re, subprocess, sys, shutil
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-CHROME = "/opt/pw-browsers/chromium-1194/chrome-linux/chrome"; FPS = 30
+CHROME = next((p for p in ("/opt/pw-browsers/chromium-1194/chrome-linux/chrome", "/opt/pw-browsers/chromium") if os.path.exists(p)), None); FPS = 30
 W = sys.argv[1]; STEP = sys.argv[2]; os.makedirs(W, exist_ok=True); os.chdir(W)
 sh = lambda *a: subprocess.run(list(a), check=True)
 J = lambda f: json.load(open(f)); P = lambda f, o: json.dump(o, open(f, "w"), ensure_ascii=False, indent=1)
