@@ -20,22 +20,24 @@ VLOG = [
     ("0139", 0.0, 22.3, "keep"),    # 06:30 It's really chilly out here… double layered… you can really feel the peace… it's very quiet.  (out: "anyway, so")
 ]
 PHRASES = [
-    ("0139", 27.5, 54.6, "keep"),   #       I want to give you some key phrases… The first one is bikam… you can say bikam ila l-funduq.
-    ("0140", 0.0, 12.0, "keep"),    # 06:32 where something is: law samaḥt, ayna … / the market: law samaḥt, ayna s-sūq.
-    ("0141", 0.0, 14.6, "keep"),    # 06:33 the nearest: ayna aqrab ḥammām? … ayna aqrab maṭʿam?   (his "al" out: below)
+    ("0139", 27.5, 35.56, "raw"),   #       I want to give you some key phrases… a lot of people here don't actually speak English.
+                                    #       (out, owner 1 Dec: "The first one is bikam… bikam ila l-funduq": bikam comes last, with the tip)
+    ("0140", 0.0, 12.0, "keep"),    # 06:32 1 where something is: law samaḥt, ayna … / the market: law samaḥt, ayna s-sūq.
+    ("0141", 0.0, 14.6, "keep"),    # 06:33 2, 3 the nearest: ayna aqrab ḥammām? … ayna aqrab maṭʿam?   (his "al" out: below)
 ]
 UMBRELLAS = [("0142", 1.0, 10.8, "keep")]   # 06:34 As you can see, we've just caught the umbrellas opening… oh, they've just stopped.
 LAST = [
-    ("0145", 0.0, 4.85, "keep"),    # 06:38 And the last sentence that will really help you is asking someone what time is something,
+    ("0145", 2.45, 4.85, "keep"),   # 06:38 4 asking someone what time is something,  (out: "And the last sentence that will really help you is": bikam is last now)
     ("0145", 12.1, 14.66, "raw"),   #       you can say: matā ṣalāt al-maghrib?  (his third go; the first two and "or something like that" out)
-    ("0145", 20.17, 21.48, "raw"),  #       And the last one will really help you  (out: "this one can help you stop…", "the third one…" restarts)
-    ("0145", 35.8, 62.0, "raw"),    #       prevent getting the tourist prices… you'll get the local prices because… and that's how much is something.
-                                    #       When you're going to the shop… law samaḥt, bikam ath-thawb? How much is the thobe?
-    ("0145", 69.7, 86.05, "raw"),   #       And as soon as you say that, they think you speak Arabic… Believe me… So remember that.
-]                                   #       (out: "bikam ila funduq Hilton": the hotel line is already in 0139)
+    ("0145", 20.17, 21.48, "raw"),  #       5 And the last one will really help you  (out: "this one can help you stop…", "the third one…" restarts)
+    ("0145", 35.8, 86.05, "raw"),   #       prevent getting the tourist prices… local prices… how much is something… the thobe… bikam ila funduq Hilton…
+]                                   #       they think you speak Arabic… Believe me… So remember that.
 SPANS = VLOG + PHRASES + UMBRELLAS + LAST if CUT == "full" else PHRASES + LAST
-HOOK = "A morning in Madinah + the Arabic you'll need" if CUT == "full" else "5 Arabic phrases you'll NEED in Madinah"   # TypeSafe, tools/typesafe-exp/madinah_vlog_hook.py
+HOOK = ("A MORNING IN MADINAH + THE ARABIC YOU'LL {\\c&H0000D4FF&}NEED" if CUT == "full" else
+        "5 ARABIC PHRASES YOU'LL {\\c&H0000D4FF&}NEED{\\c&H00FFFFFF&} IN MADINAH")
+HOOK2 = "THE LAST ONE WILL HELP YOU AVOID GETTING SCAMMED"     # owner, 1 Dec   # TypeSafe, tools/typesafe-exp/madinah_vlog_hook.py
 REMOVE = [("0141", 5.84, 6.08)]     # the "al" of "aqrab al-ḥammām": the course teaches أَقْرَبُ حَمّامٍ (owner asked for it out)
+# the Arabic captions in Noto Naskh Arabic (fonts/): the web subsets of Plex and Amiri lack the joined لا, so صَلاةُ showed a box
 # B-roll over his voice: (clip he's talking in, from, to, b-roll clip, its start)
 OVER = [
     ("0139", 2.0, 6.4, "0134", 2.0),    # "you'll see loads of people wearing coats and jumpers": the courtyard at first light
@@ -52,6 +54,7 @@ ARABIC = [
     ("0141", 9.2, 11.4, "أَيْنَ أَقْرَبُ مَطْعَمٍ؟", "Where's the nearest restaurant?"),
     ("0145", 12.85, 14.66, "مَتى صَلاةُ الْمَغْرِبِ؟", "What time is Maghrib?"),
     ("0145", 58.6, 60.2, "لَوْ سَمَحْتَ، بِكَمِ الثَّوْبُ؟", "Excuse me, how much is the thobe?"),
+    ("0145", 66.3, 68.9, "بِكَمْ إِلى فُنْدُقِ هِيلْتون؟", "How much to the Hilton hotel?"),
 ]
 FIX = {"Medina": "Madinah", "Mecca": "Makkah", "al": "", "-Nabawi.": "an-Nabawi.", "Saleh": "salah", "Salah": "salah", "Fajr,": "Fajr", "foam": "thobe",
        "umbrella's": "umbrellas", "become": "bikam", "Bikam": "bikam", "overthrow": "overcoat"}
@@ -77,43 +80,50 @@ for clip, x0, x1 in REMOVE:
         out += [(c, a, x0, k), (c, x1, b, k)] if c == clip and a < x0 and x1 < b else [(c, a, b, k)]
     segs = out
 
-# captions: his words, a few at a time, mapped onto the cut; the Arabic lines in their place
-caps, T = [], 0.0
+# captions (owner, 1 Dec: "a popping colour like yellow… make the font more interesting"): a heavy font, capitals, three or four words
+# at a time, the word being said turns yellow; the Arabic in yellow with its English under it
+groups, arabic, T = [], [], 0.0
 for c, a, b, k in segs:
-    if True:
-        ws = json.load(open(f"{SRC}/c{c}.words.json"))
-        ar = [x for x in ARABIC if x[0] == c]
-        for x in ar:
-            s0, s1 = max(a, x[1]), min(b, x[2])
-            if s1 - s0 > 0.3: caps.append([T + s0 - a, T + s1 - a + 0.25, x[3], x[4]])
-        cur = []
-        for w in ws:
-            if not (a <= (w["s"] + w["e"]) / 2 <= b) or any(x[1] - 0.1 <= w["s"] <= x[2] for x in ar): 
-                if cur: caps.append([T + cur[0]["s"] - a, T + cur[-1]["e"] - a + 0.15, " ".join(v["w"] for v in cur), None]); cur = []
-                continue
-            v = dict(w); v["w"] = FIX.get(w["w"], w["w"])
-            if not v["w"]: continue
-            cur.append(v)
-            if len(cur) >= 4 or v["w"][-1] in ".,?!":
-                caps.append([T + cur[0]["s"] - a, T + cur[-1]["e"] - a + 0.15, " ".join(x["w"] for x in cur), None]); cur = []
-        if cur: caps.append([T + cur[0]["s"] - a, T + cur[-1]["e"] - a + 0.15, " ".join(v["w"] for v in cur), None])
-    T += b - a
-caps.sort(key=lambda x: x[0])
-for i in range(len(caps) - 1):                        # one caption at a time, each held until the next
-    caps[i][1] = min(max(caps[i][1], caps[i][0] + 0.6), caps[i + 1][0])
+    ws = json.load(open(f"{SRC}/c{c}.words.json")); ar = [x for x in ARABIC if x[0] == c]
+    for x in ar:
+        s0, s1 = max(a, x[1]), min(b, x[2])
+        if s1 - s0 > 0.3: arabic.append([T + s0 - a, T + s1 - a + 0.25, x[3], x[4]])
+    cur = []
+    def flush():
+        global cur
+        if cur: groups.append(cur); cur = []
+    for w in ws:
+        if not (a <= (w["s"] + w["e"]) / 2 <= b) or any(x[1] - 0.1 <= w["s"] <= x[2] for x in ar): flush(); continue
+        t = FIX.get(w["w"], w["w"])
+        if not t: continue
+        cur.append([T + w["s"] - a, T + w["e"] - a, t])
+        if len(cur) >= 3 or t[-1] in ".,?!": flush()
+    flush(); T += b - a
+d = T
 ts = lambda t: f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
-clean = lambda s: s.strip().rstrip(",") if s else s
+YEL, WHT = "&H0000D4FF&", "&H00FFFFFF&"
+word = lambda t: t.strip().rstrip(",").upper().replace("{", "(").replace("}", ")")
 ass = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", "WrapStyle: 0", "",
        "[V4+ Styles]", "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-       "Style: Cap,Inter SemiBold,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,3,2,2,90,90,560,1",
-       "Style: Ar,IBM Plex Sans Arabic,86,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,3,2,2,60,60,620,1",
-       "Style: Hook,Inter SemiBold,72,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,0,0,0,0,100,100,0,0,3,18,0,8,90,90,230,1",
-       "Style: ArEn,Inter SemiBold,50,&H00E6F0F0,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,3,2,2,90,90,540,1", "",
+       "Style: Cap,Inter Display Black,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,6,3,2,80,80,560,1",
+       "Style: Ar,Noto Naskh Arabic,104,&H0000D4FF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,6,3,2,60,60,640,1",
+       "Style: ArEn,Inter Display Black,52,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,5,3,2,80,80,550,1",
+       "Style: Hook,Inter Display Black,74,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB4000000,0,0,0,0,100,100,1,0,3,20,0,8,80,80,220,1",
+       "Style: Hook2,Inter Display Black,56,&H0000D4FF,&H00FFFFFF,&H00000000,&HB4000000,0,0,0,0,100,100,1,0,3,16,0,8,90,90,420,1", "",
        "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
-ass.append(f"Dialogue: 1,{ts(0)},{ts(3.6)},Hook,,0,0,0,,{{\\fad(0,300)}}{HOOK}")
-for s, e, txt, en in caps:
-    if en is None: ass.append(f"Dialogue: 0,{ts(s)},{ts(e)},Cap,,0,0,0,,{clean(txt)}")
-    else: ass += [f"Dialogue: 0,{ts(s)},{ts(e)},Ar,,0,0,0,,{txt}", f"Dialogue: 0,{ts(s)},{ts(e)},ArEn,,0,0,0,,{en}"]
+ass.append(f"Dialogue: 2,{ts(0)},{ts(4.2)},Hook,,0,0,0,,{{\\fad(0,300)}}{HOOK}")
+ass.append(f"Dialogue: 2,{ts(0.5)},{ts(4.2)},Hook2,,0,0,0,,{{\\fad(200,300)}}{HOOK2}")
+inar = lambda t: any(x[0] - 0.05 <= t < x[1] for x in arabic)
+for g, nxt in zip(groups, groups[1:] + [None]):
+    end = min(g[-1][1] + 0.35, nxt[0][0]) if nxt else g[-1][1] + 0.5
+    for k, (s0, s1, _) in enumerate(g):
+        e0 = g[k + 1][0] if k + 1 < len(g) else end
+        if e0 - s0 < 0.02 or inar(s0): continue
+        txt = " ".join((f"{{\\c{YEL}}}{word(t)}{{\\c{WHT}}}" if j == k else word(t)) for j, (_, _, t) in enumerate(g))
+        ass.append(f"Dialogue: 0,{ts(s0)},{ts(e0)},Cap,,0,0,0,,{txt}")
+for s0, s1, ar, en in arabic:
+    ass += [f"Dialogue: 1,{ts(s0)},{ts(s1)},Ar,,0,0,0,,{ar}", f"Dialogue: 1,{ts(s0)},{ts(s1)},ArEn,,0,0,0,,{en.upper()}"]
+caps = groups + arabic
 os.makedirs(W, exist_ok=True); open(f"{W}/caps.ass", "w", encoding="utf8").write("\n".join(ass) + "\n")
 
 parts = []
