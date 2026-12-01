@@ -119,7 +119,7 @@ ass = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920"
        "Style: Hook2,Inter Display Black,56,&H0000D4FF,&H00FFFFFF,&H00000000,&HB4000000,0,0,0,0,100,100,1,0,3,16,0,8,90,90,420,1", "",
        "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
 ass.append(f"Dialogue: 2,{ts(0)},{ts(4.2)},Hook,,0,0,0,,{{\\fad(0,300)}}{HOOK}")
-ass.append(f"Dialogue: 2,{ts(0.5)},{ts(4.2)},Hook2,,0,0,0,,{{\\fad(200,300)}}{HOOK2}")
+ass.append(f"Dialogue: 2,{ts(0)},{ts(4.2)},Hook2,,0,0,0,,{{\\fad(0,300)}}{HOOK2}")   # on the first frame too
 inar = lambda t: any(x[0] - 0.05 <= t < x[1] for x in arabic)
 for g, nxt in zip(groups, groups[1:] + [None]):
     end = min(g[-1][1] + 0.35, nxt[0][0]) if nxt else g[-1][1] + 0.5
@@ -152,7 +152,7 @@ for n, (c, s0, s1, bc, bs) in enumerate(OVER):
     ins += ["-ss", str(bs), "-t", f"{dur:.2f}", "-i", f"{SRC}/c{bc}.mp4"]; k_in = len(ins) // 6      # inputs actually added
     fc.append(f"[{k_in}:v]delogo=x=72:y=480:w=624:h=88,scale=1080:1920,fps=30,format=yuva420p,fade=t=in:st=0:d=0.3:alpha=1,fade=t=out:st={dur - 0.3:.2f}:d=0.3:alpha=1,setpts=PTS-STARTPTS+{at:.3f}/TB[b{n}]")
     fc.append(f"[{last}][b{n}]overlay=eof_action=pass:enable='between(t,{at:.3f},{at + dur:.3f})'[o{n}]"); last = f"o{n}"
-fc.append(f"[{last}]subtitles={W}/caps.ass:fontsdir={FONTS},fade=t=in:st=0:d=0.2,fade=t=out:st={d - 0.5:.2f}:d=0.5[v]")
+fc.append(f"[{last}]subtitles={W}/caps.ass:fontsdir={FONTS},fade=t=out:st={d - 0.5:.2f}:d=0.5[v]")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{W}/joined.mov"] + ins + ["-filter_complex", ";".join(fc), "-map", "[v]", "-map", "0:a",
                 "-af", f"loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=out:st={d - 0.5:.2f}:d=0.5",
                 "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", f"{W}/vlog.mp4"], check=True)
