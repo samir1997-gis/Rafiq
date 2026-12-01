@@ -30,9 +30,16 @@ LAST = [
     ("0145", 2.45, 4.85, "keep"),   # 06:38 4 asking someone what time is something,  (out: "And the last sentence that will really help you is": bikam is last now)
     ("0145", 12.1, 14.66, "raw"),   #       you can say: matā ṣalāt al-maghrib?  (his third go; the first two and "or something like that" out)
     ("0145", 20.17, 21.48, "raw"),  #       5 And the last one will really help you  (out: "this one can help you stop…", "the third one…" restarts)
-    ("0145", 35.8, 86.05, "raw"),   #       prevent getting the tourist prices… local prices… how much is something… the thobe… bikam ila funduq Hilton…
-]                                   #       they think you speak Arabic… Believe me… So remember that.
-SPANS = VLOG + PHRASES + UMBRELLAS + LAST if CUT == "full" else PHRASES + LAST
+    # each point once (owner, 1 Dec: "if I've already said something once… cut that bit out and just carry on"); cuts in natural gaps
+    ("0145", 35.8, 43.2, "raw"),    #       prevent getting, you know, the tourist prices. If you're able to say this to the shopkeepers or the taxi drivers,
+                                    #       (out: "you won't get the tourist prices,")
+    ("0145", 45.62, 46.85, "raw"),  #       you'll get the local prices.   (out: "because as soon as they know you speak English… the tourist price")
+    ("0145", 52.03, 68.95, "raw"),  #       And that's: how much is something. When you're going to the shop… the thobe… bikam ila funduq Hilton.
+    ("0145", 69.62, 72.1, "raw"),   #       And as soon as you say that, they think you speak Arabic.   (out: "they think you have some know-how… local prices")
+    ("0145", 76.68, 78.6, "raw"),   #       Believe me, I've done this so many times.   (out: "when I speak English the price is hyped up… comes down")
+    ("0145", 85.05, 86.05, "raw"),  #       So remember that.
+]
+SPANS = VLOG + PHRASES + LAST if CUT == "full" else PHRASES + LAST       # the umbrellas opening (0142) out: owner, 1 Dec
 HOOK = ("A MORNING IN MADINAH + THE ARABIC YOU'LL {\\c&H0000D4FF&}NEED" if CUT == "full" else
         "5 ARABIC PHRASES YOU'LL {\\c&H0000D4FF&}NEED{\\c&H00FFFFFF&} IN MADINAH")
 HOOK2 = "THE LAST ONE WILL HELP YOU AVOID GETTING SCAMMED"     # owner, 1 Dec   # TypeSafe, tools/typesafe-exp/madinah_vlog_hook.py
@@ -42,7 +49,7 @@ REMOVE = [("0141", 5.84, 6.08)]     # the "al" of "aqrab al-ḥammām": the cour
 OVER = [
     ("0139", 2.0, 6.4, "0134", 2.0),    # "you'll see loads of people wearing coats and jumpers": the courtyard at first light
     ("0139", 16.0, 21.6, "0133", 1.0),  # "if you just have a look around… so busy, but there's a sense of peace": dawn, a man praying
-    ("0145", 69.7, 75.5, "0143", 10.0), # "as soon as you say that, they think you speak Arabic": the umbrellas open
+    ("0145", 55.0, 58.4, "0143", 10.0), # "when you're going to the shop and you want to know how much is a thobe": the umbrellas open
 ]
 # What he says in Arabic, written properly (the transcriber can't), over the time he says it in that clip; English words there are dropped.
 ARABIC = [
