@@ -20,9 +20,9 @@ VLOG = [
     ("0139", 0.0, 22.3, "keep"),    # 06:30 It's really chilly out here… double layered… you can really feel the peace… it's very quiet.  (out: "anyway, so")
 ]
 PHRASES = [
-    ("0139", 27.5, 35.56, "raw"),   #       I want to give you some key phrases… a lot of people here don't actually speak English.
+    ("0139", 27.5, 36.14, "raw"),   #       I want to give you some key phrases… a lot of people here don't actually speak English like in Mecca.
                                     #       (out, owner 1 Dec: "The first one is bikam… bikam ila l-funduq": bikam comes last, with the tip)
-    ("0140", 0.0, 12.0, "keep"),    # 06:32 1 where something is: law samaḥt, ayna … / the market: law samaḥt, ayna s-sūq.
+    ("0140", 0.22, 12.0, "raw"),    # 06:32 1 If you want to ask where something is (his "And" out: owner, 1 Dec): law samaḥt, ayna … / the market: law samaḥt, ayna s-sūq.
     ("0141", 0.0, 14.6, "keep"),    # 06:33 2, 3 the nearest: ayna aqrab ḥammām? … ayna aqrab maṭʿam?   (his "al" out: below)
 ]
 UMBRELLAS = [("0142", 1.0, 10.8, "keep")]   # 06:34 As you can see, we've just caught the umbrellas opening… oh, they've just stopped.
