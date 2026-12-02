@@ -8,7 +8,7 @@ on:
         required: true
         default: "list"
       arg:
-        description: "list: days to look back (default 3) · attempts: days (default 7) · taps: days (default 7) · active: days (default 14) · sources: days (default 30) · visits: days (default 7) · thank: type SEND-THANKS · ask: type SEND-ASK · extend-trial: account id and months, e.g. <id> 2 · make-admin: account id · make-free: account id · billing-clear-test: type CLEAR-TEST-BILLING · delete: account ids, comma-separated (max 5) · reset-progress: account id · reset: type RESET-BETA · signout: type SIGN-OUT-ALL"
+        description: "list: days to look back (default 3) · attempts: days (default 7) · taps: days (default 7) · active: days (default 14) · sources: days (default 30) · visits: days (default 7) · thank: type SEND-THANKS · ask: type SEND-ASK · extend-trial: account id, months, and quiet for no email, e.g. <id> 12 quiet · make-admin: account id · make-free: account id · billing-clear-test: type CLEAR-TEST-BILLING · delete: account ids, comma-separated (max 5) · reset-progress: account id · reset: type RESET-BETA · signout: type SIGN-OUT-ALL"
         required: false
         default: ""
 
