@@ -1,0 +1,10 @@
+[
+ {"file":"l2-father","voice":"JBFqnCBsd6RMkjVDRZzb","stability":0.5,"style":0.1,"speed":0.9,"text":"يا وَلَدِي، افْتَحِ الْبابَ"},
+ {"file":"l3-visitor","voice":"onwK4e9ZLuTAKqWW03F9","stability":0.5,"style":0.1,"speed":0.9,"text":"السَّلامُ عَلَيْكُمْ"},
+ {"file":"l4-son","voice":"Ywuz3KyW2N5pqKNpwcCL","stability":0.5,"style":0.1,"speed":0.9,"text":"وَعَلَيْكُمُ السَّلامُ. مَنْ أَنْتَ؟"},
+ {"file":"l5-father","voice":"JBFqnCBsd6RMkjVDRZzb","stability":0.5,"style":0.2,"speed":0.9,"text":"مَنْ هُوَ؟"},
+ {"file":"l6-visitor","voice":"onwK4e9ZLuTAKqWW03F9","stability":0.5,"style":0.1,"speed":0.9,"text":"أَنا صَدِيقُ أَبِيكَ"},
+ {"file":"l7-son","voice":"Ywuz3KyW2N5pqKNpwcCL","stability":0.5,"style":0.1,"speed":0.9,"text":"تَفَضَّلْ، ادْخُلْ"},
+ {"file":"l8-father","voice":"JBFqnCBsd6RMkjVDRZzb","stability":0.5,"style":0.1,"speed":0.9,"text":"أَغْلِقِ الْبابَ"},
+ {"file":"l9-son","voice":"Ywuz3KyW2N5pqKNpwcCL","stability":0.5,"style":0.1,"speed":0.9,"text":"تَفَضَّلْ إِلى غُرْفَةِ الْجُلُوسِ"}
+]
