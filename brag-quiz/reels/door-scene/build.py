@@ -48,15 +48,20 @@ def span(n):
     return max(0.0, s0 - 0.03), min(d, s1 + 0.05)
 
 
+HOOK = [("CAN", 0), ("YOU", 1), ("FOLLOW", 1), ("THIS", 1), ("ARABIC", 1), ("CONVERSATION", 1), ("AND", 1), ("UNDERSTAND", 1), ("IT?", 1)]   # Callum's hook (h1), word by word
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mp3("h1"), "-af", "atempo=1.18", "-c:a", "libmp3lame", "-q:a", "2", mp3("h1f")], check=True)   # the hook a touch faster
+HK0, HK1 = span("h1f")
+HKEND = HK1 - HK0                                                 # how long the hook is spoken
+OFF = round(HKEND + .3, 2)                                       # the knock comes after the hook
 SP = {l[0]: span(l[0]) for l in LINES}
 D = {l[0]: SP[l[0]][1] - SP[l[0]][0] for l in LINES}              # how long each line is spoken
 F = {l[0][:2]: l[0] for l in LINES}                              # "l2" -> "l2-father"
 g = lambda k: D[F[k]]
 
 # ---- the clock (when each line is SPOKEN) -------------------------------------------------------------------------------------------
-K1, K2 = 0.55, 1.0                                               # the two knocks
+K1, K2 = OFF + 0.55, OFF + 1.0                                               # the two knocks
 L = {}
-L["l2"] = 2.2
+L["l2"] = OFF + 2.2
 L["l3"] = L["l2"] + g("l2") + 2.9
 L["l4"] = L["l3"] + g("l3") + 0.5
 L["l5"] = L["l4"] + g("l4") + 1.0
@@ -64,8 +69,8 @@ L["l6"] = L["l5"] + g("l5") + 1.1
 L["l7"] = L["l6"] + g("l6") + 0.5
 L["l8"] = L["l7"] + g("l7") + 1.0
 L["l9"] = L["l8"] + g("l8") + 1.3
-E0 = L["l9"] + g("l9") + 1.0                                     # the end card
-END = round(E0 + 4.2, 2)
+SIT = L["l9"] + 2.7                                              # the guest sits down; the scene ends a moment later and the end card follows
+END = round(max(L["l9"] + g("l9"), SIT + .9) + .9, 2)
 END_OF = {k: L[k] + g(k) for k in L}
 
 # ---- sounds made here ---------------------------------------------------------------------------------------------------------------
@@ -119,9 +124,12 @@ def build():
     shutil.copy(os.path.join(V6, "lib/gsap.min.js"), a)
     for f in ("creak.wav", "thump.wav", "whoosh.wav", "shimmer.wav", "tick.wav"): shutil.copy(os.path.join(SFX, "soft", f), a)
     for f in ("swoosh.wav", "swoosh-low.wav", "click.wav", "tap.wav"): shutil.copy(os.path.join(SFX, "ref", f), a)
-    shutil.copy(os.path.join(SFX, "boom.wav"), a)
+    shutil.copy(os.path.join(SFX, "boom.wav"), a); shutil.copy(os.path.join(SFX, "crash.wav"), a)
     knock(os.path.join(a, "knock.wav")); thud(os.path.join(a, "thud.wav"))
-    for l in LINES: shutil.copy(mp3(l[0]), a)
+    for l in LINES + [("h1f",)]:                                  # every line brought to the same loudness (the son's voice came out 6-13 dB quieter)
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-i", mp3(l[0]), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+        lufs = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1])
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mp3(l[0]), "-af", f"volume={-21 - lufs:.2f}dB,alimiter=limit=0.9", "-c:a", "libmp3lame", "-q:a", "2", os.path.join(a, l[0] + ".mp3")], check=True)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", os.path.join(V6, "sfx-gen/fountain.mp3"), "-af",
                     f"atrim=0:{END},afade=t=in:d=1.0,afade=t=out:st={END - 1.8}:d=1.8", "-c:a", "libmp3lame", "-q:a", "3", os.path.join(a, "bed.mp3")], check=True)
 
@@ -240,8 +248,13 @@ def build():
     for fid in ("son_lL", "son_lR"): st("#" + fid, 0, transformOrigin="50% 0%")
     st("#leaf", 0, transformOrigin="0% 50%")
 
-    # frame 0: the hook is already on screen; two knocks
-    to("#hook", 1.7, "power2.in", y=-90, opacity=0, duration=.35)
+    # frame 0: the hook is already on screen ("CAN" slams in on frame 0), its words land as Callum says them; then two knocks
+    snd("h1f.mp3", -HK0 if False else 0, 1.0, track=30)
+    wts = [len(w) + 1 for w, _ in HOOK[1:]]; tt = HK0 + .55; tot = sum(wts); acc = 0
+    fr("#hw0", 0, {"scale": 1.7, "opacity": 1}, "expo.out", scale=1, duration=.22); snd("boom.wav", 0, .5); snd("crash.wav", 0, .35)
+    for i, (w, _) in enumerate(HOOK[1:], 1):
+        fr(f"#hw{i}", tt + (HK1 - HK0 - .55) * acc / tot, {"opacity": 0, "y": 30}, "power3.out", opacity=1, y=0, duration=.3); acc += wts[i - 1]
+    to("#hook", OFF - .1, "power2.in", y=-90, opacity=0, duration=.35)
     for k, (t, cl, yy) in enumerate(((K1, CREAM, 560), (K2, GOLD2, 790))):
         snd("knock.wav", t, 1.0 if k else .9)
         fr(f"#kn{k}", t, {"scale": 1.8, "opacity": 0}, "expo.out", scale=1, opacity=1, duration=.2)
@@ -252,7 +265,7 @@ def build():
     snd("boom.wav", K1, .35)
 
     # the father calls from the sofa
-    cam((1670, 960, 1.0), 1.5, .5, "power3.inOut"); whip(1.5)
+    cam((1670, 960, 1.0), K2 + .5, .5, "power3.inOut"); whip(K2 + .5)
     pulse("fa", L["l2"] - .05)
     to("#fa_aL", L["l2"] + .05, "back.out(1.4)", rotation=62, duration=.35)         # his hand sweeps towards the door, on "iftah"
     to("#fa_aL", END_OF["l2"] + .2, "power2.inOut", rotation=4, duration=.5)
@@ -321,24 +334,17 @@ def build():
     walk("son", z + .45, 1.9, 1240)
     walk("vis", z + .6, 2.1, 1790, robe=True)
     to("#son_aR", z + 1.6, "power2.inOut", rotation=0, duration=.6)
-    sit = z + 2.7
+    sit = SIT
     to("#vis", sit, "power2.inOut", y=1250, duration=.45)                                           # sits down on the sofa
     st("#vis", sit + .3, opacity=0); st("#vsG", sit + .3, opacity=1)
     to("#vsG", sit + .3, "power2.out", opacity=1, duration=.01)
     snd("whoosh.wav", sit + .1, .18)
     to("#fa_aL", sit + .3, "back.out(1.4)", rotation=40, duration=.4); to("#fa_aL", sit + 1.1, "power2.inOut", rotation=4, duration=.5)
 
-    # the end card
-    cam((1700, 900, 1.12), E0 - .2, 2.4, "power2.inOut")
-    fr("#end", E0, {"y": 120, "opacity": 0}, "power3.out", y=0, opacity=1, duration=.5)
-    snd("shimmer.wav", E0 + .1, .35)
-    for i, sel in enumerate((".e1", ".e2", ".e3", ".e4")):
-        fr(f"#end {sel}", E0 + .35 + i * .28, {"y": 36, "opacity": 0}, "power3.out", y=0, opacity=1, duration=.45)
-        snd("tick.wav", E0 + .4 + i * .28, .1)
+    cam((1700, 900, 1.1), SIT, END - SIT, "power2.inOut")
     T(f'tl.set({{}}, {{}}, {END});')
 
     snd("bed.mp3", 0, .07, END, track=20)
-    snd("swoosh-low.wav", E0 + .05, .3)
 
     css = f"""
 @font-face {{ font-family:"AN"; src:url("assets/anton-latin-400-normal.woff2"); }}
@@ -351,8 +357,8 @@ html, body {{ width:1080px; height:1920px; background:{CREAM}; overflow:hidden; 
 #camwrap {{ position:absolute; inset:0; overflow:hidden; }}
 #cam {{ position:absolute; left:0; top:0; width:1080px; height:1920px; transform-origin:0 0; }}
 #world {{ position:absolute; left:-500px; top:-400px; width:3200px; height:2320px; }}
-#hook {{ position:absolute; left:0; right:0; top:78px; text-align:center; font-family:AN; font-size:104px; line-height:1.02; color:{INK}; letter-spacing:.01em; }}
-#hook b {{ font-weight:400; color:{RED}; }}
+#hook {{ position:absolute; left:0; right:0; top:62px; text-align:center; font-family:AN; font-size:88px; line-height:1.02; color:{INK}; letter-spacing:.01em; }}
+.hw {{ display:inline-block; }} .hw:not(#hw0) {{ opacity:0; }} #hook b {{ font-weight:400; color:{RED}; }}
 .kn {{ position:absolute; left:0; right:0; text-align:center; font-family:AN; font-size:210px; line-height:1; opacity:0; text-shadow:0 8px 0 rgba(0,0,0,.35); }}
 .card {{ position:absolute; left:56px; width:968px; bottom:64px; padding:30px 36px 34px; border-radius:42px; background:{CREAM}; text-align:center; opacity:0;
   box-shadow:0 20px 56px rgba(0,0,0,.3), 0 0 0 3px {INK}; }}
@@ -370,15 +376,13 @@ html, body {{ width:1080px; height:1920px; background:{CREAM}; overflow:hidden; 
 #end .e3 span.a {{ font:700 54px/1.3 AR; color:{GOLD2}; direction:rtl; }}
 #end .e4 {{ margin-top:22px; font:700 36px/1.35 KA; color:{INK}; }} #end .e4 u {{ text-decoration:none; color:{RED}; }}
 """
+    hookhtml = "".join(("<br>" if w in ("ARABIC", "AND") else "") + f'<span class="hw" id="hw{i}">{("<b>" + w + "</b>") if w in ("ARABIC", "CONVERSATION") else w}</span> ' for i, (w, _) in enumerate(HOOK))
     body = f"""
 <div id="camwrap"><div id="cam"><svg id="world" viewBox="-500 -400 3200 2320" xmlns="http://www.w3.org/2000/svg">{world}</svg></div></div>
-<div id="hook">CAN YOU FOLLOW<br>THIS IN <b>ARABIC?</b></div>
+<div id="hook">{hookhtml}</div>
 <div class="kn" id="kn0" style="top:520px;color:{CREAM}">KNOCK</div><div class="kn" id="kn1" style="top:760px;color:{GOLD2}">KNOCK</div>
 {chr(10).join(cards)}
-<div id="end"><div class="e1">YOU JUST FOLLOWED<br>A REAL <b>CONVERSATION</b></div>
- <div class="e2">Every word but one is already in Rafiq.</div>
- <div class="e3">the new one <span class="a">أَغْلِقْ</span> aghliq = close</div>
- <div class="e4">Which word did you catch first?<br><u>Comment below</u> · rafiqarabic.com · 7 days free</div></div>"""
+"""
     # the knocker needs an id to swing
     body = body.replace('<circle cx="540" cy="700" r="30" fill="none"', '<circle id="knk" cx="540" cy="700" r="30" fill="none"')
     open(os.path.join(out, "index.html"), "w").write(f"""<!doctype html>
@@ -392,7 +396,7 @@ const tl = gsap.timeline({{ paused: true }});
 {chr(10).join(js)}
 window.__timelines = window.__timelines || {{}}; window.__timelines["main"] = tl;</script></body></html>
 """)
-    print("built", END, "s,", len(au), "sounds;", {k: round(v, 2) for k, v in L.items()}, "end card", round(E0, 2))
+    print("built", END, "s,", len(au), "sounds;", {k: round(v, 2) for k, v in L.items()}, "offset", OFF)
 
 
 if __name__ == "__main__":
