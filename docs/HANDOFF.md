@@ -33,6 +33,14 @@ essentials_monthly), public key in `app/app-store.js`. First TestFlight build 4 
 Pricing: the store's 15% split 50/50 (app ≈ website × 1.081); no website price shown inside the app (`RafiqPlan.priceLine`).
 Fixed for the app: microphone/speech permission text (iOS) and RECORD_AUDIO (Android); pages kept below the status bar (build-web.js).
 
+**Backend deployed from wip (4 Dec, #399):** the live Supabase functions only allowed https://rafiq-arabic.com, so the TestFlight app said
+"You seem to be offline" (Ask Rafiq, recitation). Checked main vs wip (SQL is additive columns only, no function removed, no new required
+secret), ran the funnel, store_webhook and emails tests (all pass), then ran **Backend deploy on wip** (it deploys the backend only, not the
+website). Live functions now answer capacitor://localhost and https://localhost; other origins still get the site. Also live now: the tutor
+server refuses non-Complete accounts after the free week (the site already did), Stripe sales/cancellations email support@ (#312),
+`store-webhook` exists but answers 503 until the GitHub secret REVENUECAT_WEBHOOK_AUTH is set and Backend deploy is run again.
+main is still the old website; the backend on wip is now ahead of it, so re-run Backend deploy if you change functions on wip.
+
 **Still to do before Submit for Review:**
 1. **Sign in with Apple** (guideline 4.8; the button shows once the provider is on). Owner made the Services ID `com.rafiqarabic.app.signin`
    and a Sign in with Apple key (.p8). Left: Supabase → Auth → Providers → Apple: Client IDs `com.rafiqarabic.app.signin,com.rafiqarabic.app`,
