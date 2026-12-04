@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       command:
-        description: "show (read only) | providers (read only) | apply | apple (switch Sign in with Apple on)"
+        description: "show (read only) | providers (read only) | redirects (adds the app's return link) | apply | apple (switch Sign in with Apple on)"
         required: true
         default: "show"
       confirm_email:

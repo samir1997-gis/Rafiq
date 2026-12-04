@@ -4,6 +4,7 @@
 
      node tools/supabase-auth.js show
      node tools/supabase-auth.js apple            (APPLE_SIGNIN_KEY, APPLE_SIGNIN_KEY_ID: switches Sign in with Apple on)
+     node tools/supabase-auth.js redirects        (only adds the missing redirect addresses, e.g. the app's com.rafiqarabic.app://login)
      node tools/supabase-auth.js providers        (read only: Google / Apple on or off, keys filled in or not)
      node tools/supabase-auth.js apply            (CONFIRM=yes|no|keep, SENDER=…, TEMPLATES=dir)
 
@@ -65,6 +66,13 @@ function template(dir, file) {
   const cmd = process.argv[2] || 'show';
   const now = await call('GET');
   const sender = process.env.SENDER || 'hello@contact.rafiq-arabic.com';
+  if (cmd === 'redirects') {      // only adds the missing redirect addresses (the app's way back, #35); changes nothing else
+    const urls = new Set((now.uri_allow_list || '').split(',').map(x => x.trim()).filter(Boolean)), before = urls.size;
+    REDIRECTS.forEach(u => urls.add(u));
+    const after = urls.size > before ? await call('PATCH', { uri_allow_list: [...urls].join(',') }) : now;
+    console.log('redirect_urls:', after.uri_allow_list);
+    return;
+  }
   if (cmd === 'providers') {      // which sign-in providers are on, and whether their keys are filled in (never prints a secret)
     for (const p of ['google', 'apple']) console.log(p, { enabled: !!now['external_' + p + '_enabled'], client_id_set: !!now['external_' + p + '_client_id'], secret_set: !!now['external_' + p + '_secret'] });
     return;
