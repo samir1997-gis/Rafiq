@@ -7,7 +7,7 @@ Every claim matches the app (2.3): 875 words with audio, 48 conversations, 16 un
 ## App Store
 
 **Name** (30): Rafiq Arabic (owner, 4 Dec 2026: for Muslims and non-Muslims alike)
-**Subtitle** (30): Understand every word you pray
+**Subtitle** (30): Your Arabic learning companion (owner, 4 Dec 2026; TypeSafe preferred "Understand every word you pray": 2.4–2.9 vs 2.1–2.5 tap; can change with any update)
 **Category:** Education (secondary: Reference)
 **Keywords** (100, no spaces; the name's words are already searched, so they aren't repeated):
 `quran,salah,namaz,prayer,islam,learn,alphabet,quranic,dua,vocabulary,surah,fusha,msa,reading,words`
