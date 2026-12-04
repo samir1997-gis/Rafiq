@@ -3,6 +3,7 @@
    SUPABASE_ACCESS_TOKEN (account → Access Tokens) and, for apply, RESEND_API_KEY.
 
      node tools/supabase-auth.js show
+     node tools/supabase-auth.js providers        (read only: Google / Apple on or off, keys filled in or not)
      node tools/supabase-auth.js apply            (CONFIRM=yes|no|keep, SENDER=…, TEMPLATES=dir)
 
    apply sets: site address + redirect addresses (added to what's there),
@@ -63,6 +64,10 @@ function template(dir, file) {
   const cmd = process.argv[2] || 'show';
   const now = await call('GET');
   const sender = process.env.SENDER || 'hello@contact.rafiq-arabic.com';
+  if (cmd === 'providers') {      // which sign-in providers are on, and whether their keys are filled in (never prints a secret)
+    for (const p of ['google', 'apple']) console.log(p, { enabled: !!now['external_' + p + '_enabled'], client_id_set: !!now['external_' + p + '_client_id'], secret_set: !!now['external_' + p + '_secret'] });
+    return;
+  }
   if (cmd === 'show') { console.log(JSON.stringify(summary(now), null, 2)); await resendCheck(sender); return; }
   if (cmd !== 'apply') { console.error('use: show | apply'); process.exit(1); }
 
