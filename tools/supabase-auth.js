@@ -3,6 +3,7 @@
    SUPABASE_ACCESS_TOKEN (account → Access Tokens) and, for apply, RESEND_API_KEY.
 
      node tools/supabase-auth.js show
+     node tools/supabase-auth.js apple            (APPLE_TEAM_ID, APPLE_KEY_ID, APPLE_SERVICES_ID, APPLE_P8: switches Sign in with Apple on)
      node tools/supabase-auth.js providers        (read only: Google / Apple on or off, keys filled in or not)
      node tools/supabase-auth.js apply            (CONFIRM=yes|no|keep, SENDER=…, TEMPLATES=dir)
 
@@ -66,6 +67,20 @@ function template(dir, file) {
   const sender = process.env.SENDER || 'hello@contact.rafiq-arabic.com';
   if (cmd === 'providers') {      // which sign-in providers are on, and whether their keys are filled in (never prints a secret)
     for (const p of ['google', 'apple']) console.log(p, { enabled: !!now['external_' + p + '_enabled'], client_id_set: !!now['external_' + p + '_client_id'], secret_set: !!now['external_' + p + '_secret'] });
+    return;
+  }
+  if (cmd === 'apple') {          // Sign in with Apple (#107): fills in the Apple provider and switches it on
+    const need = ['APPLE_TEAM_ID', 'APPLE_KEY_ID', 'APPLE_SERVICES_ID', 'APPLE_P8'].filter(k => !process.env[k]);
+    if (need.length) { console.error('Missing GitHub secrets: ' + need.join(', ')); process.exit(1); }
+    const { APPLE_TEAM_ID: team, APPLE_KEY_ID: kid, APPLE_SERVICES_ID: sid } = process.env, crypto = require('crypto');
+    const b64 = o => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url'), nowS = Math.floor(Date.now() / 1000);
+    const exp = nowS + 60 * 60 * 24 * 180;                     // Apple allows at most 6 months: run this again before it ends (Supabase has no auto-renew)
+    const head = b64({ alg: 'ES256', kid, typ: 'JWT' }), body = b64({ iss: team, iat: nowS, exp, aud: 'https://appleid.apple.com', sub: sid });
+    const pem = process.env.APPLE_P8.includes('BEGIN') ? process.env.APPLE_P8 : Buffer.from(process.env.APPLE_P8, 'base64').toString();   // the .p8 text, or base64 of it
+    const sig = crypto.sign('sha256', Buffer.from(head + '.' + body), { key: pem, dsaEncoding: 'ieee-p1363' }).toString('base64url');
+    const after = await call('PATCH', { external_apple_enabled: true, external_apple_client_id: sid, external_apple_secret: `${head}.${body}.${sig}` });
+    console.log('apple', { enabled: !!after.external_apple_enabled, client_id_set: !!after.external_apple_client_id, secret_set: !!after.external_apple_secret,
+                           secret_valid_until: new Date(exp * 1000).toISOString().slice(0, 10) });
     return;
   }
   if (cmd === 'show') { console.log(JSON.stringify(summary(now), null, 2)); await resendCheck(sender); return; }
