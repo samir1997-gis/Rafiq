@@ -41,8 +41,10 @@ server refuses non-Complete accounts after the free week (the site already did),
 `store-webhook` exists but answers 503 until the GitHub secret REVENUECAT_WEBHOOK_AUTH is set and Backend deploy is run again.
 main is still the old website; the backend on wip is now ahead of it, so re-run Backend deploy if you change functions on wip.
 
+**App fixes 4 Dec:** white flash between pages gone (RafiqViewController in SceneDelegate.swift gives the web view the light/dark paper colour; build-web.js adds the page background and a view transition). Start TestFlight builds by hand: Codemagic API (`POST /builds` appId 6aec9e13a0a8ad679f23fc1c, workflowId ios-release, branch wip); only ios-check runs on push.
+
 **Still to do before Submit for Review:**
-1. **Sign in with Apple** (guideline 4.8; the button shows once the provider is on). Owner made the Services ID `com.rafiqarabic.app.signin`
+1. **Sign in with Apple** (DONE 4 Dec: provider on, secret valid to 2 Jun 2027 (re-run Supabase auth settings → apple), app return link added with `redirects`; works on TestFlight. Left: Private Email Relay for contact.rafiq-arabic.com). Original note (guideline 4.8; the button shows once the provider is on). Owner made the Services ID `com.rafiqarabic.app.signin`
    and a Sign in with Apple key (.p8). Left: Supabase → Auth → Providers → Apple: Client IDs `com.rafiqarabic.app.signin,com.rafiqarabic.app`,
    secret = JWT from Team ID 4GU8WC494A + Key ID + .p8 (expires every 6 months: offered a workflow that renews it from GitHub secrets
    APPLE_SIGNIN_KEY / APPLE_SIGNIN_KEY_ID; owner's choice).
