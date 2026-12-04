@@ -19,6 +19,7 @@ def run():
     cases = {
         "trial": ev(type="INITIAL_PURCHASE", period_type="TRIAL"),
         "buy": ev(type="INITIAL_PURCHASE", store="PLAY_STORE", product_id="rafiq_essentials:yearly", price_in_purchased_currency=79.99),
+        "appleEss": ev(type="INITIAL_PURCHASE", product_id="rafiq_essential_monthly", price_in_purchased_currency=7.49),
         "renew": ev(type="RENEWAL"),
         "cancel": ev(type="CANCELLATION", cancel_reason="UNSUBSCRIBE"),
         "cancelTrial": ev(type="CANCELLATION", cancel_reason="UNSUBSCRIBE", period_type="TRIAL"),
@@ -49,6 +50,8 @@ def main():
     ok.append(("Google: Essentials yearly, active, £79.99, 'through Google Play'",
                u("buy").get("status") == "active" and u("buy").get("plan") == "essentials" and u("buy").get("interval") == "year"
                and u("buy").get("source") == "google" and r["buy"]["alert"]["pence"] == 7999 and "Google Play" in r["buy"]["alert"]["via"]))
+    ok.append(("Apple: rafiq_essential_monthly (no s) is Essentials monthly",
+               u("appleEss").get("plan") == "essentials" and u("appleEss").get("interval") == "month"))
     ok.append(("renewal: active, no alert", u("renew").get("status") == "active" and "alert" not in r["renew"]))
     ok.append(("cancel: keeps the plan to the end, alert 'keep'", u("cancel").get("plan") == "complete" and u("cancel").get("cancel_at_period_end") is True
                and r["cancel"]["alert"]["kind"] == "keep"))

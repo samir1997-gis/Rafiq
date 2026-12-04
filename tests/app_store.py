@@ -5,7 +5,7 @@ The website's pages are unchanged. Runs on app/www (built with node app/build-we
   python3 .claude/skills/webapp-testing/scripts/with_server.py --server "python3 -m http.server 8766 -d app/www >/dev/null 2>&1" --port 8766 \
     --server "python3 -m http.server 8767 >/dev/null 2>&1" --port 8767 -- python3 tests/app_store.py
 """
-import json, os, subprocess, sys
+import re, json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from startup_speed import FAKE, MIRROR
 from playwright.sync_api import sync_playwright
@@ -17,8 +17,8 @@ CAP = """window.__buys=[];window.Capacitor={isNativePlatform:()=>true,getPlatfor
   getOfferings:async()=>({current:{availablePackages:[
    {identifier:'$rc_annual',packageType:'ANNUAL',product:{identifier:'rafiq_complete_yearly',priceString:'£79.99',pricePerMonthString:'£6.67',introPrice:{price:0}}},
    {identifier:'$rc_monthly',packageType:'MONTHLY',product:{identifier:'rafiq_complete_monthly',priceString:'£11.99'}},
-   {identifier:'ess_y',packageType:'ANNUAL',product:{identifier:'rafiq_essentials_yearly',priceString:'£49.99',pricePerMonthString:'£4.17',introPrice:{price:0}}},
-   {identifier:'ess_m',packageType:'MONTHLY',product:{identifier:'rafiq_essentials_monthly',priceString:'£6.99'}}]}}),
+   {identifier:'ess_y',packageType:'ANNUAL',product:{identifier:'rafiq_essential_yearly',priceString:'£49.99',pricePerMonthString:'£4.17',introPrice:{price:0}}},
+   {identifier:'ess_m',packageType:'MONTHLY',product:{identifier:'rafiq_essential_monthly',priceString:'£6.99'}}]}}),
   purchasePackage:async o=>{window.__buys.push(o.aPackage.product.identifier);throw {userCancelled:true}},
   restorePurchases:async()=>({customerInfo:{entitlements:{active:{}}}})}}};"""
 BILL = {"plan": "complete", "status": "active", "interval": "year", "source": "stripe", "current_period_end": "2027-05-01T00:00:00Z", "cancel_at_period_end": False, "has_customer": True}
@@ -26,8 +26,10 @@ ok, errors = [], []
 def ctx(b, init, keyed=False):
     c = b.new_context(viewport={"width": 390, "height": 844})
     for pat in ("**/vendor/supabase.js", "**/@supabase/**"): c.route(pat, lambda r: r.fulfill(status=200, content_type="application/javascript", body=FAKE))
-    if keyed: c.route("**/app-store.js", lambda r: r.fulfill(status=200, content_type="application/javascript",
-                     body=open(os.path.join(ROOT, "app/www/app-store.js")).read().replace("ios: ''", "ios: 'appl_test'")))
+    # the shipped key is swapped for a test one, or emptied to show the app before the store is set up
+    key = "ios: 'appl_test'" if keyed else "ios: ''"
+    c.route("**/app-store.js", lambda r: r.fulfill(status=200, content_type="application/javascript",
+            body=re.sub(r"ios: '[^']*'", key, open(os.path.join(ROOT, "app/www/app-store.js")).read())))
     calls = []; c.route("**/functions/v1/billing", lambda r: (calls.append(1), r.fulfill(status=200, content_type="application/json", body="{}")))
     c.add_init_script(init + "localStorage.setItem('rafiq_progress_mirror',%s);localStorage.setItem('rafiq_onboarded','u1');" % json.dumps(json.dumps(MIRROR)))
     p = c.new_page(); p.on("pageerror", lambda e: errors.append(str(e)) if "registerPlugin" not in str(e) else None)   # the stand-in app has no plugin registry

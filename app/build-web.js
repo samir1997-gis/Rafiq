@@ -10,6 +10,9 @@ const ROOT = path.join(__dirname, '..'), WWW = path.join(__dirname, 'www');
 const SUPABASE = '2.119.0';                        // pinned: the website's @2 resolves to this today
 const SKIP_PAGES = new Set(['index.html', 'admin.html']);
 const SKIP_JS = new Set(['build-manifest.js', 'sw.js']);   // the website's offline helper: not used inside the app
+const SAFE_TOP = '\n<style id="app-safe-top">body{padding-top:env(safe-area-inset-top,0px)!important}' +
+  '.nav{top:env(safe-area-inset-top,0px)!important}.lx{min-height:calc(100dvh - env(safe-area-inset-top,0px))!important}' +
+  'html::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--paper,#F1ECE0);z-index:1000;pointer-events:none}</style>';
 const DIRS = ['audio', 'sounds', 'pics', 'icons'];
 const FILES = ['site.css', 'manifest.json', 'audio-manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'badge-96.png',
                'apple-touch-icon.png', 'media/rafiq-how-it-works.mp4', 'media/rafiq-how-it-works.jpg', 'media/rafiq-how-it-works.en.vtt'];
@@ -55,6 +58,10 @@ async function get(url, bin) {
     h = h.replace(/https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@2[^"]*/g, 'vendor/supabase.js');
     h = h.replace(/href="(https:\/\/fonts\.googleapis\.com\/css2\?[^"]+)"/g, (m, u) => `href="${sheets.get(u.replace(/&amp;/g, '&'))}"`);
     h = h.replace(/<link rel="preconnect" href="https:\/\/fonts\.(googleapis|gstatic)\.com"[^>]*>\n?/g, '');
+    // The app draws under the iPhone's status bar (viewport-fit=cover, contentInset never): keep everything below it,
+    // with a strip in the page colour behind the clock. Only in the app; the website is unchanged.
+    if (!/<meta name="viewport"[^>]*>/.test(h)) throw new Error(`${f}: no viewport meta to add the status bar space after`);
+    h = h.replace(/<meta name="viewport"[^>]*>/, m => m + SAFE_TOP);
     fs.writeFileSync(path.join(WWW, f), h);
   }
   // App Store / Google Play instead of Stripe (#352): app-store.js, only in the app's copies of Plans and Settings

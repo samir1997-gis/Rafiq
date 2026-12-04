@@ -14,7 +14,7 @@
   if(!(C && C.isNativePlatform && C.isNativePlatform())) return;
   const IOS = C.getPlatform && C.getPlatform() === 'ios';
   // RevenueCat's public SDK keys (appl_… and goog_…): safe to ship in an app. Filled in once RevenueCat is set up (#346).
-  const KEYS = { ios: '', android: '' };
+  const KEYS = { ios: 'appl_rAUaDvTpTImbRIafxkuYxboHzVX', android: '' };
   const KEY = IOS ? KEYS.ios : KEYS.android;
   const STORE = IOS ? 'the App Store' : 'Google Play';
   const MANAGE = IOS ? 'https://apps.apple.com/account/subscriptions' : 'https://play.google.com/store/account/subscriptions';
@@ -82,7 +82,7 @@
   const msg = t => { document.getElementById('spMsg').textContent = t || ''; };
 
   let interval = 'year', packs = {}, configured = null;
-  const planOf = id => (/complete/.test(id) ? 'complete' : /essentials/.test(id) ? 'essentials' : null);
+  const planOf = id => (/complete/.test(id) ? 'complete' : /essential/.test(id) ? 'essentials' : null);   // Apple's ids: rafiq_essential_monthly/_yearly
   const intervalOf = (id, pk) => (/year|annual/.test(id) || pk.packageType === 'ANNUAL' ? 'year' : 'month');
   function paint(){
     box.querySelectorAll('.sp-seg button').forEach(b => b.classList.toggle('on', b.dataset.i === interval));

@@ -3,8 +3,10 @@
 # Android stays on GitHub (.github/workflows/app-build.yml).
 #
 # ios-check: a simulator build with no signing, on every push to wip that changes the app, so we know it compiles.
-# When the Apple Developer account exists, a second workflow will sign the app and send it to TestFlight
-# (App Store Connect API key → Codemagic's Integrations; signing via Codemagic's code signing).
+# ios-release: started by hand. Signs the app and sends it to TestFlight; from there it's submitted for review in
+# App Store Connect. Needs, in Codemagic (owner, once): Team settings → Integrations → Developer Portal → an App Store
+# Connect API key named exactly "Rafiq App Store key" (App Manager role); Code signing identities → an iOS Distribution
+# certificate generated there and an App Store provisioning profile for com.rafiqarabic.app (fetched with the key).
 workflows:
   ios-check:
     name: iPhone build check
@@ -41,3 +43,36 @@ workflows:
           set -o pipefail
           xcodebuild -project App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug \
             -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build | tail -40
+
+  ios-release:
+    name: iPhone release (TestFlight)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: Rafiq App Store key
+    environment:
+      node: 22
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.rafiqarabic.app
+    scripts:
+      - name: Build the web part and sync
+        script: |
+          set -e
+          cd app
+          npm ci --ignore-scripts --no-audit --no-fund
+          node build-web.js
+          npx cap sync ios
+      - name: Signing profiles
+        script: xcode-project use-profiles
+      - name: Build number (Codemagic's count of release builds, so every upload is new)
+        script: sed -i '' "s/CURRENT_PROJECT_VERSION = [0-9]*;/CURRENT_PROJECT_VERSION = $BUILD_NUMBER;/" app/ios/App/App.xcodeproj/project.pbxproj
+      - name: Signed build
+        script: xcode-project build-ipa --project app/ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
