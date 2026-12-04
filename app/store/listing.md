@@ -6,7 +6,7 @@ Every claim matches the app (2.3): 875 words with audio, 48 conversations, 16 un
 
 ## App Store
 
-**Name** (30): Rafiq – Arabic for Muslims
+**Name** (30): Rafiq Arabic (owner, 4 Dec 2026: for Muslims and non-Muslims alike)
 **Subtitle** (30): Understand every word you pray
 **Category:** Education (secondary: Reference)
 **Keywords** (100, no spaces; the name's words are already searched, so they aren't repeated):
@@ -111,7 +111,7 @@ Rafiq teaches Arabic in short daily lessons. An account is needed because each l
 
 ## Google Play
 
-**App name** (30): Rafiq – Arabic for Muslims
+**App name** (30): Rafiq Arabic
 **Short description** (80): Learn Arabic from the first letter and understand every word of your salah.
 **Full description:** the App Store description, with the PLANS paragraph as:
 Start with a free week. Then choose Essentials or Complete, monthly or yearly. Subscriptions renew automatically until you cancel; manage or cancel any time in Google Play → Payments & subscriptions.
