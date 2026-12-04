@@ -1288,11 +1288,10 @@ function runChat(p, step, opts){
   const judge=window.RafiqJudge&&RafiqJudge.on;
   // The conversation partner is part of Complete (everyone has Complete during the beta).
   if(judge && window.RafiqPlan && !RafiqPlan.isComplete()){
-    const c=RafiqPlan.PRICES.complete;
     const body=el(`<div><p class="kicker">${opts?esc(opts.title):'Have the conversation'}</p><div class="card">
       <div style="font-size:40px">💬</div><h3 style="margin:8px 0">Part of Rafiq Complete</h3>
       <p style="color:var(--ink-soft)">Reply to the other speaker in your own words and get feedback on every reply.
-      ${c.yearly} a year or ${c.monthly} a month.</p></div></div>`);
+      ${RafiqPlan.priceLine('complete')}</p></div></div>`);
     screen(body,[button('See Complete',()=>{location.href='plans.html'}),
       opts ? button('Back to practice',()=>{location.href='practise.html'},true) : button('Skip this step',done,true)]);
     return;
@@ -2097,11 +2096,10 @@ function recite(line, onWord, after, elx, onSpoken, onPlay){
 /* The rest of Your salah is Complete (salah.js): say what it is, offer the plans. */
 function salahUpsell(title){
   document.title='Your salah — Rafiq'; document.querySelector('.close').href='salah.html';
-  const c=RafiqPlan.PRICES.complete;
   screen(el(`<div><p class="kicker">🕌 ${esc(title)}</p><div class="card"><div style="font-size:40px">🕌</div>
     <h3 style="margin:8px 0">Understand your whole salah with Complete</h3>
     <p style="color:var(--ink-soft)">You've got your most-said words. Complete takes you through every part of the prayer and the short surahs,
-      word by word, with Pray along and the salah drills. ${c.yearly} a year or ${c.monthly} a month.</p></div></div>`),
+      word by word, with Pray along and the salah drills. ${RafiqPlan.priceLine('complete')}</p></div></div>`),
     [button('See Complete',()=>{location.href='plans.html'}), button('Back to your salah',()=>{location.href='salah.html'},true)]);
 }
 function runSalah(id){

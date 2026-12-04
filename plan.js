@@ -26,6 +26,10 @@
     essentials: { monthly:'£6.99',  yearly:'£49.99' },
     complete:   { monthly:'£11.99', yearly:'£79.99' },
   };
+  // The website's prices. The apps sell through the App Store and Google Play at their own (higher) prices, shown on
+  // the app's Plans screen, so inside the app no price is named here.
+  const inApp = () => !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
+  const priceLine = plan => inApp() ? '' : `${PRICES[plan].yearly} a year or ${PRICES[plan].monthly} a month.`;
   const PAYING = ['active','trialing','past_due'];
   const CACHE = 'rafiq_billing';
   const KEY = 'rafiq_checks';
@@ -134,5 +138,5 @@
     document.body.appendChild(d);
   }
   const dateText = d => d ? d.toLocaleDateString('en-GB', { day:'numeric', month:'long', year: d.getFullYear()!==new Date().getFullYear() ? 'numeric' : undefined }) : '';
-  window.RafiqPlan = { BETA, ESSENTIALS_CHECKS, PRICES, tier, isComplete, checksLeft, useCheck, requirePlan, state, load, call, dateText };
+  window.RafiqPlan = { BETA, ESSENTIALS_CHECKS, PRICES, priceLine, tier, isComplete, checksLeft, useCheck, requirePlan, state, load, call, dateText };
 })();

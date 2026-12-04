@@ -63,7 +63,19 @@ Privacy policy: https://rafiq-arabic.com/privacy.html
 | rafiq_essentials_yearly | Essentials (yearly) | 1 year | Free, 1 week |
 | rafiq_complete_monthly | Complete (monthly) | 1 month | Free, 1 week |
 | rafiq_complete_yearly | Complete (yearly) | 1 year | Free, 1 week |
-Prices: the owner's decision (the website is £6.99 / £49.99 and £11.99 / £79.99; Apple and Google take 15% in the small business programmes).
+Prices (owner, 4 Dec 2026): the store's 15% (small business programmes; enrol first) is split 50/50 with the user,
+so the app price is about 8.1% above the website's (app price A, website P: A − P = P − 0.85A, A = P ÷ 0.925), at the
+nearest store price point. The website keeps its prices. Same prices on Google Play.
+
+| Product id | Website | App Store / Google Play |
+|---|---|---|
+| rafiq_essentials_monthly | £6.99 | £7.49 |
+| rafiq_essentials_yearly | £49.99 | £53.99 |
+| rafiq_complete_monthly | £11.99 | £12.99 |
+| rafiq_complete_yearly | £79.99 | £86.99 |
+
+Inside the app no website price is shown (Apple 3.1.3: no pointing to cheaper buying elsewhere): the upsells name no price
+(`RafiqPlan.priceLine`), the Plans screen shows the store's, and the terms name none.
 
 ## App privacy (App Store Connect → App Privacy)
 
