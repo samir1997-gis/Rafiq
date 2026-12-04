@@ -9,13 +9,14 @@ import { admin, sendEmail } from '../_shared/common.ts';
 import { ownerAlert, text } from '../_shared/emails.ts';
 import { fromEvent, live } from '../_shared/store.ts';
 
-const AUTH = Deno.env.get('REVENUECAT_WEBHOOK_AUTH');
+const AUTH = (Deno.env.get('REVENUECAT_WEBHOOK_AUTH') || '').trim();   // a space or line break pasted with the secret must not lock RevenueCat out
 const OWNER = 'support@rafiq-arabic.com';
 const same = (a: string, b: string) => { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; };
 
 Deno.serve(async (req) => {
   if (!AUTH) return new Response('not ready', { status: 503 });
-  if (!same(req.headers.get('authorization') || '', `Bearer ${AUTH}`)) return new Response('unauthorised', { status: 401 });
+  const sent = (req.headers.get('authorization') || '').trim();      // "Bearer <secret>", or just the secret if RevenueCat's form was filled in that way
+  if (!same(sent, `Bearer ${AUTH}`) && !same(sent, AUTH)) return new Response('unauthorised', { status: 401 });
   const body = await req.json().catch(() => null);
   const e = body?.event;
   if (!e) return new Response('no event', { status: 400 });
