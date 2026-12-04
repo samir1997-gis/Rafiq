@@ -56,11 +56,11 @@ Privacy policy: https://rafiq-arabic.com/privacy.html
 **URLs:** Support https://rafiq-arabic.com/help.html · Marketing https://rafiq-arabic.com · Privacy https://rafiq-arabic.com/privacy.html
 **Copyright:** 2026 Rafiq
 
-**Subscriptions** (App Store Connect → Subscriptions, one group "Rafiq"; ids as `supabase/functions/_shared/store.ts` reads them):
+**Subscriptions** (App Store Connect → Subscriptions, one group "Rafiq"; ids as created on 4 Dec 2026: Essentials without the s, `rafiq_essential_…`; `supabase/functions/_shared/store.ts` and `app/app-store.js` read both):
 | Product id | Name shown | Period | Introductory offer |
 |---|---|---|---|
-| rafiq_essentials_monthly | Essentials (monthly) | 1 month | Free, 1 week |
-| rafiq_essentials_yearly | Essentials (yearly) | 1 year | Free, 1 week |
+| rafiq_essential_monthly | Essentials (monthly) | 1 month | Free, 1 week |
+| rafiq_essential_yearly | Essentials (yearly) | 1 year | Free, 1 week |
 | rafiq_complete_monthly | Complete (monthly) | 1 month | Free, 1 week |
 | rafiq_complete_yearly | Complete (yearly) | 1 year | Free, 1 week |
 Prices (owner, 4 Dec 2026): the store's 15% (small business programmes; enrol first) is split 50/50 with the user,
@@ -69,8 +69,8 @@ nearest store price point. The website keeps its prices. Same prices on Google P
 
 | Product id | Website | App Store / Google Play |
 |---|---|---|
-| rafiq_essentials_monthly | £6.99 | £7.49 |
-| rafiq_essentials_yearly | £49.99 | £53.99 |
+| rafiq_essential_monthly | £6.99 | £7.49 |
+| rafiq_essential_yearly | £49.99 | £53.99 |
 | rafiq_complete_monthly | £11.99 | £12.99 |
 | rafiq_complete_yearly | £79.99 | £86.99 |
 

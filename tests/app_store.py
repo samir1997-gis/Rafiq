@@ -17,8 +17,8 @@ CAP = """window.__buys=[];window.Capacitor={isNativePlatform:()=>true,getPlatfor
   getOfferings:async()=>({current:{availablePackages:[
    {identifier:'$rc_annual',packageType:'ANNUAL',product:{identifier:'rafiq_complete_yearly',priceString:'£79.99',pricePerMonthString:'£6.67',introPrice:{price:0}}},
    {identifier:'$rc_monthly',packageType:'MONTHLY',product:{identifier:'rafiq_complete_monthly',priceString:'£11.99'}},
-   {identifier:'ess_y',packageType:'ANNUAL',product:{identifier:'rafiq_essentials_yearly',priceString:'£49.99',pricePerMonthString:'£4.17',introPrice:{price:0}}},
-   {identifier:'ess_m',packageType:'MONTHLY',product:{identifier:'rafiq_essentials_monthly',priceString:'£6.99'}}]}}),
+   {identifier:'ess_y',packageType:'ANNUAL',product:{identifier:'rafiq_essential_yearly',priceString:'£49.99',pricePerMonthString:'£4.17',introPrice:{price:0}}},
+   {identifier:'ess_m',packageType:'MONTHLY',product:{identifier:'rafiq_essential_monthly',priceString:'£6.99'}}]}}),
   purchasePackage:async o=>{window.__buys.push(o.aPackage.product.identifier);throw {userCancelled:true}},
   restorePurchases:async()=>({customerInfo:{entitlements:{active:{}}}})}}};"""
 BILL = {"plan": "complete", "status": "active", "interval": "year", "source": "stripe", "current_period_end": "2027-05-01T00:00:00Z", "cancel_at_period_end": False, "has_customer": True}

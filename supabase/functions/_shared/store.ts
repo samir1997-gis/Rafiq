@@ -2,13 +2,14 @@
 // tests/store_webhook.py runs it under Node. store-webhook applies the result.
 // In the apps, RevenueCat's app user id is the Supabase account id (Purchases.logIn(user.id)).
 // Product ids carry the plan and the period, as Stripe's lookup keys do: rafiq_complete_monthly, rafiq_essentials_yearly
+// (Apple's Essentials ids are rafiq_essential_monthly / rafiq_essential_yearly, no s: "essential" matches both)
 // (Google's arrive as "<subscription>:<base plan>", e.g. rafiq_complete:yearly).
 export type Plan = 'essentials' | 'complete';
 export type Source = 'apple' | 'google';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const LIVE = ['active', 'trialing', 'past_due'];
 
-export const planOf = (id?: string | null): Plan | null => !id ? null : /complete/i.test(id) ? 'complete' : /essentials/i.test(id) ? 'essentials' : null;
+export const planOf = (id?: string | null): Plan | null => !id ? null : /complete/i.test(id) ? 'complete' : /essential/i.test(id) ? 'essentials' : null;
 export const intervalOf = (id?: string | null) => /year|annual/i.test(id || '') ? 'year' : 'month';
 export const sourceOf = (store?: string): Source | null => store === 'APP_STORE' || store === 'MAC_APP_STORE' ? 'apple' : store === 'PLAY_STORE' ? 'google' : null;
 export const live = (status?: string | null) => LIVE.includes(status || '');

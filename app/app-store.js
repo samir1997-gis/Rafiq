@@ -82,7 +82,7 @@
   const msg = t => { document.getElementById('spMsg').textContent = t || ''; };
 
   let interval = 'year', packs = {}, configured = null;
-  const planOf = id => (/complete/.test(id) ? 'complete' : /essentials/.test(id) ? 'essentials' : null);
+  const planOf = id => (/complete/.test(id) ? 'complete' : /essential/.test(id) ? 'essentials' : null);   // Apple's ids: rafiq_essential_monthly/_yearly
   const intervalOf = (id, pk) => (/year|annual/.test(id) || pk.packageType === 'ANNUAL' ? 'year' : 'month');
   function paint(){
     box.querySelectorAll('.sp-seg button').forEach(b => b.classList.toggle('on', b.dataset.i === interval));
