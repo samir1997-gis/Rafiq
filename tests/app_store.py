@@ -5,7 +5,7 @@ The website's pages are unchanged. Runs on app/www (built with node app/build-we
   python3 .claude/skills/webapp-testing/scripts/with_server.py --server "python3 -m http.server 8766 -d app/www >/dev/null 2>&1" --port 8766 \
     --server "python3 -m http.server 8767 >/dev/null 2>&1" --port 8767 -- python3 tests/app_store.py
 """
-import json, os, subprocess, sys
+import re, json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from startup_speed import FAKE, MIRROR
 from playwright.sync_api import sync_playwright
@@ -26,8 +26,10 @@ ok, errors = [], []
 def ctx(b, init, keyed=False):
     c = b.new_context(viewport={"width": 390, "height": 844})
     for pat in ("**/vendor/supabase.js", "**/@supabase/**"): c.route(pat, lambda r: r.fulfill(status=200, content_type="application/javascript", body=FAKE))
-    if keyed: c.route("**/app-store.js", lambda r: r.fulfill(status=200, content_type="application/javascript",
-                     body=open(os.path.join(ROOT, "app/www/app-store.js")).read().replace("ios: ''", "ios: 'appl_test'")))
+    # the shipped key is swapped for a test one, or emptied to show the app before the store is set up
+    key = "ios: 'appl_test'" if keyed else "ios: ''"
+    c.route("**/app-store.js", lambda r: r.fulfill(status=200, content_type="application/javascript",
+            body=re.sub(r"ios: '[^']*'", key, open(os.path.join(ROOT, "app/www/app-store.js")).read())))
     calls = []; c.route("**/functions/v1/billing", lambda r: (calls.append(1), r.fulfill(status=200, content_type="application/json", body="{}")))
     c.add_init_script(init + "localStorage.setItem('rafiq_progress_mirror',%s);localStorage.setItem('rafiq_onboarded','u1');" % json.dumps(json.dumps(MIRROR)))
     p = c.new_page(); p.on("pageerror", lambda e: errors.append(str(e)) if "registerPlugin" not in str(e) else None)   # the stand-in app has no plugin registry

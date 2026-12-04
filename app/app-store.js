@@ -14,7 +14,7 @@
   if(!(C && C.isNativePlatform && C.isNativePlatform())) return;
   const IOS = C.getPlatform && C.getPlatform() === 'ios';
   // RevenueCat's public SDK keys (appl_… and goog_…): safe to ship in an app. Filled in once RevenueCat is set up (#346).
-  const KEYS = { ios: '', android: '' };
+  const KEYS = { ios: 'appl_rAUaDvTpTImbRIafxkuYxboHzVX', android: '' };
   const KEY = IOS ? KEYS.ios : KEYS.android;
   const STORE = IOS ? 'the App Store' : 'Google Play';
   const MANAGE = IOS ? 'https://apps.apple.com/account/subscriptions' : 'https://play.google.com/store/account/subscriptions';
