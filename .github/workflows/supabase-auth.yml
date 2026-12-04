@@ -43,9 +43,7 @@ jobs:
           CONFIRM: ${{ inputs.confirm_email }}
           SENDER: ${{ inputs.sender }}
           TEMPLATES: templates-src/supabase/email-templates
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-          APPLE_KEY_ID: ${{ secrets.APPLE_KEY_ID }}
-          APPLE_SERVICES_ID: ${{ secrets.APPLE_SERVICES_ID }}
-          APPLE_P8: ${{ secrets.APPLE_P8 }}
+          APPLE_SIGNIN_KEY: ${{ secrets.APPLE_SIGNIN_KEY }}
+          APPLE_SIGNIN_KEY_ID: ${{ secrets.APPLE_SIGNIN_KEY_ID }}
           CMD: ${{ inputs.command }}
         run: node tools/supabase-auth.js "$CMD"
