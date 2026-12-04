@@ -2,7 +2,7 @@
 
 Paste into App Store Connect and the Play Console. Name and subtitle were checked with TypeSafe
 (`tools/typesafe-exp/store_listing.py`: 5.56 of 6, ahead of "Learn Arabic & Salah" and "Learn Arabic for Salah").
-Every claim matches the app (2.3): 785 words with audio, 36 conversations, 12 units, every word of the salah and 10 short surahs.
+Every claim matches the app (2.3): 875 words with audio, 48 conversations, 16 units, every word of the salah and 10 short surahs.
 
 ## App Store
 
@@ -30,7 +30,7 @@ YOUR SALAH, WORD BY WORD
 FROM THE FIRST LETTER
 • A reading starter: the letters in shape families, how they join, the vowel marks
 • The basics: say your first sentence with your own name
-• 12 everyday units, 36 conversations and 785 words with audio, all fully vowelled
+• 16 everyday units, 48 conversations and 875 words with audio, all fully vowelled
 • Grammar one idea at a time, in plain English
 
 PRACTISE AND REMEMBER
