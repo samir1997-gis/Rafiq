@@ -10,7 +10,8 @@ const ROOT = path.join(__dirname, '..'), WWW = path.join(__dirname, 'www');
 const SUPABASE = '2.119.0';                        // pinned: the website's @2 resolves to this today
 const SKIP_PAGES = new Set(['index.html', 'admin.html']);
 const SKIP_JS = new Set(['build-manifest.js', 'sw.js']);   // the website's offline helper: not used inside the app
-const SAFE_TOP = '\n<style id="app-safe-top">body{padding-top:env(safe-area-inset-top,0px)!important}' +
+const SAFE_TOP = '\n<style id="app-safe-top">html{background:#F1ECE0}@media(prefers-color-scheme:dark){html:not([data-theme=light]){background:#1B1815}}html[data-theme=dark]{background:#1B1815}' +   // the page's own colour from its first moment: no flash between pages
+  'body{padding-top:env(safe-area-inset-top,0px)!important}' +
   '.nav{top:env(safe-area-inset-top,0px)!important}.lx{min-height:calc(100dvh - env(safe-area-inset-top,0px))!important}' +
   'html::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--paper,#F1ECE0);z-index:1000;pointer-events:none}</style>';
 const DIRS = ['audio', 'sounds', 'pics', 'icons'];
