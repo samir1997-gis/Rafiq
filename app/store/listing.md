@@ -91,11 +91,16 @@ Data collected, all **linked to the user**, **not used for tracking**, purpose *
 | User content → Other user content | questions to Ask Rafiq; sentences typed in answers |
 | Diagnostics → Other diagnostic data | device and browser type, only when the learner sends a report |
 
+Not collected: audio. "Record yourself" stays on the phone; spoken answers are turned into text by the phone's own speech recognition.
+
 The app's `PrivacyInfo.xcprivacy` says the same.
 
 ## Age rating
 
-No objectionable content in any category: rate **4+**. If App Store Connect asks about AI assistants or chat, answer **yes**: Ask Rafiq is an AI tutor, limited by its instructions to Arabic and the course; answers can be reported (⚑).
+No objectionable content in any category, but override to **13+** (owner, 4 Dec 2026): the terms' minimum age is 13, and Apple
+asks the rating to match it; Ask Rafiq is an open AI chat. Not "Made for Kids". If App Store Connect asks about AI assistants or chat,
+answer **yes**: Ask Rafiq is an AI tutor, limited by its instructions to Arabic and the course; answers can be reported (⚑).
+China mainland: not offered (AI chat there needs a CAC licence); App Compliance → AIGC in China: **No**.
 
 ## App Review information
 

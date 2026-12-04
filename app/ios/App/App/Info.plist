@@ -4,6 +4,10 @@
 <dict>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Rafiq uses the microphone when you record yourself or answer out loud, so you can hear your Arabic and check what you said. Recordings stay on your phone.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Rafiq turns what you say into text to check your spoken Arabic answers.</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
