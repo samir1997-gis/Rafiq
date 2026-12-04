@@ -47,9 +47,9 @@ main is still the old website; the backend on wip is now ahead of it, so re-run 
    secret = JWT from Team ID 4GU8WC494A + Key ID + .p8 (expires every 6 months: offered a workflow that renews it from GitHub secrets
    APPLE_SIGNIN_KEY / APPLE_SIGNIN_KEY_ID; owner's choice).
 2. **Review account:** GitHub secret REVIEW_PASSWORD, then Supabase users → `review-account`.
-3. **RevenueCat webhook:** GitHub secret REVENUECAT_WEBHOOK_AUTH; RevenueCat → Integrations → Webhooks → store-webhook URL with
-   "Bearer <secret>"; Apple's server notification URL (from RevenueCat) in App Information. The webhook code goes live only when wip
-   reaches main: must happen before launch.
+3. **RevenueCat webhook:** DONE 4 Dec: secret REVENUECAT_WEBHOOK_AUTH set, Backend deploy run on wip, RevenueCat's webhook to
+   .../functions/v1/store-webhook answers 200 (the function trims the secret and takes it with or without "Bearer"). Left: Apple's
+   server notification URL (from RevenueCat's App Store app settings) in App Store Connect → App Information, production and sandbox.
 4. Small Business Program (owner applied?); RevenueCat's "Could not check" on products should clear once the agreement is active.
 5. Version page: screenshots (fresh ones from TestFlight), description from `app/store/listing.md` (update the subtitle line there if
    changed), review notes and sign-in; a Plans screenshot on each subscription. Then Submit.
