@@ -565,6 +565,7 @@ async function resetProgress(){
     } else if(s.kind === 'trial' && s.team){
       $('planName').textContent = 'Team account';
       $('planInfo').textContent = 'Complete, free. Nothing to pay.';
+      acts.append(btn('See plans', 'plans.html', 'a'));   // so an app reviewer on the review account can find the subscriptions (#351)
     } else if(s.kind === 'trial'){
       $('planName').textContent = 'Free week';
       $('planInfo').textContent = `${s.daysLeft} day${s.daysLeft===1?'':'s'} left, until ${P.dateText(s.trialEndsAt)}. No card needed.`;
