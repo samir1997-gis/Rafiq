@@ -81,7 +81,7 @@
   main.appendChild(box);
   const msg = t => { document.getElementById('spMsg').textContent = t || ''; };
 
-  let interval = 'year', packs = {}, configured = null;
+  let interval = 'year', packs = {}, configured = null, why = '';
   const planOf = id => (/complete/.test(id) ? 'complete' : /essential/.test(id) ? 'essentials' : null);   // Apple's ids: rafiq_essential_monthly/_yearly
   const intervalOf = (id, pk) => (/year|annual/.test(id) || pk.packageType === 'ANNUAL' ? 'year' : 'month');
   function paint(){
@@ -108,13 +108,14 @@
 
   async function setup(){
     const R = C.Plugins && C.Plugins.Purchases, uid = typeof currentUserId === 'function' ? await currentUserId().catch(() => null) : null;
-    if(!R || !KEY || !uid){ configured = false; paint(); return null; }
+    if(!R || !KEY || !uid){ why = !R ? 'no store plugin' : !KEY ? 'no store key' : 'not signed in'; configured = false; paint(); return null; }
     try{
       await R.configure({ apiKey: KEY, appUserID: uid });       // purchases belong to this Rafiq account
       const o = await R.getOfferings(), cur = o && o.current;
       (cur ? cur.availablePackages : []).forEach(pk => { const id = pk.product.identifier, p = planOf(id); if(p) packs[p + ':' + intervalOf(id, pk)] = pk; });
       configured = Object.keys(packs).length > 0;
-    }catch(_){ configured = false; }
+      if(!configured) why = cur ? 'the plans have no products' : 'no current offering';
+    }catch(e){ configured = false; why = String((e && (e.message || e.code)) || e).slice(0, 160); }
     paint(); return configured ? R : null;
   }
   const ready = setup();
@@ -126,7 +127,7 @@
   }
   box.querySelectorAll('[data-buy]').forEach(b => b.onclick = async () => {
     const R = await ready, pk = packs[b.closest('.sp-card').dataset.plan + ':' + interval];
-    if(!R || !pk) return;
+    if(!R || !pk){ msg('Subscriptions aren’t available just now. Please try again in a little while.' + (why ? ' (' + why + ')' : '')); return; }
     const label = b.textContent; b.disabled = true; b.textContent = `Opening ${STORE}…`; msg('');
     try{
       await R.purchasePackage({ aPackage: pk });
@@ -140,7 +141,7 @@
   });
   document.getElementById('spRestore').onclick = async e => {
     const R = await ready, b = e.target;
-    if(!R){ msg('Subscriptions in the app are opening soon.'); return; }
+    if(!R){ msg('Subscriptions aren’t available just now. Please try again in a little while.' + (why ? ' (' + why + ')' : '')); return; }
     b.disabled = true; b.textContent = 'Restoring…'; msg('');
     try{
       const r = await R.restorePurchases(), active = r && r.customerInfo && Object.keys(r.customerInfo.entitlements && r.customerInfo.entitlements.active || {}).length;
