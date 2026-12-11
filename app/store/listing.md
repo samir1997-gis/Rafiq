@@ -22,10 +22,10 @@ Understand every word of your salah, and learn the Arabic Muslims use, a few min
 Rafiq takes you from the very first letter to real conversations. Every lesson is short, every word has audio, and Rafiq brings words back just before you'd forget them, so they stick.
 
 YOUR SALAH, WORD BY WORD
-• Every word of the prayer explained, from the opening takbīr to the closing salām
+• Every word of the prayer explained, from the opening takbir to the closing salam
 • 10 short surahs, word by word
 • Pray along: the whole prayer at praying pace, each word lit with its meaning
-• Start with the 20 words you say most: over half of everything you say in a four-rakʿah prayer
+• Start with the 20 words you say most: over half of everything you say in a four-rakah prayer
 
 FROM THE FIRST LETTER
 • A reading starter: the letters in shape families, how they join, the vowel marks
