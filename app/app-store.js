@@ -110,8 +110,9 @@
     const R = C.Plugins && C.Plugins.Purchases, uid = typeof currentUserId === 'function' ? await currentUserId().catch(() => null) : null;
     if(!R || !KEY || !uid){ why = !R ? 'no store plugin' : !KEY ? 'no store key' : 'not signed in'; configured = false; paint(); return null; }
     try{
-      await R.configure({ apiKey: KEY, appUserID: uid });       // purchases belong to this Rafiq account
-      const o = await R.getOfferings(), cur = o && o.current;
+      const within = (pr, what) => Promise.race([pr, new Promise((_, no) => setTimeout(() => no(new Error(what + ' took too long')), 12000))]);   // never wait for ever
+      await within(R.configure({ apiKey: KEY, appUserID: uid }), 'the store set-up');       // purchases belong to this Rafiq account
+      const o = await within(R.getOfferings(), 'the price list'), cur = o && o.current;
       (cur ? cur.availablePackages : []).forEach(pk => { const id = pk.product.identifier, p = planOf(id); if(p) packs[p + ':' + intervalOf(id, pk)] = pk; });
       configured = Object.keys(packs).length > 0;
       if(!configured) why = cur ? 'the plans have no products' : 'no current offering';
