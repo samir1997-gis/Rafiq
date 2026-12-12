@@ -55,7 +55,8 @@ def events(C):
     for a, _ in C.get("punch", []): add(pick("punch"), "swoosh", a)
     for c in C["caps"]:                                                       # other stressed words pop with a tap
         for w, s, em in c[2]:
-            if em and round(s, 2) not in punches | stepped: add(pick("emph"), "tap", s)
+            if em and round(s, 2) not in punches | stepped and not any(p[0] <= s < p[1] and p[2] != "app" for p in C.get("panels", [])):
+                add(pick("emph"), "tap", s)                                   # (captions are hidden under a panel: its tiles tap)
     if C.get("split") and C["split"][0] >= 0:
         s0, s1 = C["split"]
         add("charge-swoosh", "charge", s0); add("n03", "boom", s0)            # builds and lands on the cut
@@ -77,6 +78,8 @@ def events(C):
             add(pick("punch"), "swoosh", p1 - .15)                            # slides out
             if round(p1, 2) not in starts: add("shutter", "hit", p1)          # back to the speaker: a new shot
         for w in o.get("words", []): add(pick("emph"), "tap", w[2])
+        for t_ in o.get("hits", []): add(pick("emph"), "tap", t_)            # a graphic's own moments: a word or card landing
+        for t_ in o.get("slams", []): add("n03", "boom", t_, -3); add("shutter", "hit", t_)   # a big word slamming down
         for l in o.get("lines", []): add(pick("emph"), "tap", l[3])
         if kind == "wall" and o.get("pre"): add(pick("title"), "hit", o["pre_t"])
         if kind == "wall": add("charge-taps", "charge", o["light"] + o["dur"]); add("shutter", "hit", o["stat"]); add("n03", "boom", o["stat"], -3)
@@ -87,6 +90,6 @@ def events(C):
     busy = [e[1] + info(e[0])[1] for e in E]                                  # when each sound lands
     for c in C["caps"]:                                                       # every caption line appears with a soft tap,
         t = c[0]                                                              # unless another sound already lands there
-        if any(p[0] <= t < p[1] for p in C.get("panels", [])) or any(abs(t - b) < .15 for b in busy): continue
+        if any(p[0] <= t < p[1] and p[2] != "app" for p in C.get("panels", [])) or any(abs(t - b) < .15 for b in busy): continue   # (an app panel keeps its captions)
         add(pick("text"), "text", t); busy.append(t)
     return sorted(E, key=lambda e: e[1])

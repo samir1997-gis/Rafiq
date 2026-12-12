@@ -12,13 +12,13 @@
 })();
 </script>
 <script src="theme.js?v=2"></script>
-<script src="pwa.js?v=2"></script>
+<script src="pwa.js?v=3"></script>
 <script>(function(){var t;try{t=localStorage.getItem('rafiq_team')}catch(_){}if(t||!/(^|\.)rafiq-arabic\.com$/.test(location.hostname))return;var b=document.createElement('script');b.defer=true;b.src='https://static.cloudflareinsights.com/beacon.min.js';b.setAttribute('data-cf-beacon','{"token": "f18a63c922fa4e15952e791d19df7b06"}');document.head.appendChild(b)})()</script><!-- Cloudflare Web Analytics: visits, no cookies (#186); not on the Rafiq team's own devices (#191), nor test copies like raw.githack.com previews -->
 <title>Practise — Rafiq</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Karla:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=902">
+<link rel="stylesheet" href="site.css?v=904">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317262B'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23F1ECE0' font-family='serif'%3E%D8%B1%3C/text%3E%3Ccircle cx='46' cy='19' r='4' fill='%23B4322A'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -79,6 +79,7 @@
 .bigcta .bc-d{font-size:13px;opacity:.72;margin-top:3px}
 .bigcta .bc-go{background:var(--verdigris);color:#fff;border-radius:5px;padding:11px 20px;font-size:14.5px;white-space:nowrap}
 .plist{display:grid;gap:12px;margin-top:22px}
+@media (min-width:1100px){.plist{grid-template-columns:1fr 1fr;gap:14px}}
 .prow{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--rule);
   border-radius:12px;padding:16px 16px 16px 14px;transition:transform var(--press,120ms) var(--ease-out,ease-out),border-color .15s;touch-action:manipulation}
 .prow:active{transform:scale(.985)}
@@ -118,6 +119,7 @@
 .sb-card{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:22px 20px 20px}
 .sb-prompt{text-align:center;margin-bottom:6px}
 .sb-pic{font-size:44px;line-height:1.2}
+.sb-pic .wpic{display:block;width:104px;height:104px;margin:0 auto}
 .sb-en{font-size:20px;font-weight:600;margin-top:4px}
 .sb-how{font-size:1rem;font-weight:600;color:var(--ink);margin-top:10px}
 /* the Pray along cue (learn.html): Listen, then whose turn it is */
@@ -215,7 +217,7 @@
   </section>
   <div id="picker"></div>
 </main>
-<script src="vocab-data.js?v=20260930"></script>
+<script src="vocab-data.js?v=20261113a"></script>
 <script src="scenes-data.js?v=20260922"></script>
 <script>
 /* Both apps keep their own schedule; the dashboard just reports on each. */
@@ -305,9 +307,9 @@ const seen=id=>typeof Progress!=='undefined'&&Progress.hasSeen(id);
         return `<div class="qgrid salah-grid">`+cards.map(c=>`<a class="qcard" href="${c.href}"><div class="qa">${c.ar}</div><div class="qt">${c.t}</div>
           <div class="qd">${c.d}</div><div class="qm">${c.m}</div></a>`).join('')+`</div>`; }},
     essentials:{icon:'📅', t:'Everyday essentials', cx:'',
-      d:'Numbers, days, months, colours and telling the time',
+      d:'Numbers, days, months, colours, telling the time and the body',
       get m(){ const n=ESSENTIALS.reduce((a,s)=>a+RafiqEssentials.known(s),0);
-        return `${ESSENTIALS.length} sets · tap to hear`+(n?` · <b>${n}</b> known`:''); },
+        return `${ESSENTIALS.length+(window.RafiqBody?1:0)} sets · tap to hear`+(n?` · <b>${n}</b> known`:''); },
       intro:'The everyday basics in one place: a table to look things up in, and a short drill for each.',
       body:()=>`<div id="essentials"></div>`,
       mount:()=>RafiqEssentials.mount(document.getElementById('essentials'))}
@@ -363,25 +365,29 @@ const seen=id=>typeof Progress!=='undefined'&&Progress.hasSeen(id);
   <a href="settings.html"><span class="ti">إِعْدادات</span>Settings</a>
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="auth.js?v=10"></script>
-<script src="plan.js?v=20261001live"></script>
+<script src="auth.js?v=12"></script>
+<script src="plan.js?v=20261104store"></script>
 <script src="fsrs.js?v=20260929"></script>
-<script src="progress.js?v=20261001c"></script>
-<script src="drills-data.js?v=20260930h"></script>
-<script src="path-data.js?v=20260930b"></script>
-<script src="alphabet-data.js?v=20260930b"></script>
-<script src="basics-data.js?v=4"></script>
-<script src="path.js?v=20260930f"></script>
+<script src="progress.js?v=20261022a"></script>
+<script src="drills-data.js?v=20261113h"></script>
+<script src="path-data.js?v=20261113b"></script>
+<script src="pics.js?v=2"></script>
+<script src="alphabet-data.js?v=20261022a"></script>
+<script src="basics-data.js?v=5"></script>
+<script src="path.js?v=20261113c"></script>
 <script src="salah-data.js?v=1"></script>
-<script src="salah.js?v=6"></script>
+<script src="salah.js?v=8"></script>
 <script src="audio.js?v=904"></script>
 <script src="sounds.js?v=1"></script>
-<script src="spelling.js?v=4"></script>
+<script src="spelling.js?v=5"></script>
 <script src="essentials-data.js?v=1"></script>
-<script src="essentials.js?v=1"></script>
+<script src="body-data.js?v=2"></script>
+<script src="body.js?v=2"></script>
+<script src="essentials.js?v=2"></script>
 <script src="arkb.js?v=3" defer></script>
 <script>RafiqPlan.requirePlan();</script>
-<script src="nav.js?v=20261001"></script>
+<script src="nav.js?v=20261105c"></script>
+<script src="tour.js?v=2" defer></script>
 <script>
 requireLogin();
 </script>

@@ -26,6 +26,10 @@
     essentials: { monthly:'£6.99',  yearly:'£49.99' },
     complete:   { monthly:'£11.99', yearly:'£79.99' },
   };
+  // The website's prices. The apps sell through the App Store and Google Play at their own (higher) prices, shown on
+  // the app's Plans screen, so inside the app no price is named here.
+  const inApp = () => !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
+  const priceLine = plan => inApp() ? '' : `${PRICES[plan].yearly} a year or ${PRICES[plan].monthly} a month.`;
   const PAYING = ['active','trialing','past_due'];
   const CACHE = 'rafiq_billing';
   const KEY = 'rafiq_checks';
@@ -37,17 +41,17 @@
 
   /* Where the account stands:
        kind 'paid'  — a subscription (plan, interval, periodEnd, cancelAtPeriodEnd)
-            'trial' — in the free week (daysLeft, trialEndsAt)
+            'trial' — in the free week (daysLeft, trialEndsAt; team: a team account made free for years, #339)
             'ended' — free week over, no plan
             'unknown' — not loaded yet (treated as allowed) */
   function state(){
     if(!row) return {kind:'unknown'};
     const s = { plan:row.plan, status:row.status, interval:row.interval, trialEndsAt:row.trial_ends_at ? new Date(row.trial_ends_at) : null,
                 periodEnd:row.current_period_end ? new Date(row.current_period_end) : null, cancelAtPeriodEnd:!!row.cancel_at_period_end,
-                hasCustomer:!!row.stripe_customer_id };
+                hasCustomer:!!row.stripe_customer_id, source:row.source || 'stripe' };   // source: stripe | apple | google (#345)
     if(row.plan && PAYING.includes(row.status)) return {...s, kind:'paid'};
     const left = s.trialEndsAt ? s.trialEndsAt - Date.now() : -1;
-    if(left > 0) return {...s, kind:'trial', daysLeft:Math.ceil(left / DAY)};
+    if(left > 0) return {...s, kind:'trial', daysLeft:Math.ceil(left / DAY), team:left > 366 * DAY};
     return {...s, kind:'ended'};
   }
 
@@ -134,5 +138,5 @@
     document.body.appendChild(d);
   }
   const dateText = d => d ? d.toLocaleDateString('en-GB', { day:'numeric', month:'long', year: d.getFullYear()!==new Date().getFullYear() ? 'numeric' : undefined }) : '';
-  window.RafiqPlan = { BETA, ESSENTIALS_CHECKS, PRICES, tier, isComplete, checksLeft, useCheck, requirePlan, state, load, call, dateText };
+  window.RafiqPlan = { BETA, ESSENTIALS_CHECKS, PRICES, priceLine, tier, isComplete, checksLeft, useCheck, requirePlan, state, load, call, dateText };
 })();

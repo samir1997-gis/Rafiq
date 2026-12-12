@@ -1,0 +1,112 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:AR;src:url(fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2)}
+@font-face{font-family:FR;src:url(fonts/fredoka-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:FR;src:url(fonts/fredoka-latin-600-normal.woff2);font-weight:600}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+.tile{position:absolute;width:210px;height:150px;margin:-75px 0 0 -105px;border-radius:30px;background:#FBF6EA;border:5px solid #E9B949;
+  box-shadow:0 18px 40px rgba(23,38,43,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;will-change:transform}
+.tile .ar{font-family:AR;font-size:66px;line-height:1.1;color:#17262B;direction:rtl}.tile .en{font-family:FR;font-weight:600;font-size:27px;color:#2E7263;margin-top:2px}
+.tile.held{border-color:#C8372D;box-shadow:0 0 0 8px rgba(233,185,73,.55),0 22px 50px rgba(23,38,43,.45)}
+#card{position:absolute;left:70px;right:70px;top:230px;height:300px;border-radius:44px;background:rgba(251,246,234,.96);box-shadow:0 24px 60px rgba(23,38,43,.35);display:none}
+#card .n{position:absolute;left:34px;top:22px;font-family:FR;font-weight:700;font-size:34px;color:#C8372D}
+#card .s{position:absolute;left:0;right:0;top:40px;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:26px;direction:rtl}
+#card .s .w{font-family:AR;font-size:100px;color:#17262B;line-height:1.35}
+#card .slot{min-width:220px;height:130px;border:6px dashed #C8372D;border-radius:26px;display:flex;align-items:center;justify-content:center;font-family:AR;font-size:96px;color:#17262B}
+#card .slot.full{border:6px solid #E9B949;background:#E9B949}#card .slot.bad{border:6px solid #C8372D;background:#F6D5D0;color:#C8372D}
+#card .e{position:absolute;left:0;right:0;top:212px;text-align:center;font-family:FR;font-weight:700;font-size:56px;color:#2E7263}
+#card .e b{color:#C8372D}
+#ring{position:absolute;left:880px;top:560px;width:150px;height:150px;display:none}
+#ring svg{position:absolute;inset:0;transform:rotate(-90deg)}#ring circle{fill:none;stroke-width:14}#ring .bg{stroke:rgba(251,246,234,.5)}#ring .fg{stroke:#C8372D;stroke-dasharray:408}
+#ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:FR;font-size:84px;color:#FBF6EA;text-shadow:0 4px 14px rgba(0,0,0,.4)}
+#hook{position:absolute;left:50px;right:50px;top:250px;text-align:center;font-family:FR;font-weight:700;font-size:104px;line-height:1.04;color:#FBF6EA;
+  text-shadow:0 6px 24px rgba(23,38,43,.55),0 2px 0 rgba(23,38,43,.4)}
+#hook span{display:inline-block;margin:0 12px}#hook .loud{color:#E9B949;font-size:1.45em}
+#lab{position:absolute;left:0;right:0;top:300px;text-align:center;font-family:FR;font-weight:700;font-size:78px;color:#FBF6EA;text-shadow:0 6px 24px rgba(23,38,43,.55)}
+#ask{position:absolute;left:60px;right:60px;top:1610px;text-align:center;font-family:FR;font-weight:700;font-size:70px;line-height:1.1;color:#FBF6EA;
+  text-shadow:0 6px 24px rgba(23,38,43,.6)}#ask b{color:#E9B949}
+#flash{position:absolute;inset:0;background:#fff8e6;opacity:0}
+</style></head><body><div id="L"></div>
+<div id="card"><div class="n"></div><div class="s"></div><div class="e"></div></div>
+<div id="ring"><svg viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="65"/><circle class="fg" cx="75" cy="75" r="65"/></svg><b></b></div>
+<div id="hook"></div><div id="lab"></div><div id="ask"></div><div id="flash"></div>
+<script>
+let C = null, PH = null;
+const handAt = f => C.hand[Math.min(C.N - 1, Math.max(0, f))];
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), eo = x => 1 - Math.pow(1 - cl(x), 3), eio = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = x => { x = cl(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+function init() {
+  // the orbit's angle, integrated from its speed: slow, then the swipe flings it (C.fling) and it settles back
+  PH = C.PH;                                   // the orbit's angle per frame, solved in render.py
+  document.getElementById('L').innerHTML = C.words.map(([a, e], i) => `<div class="tile" id="t${i}"><span class="ar">${a}</span><span class="en">${e}</span></div>`).join('');
+}
+function update(t, layer) {
+  if (!PH) init();
+  const fi = Math.min(C.N - 1, Math.round(t * 30)), n = C.words.length, cx = C.cx, cy = C.cy, front = layer === 'front';
+  if (front) {
+    // the sentence card: a wrong pick sits in the slot in red until it's knocked out, then the right one in gold
+    const cd = document.getElementById('card'), R = C.card;
+    if (t >= R.c0) { cd.style.display = 'block';
+      if (!cd.dataset.k) { cd.dataset.k = 1; cd.querySelector('.n').textContent = R.n || '';
+        cd.querySelector('.s').innerHTML = `<div class="slot"></div>` + R.rest.map(w => `<span class="w">${w}</span>`).join(''); }
+      const k = back((t - R.c0) / .45); cd.style.transform = `translateY(${(1 - eo((t - R.c0) / .35)) * -300}px) scale(${.9 + .1 * k})`;
+      const A = C.attempts.filter(a => t >= a.land && (!a.back || t < a.back)).pop(), sl = cd.querySelector('.slot');
+      sl.className = 'slot' + (A ? (A.wrong ? ' bad' : ' full') : ''); sl.textContent = A ? C.words[A.k][0] : '';
+      sl.style.transform = A ? `scale(${1 + .25 * Math.exp(-(t - A.land) * 7)})` : 'none';
+      cd.querySelector('.e').innerHTML = A ? (A.wrong ? A.en : R.en.replace('___', `<b>${R.ans}</b>`)) : R.en.replace('___', '<b>___</b>');
+      const dt = A ? t - A.land : 9;
+      cd.style.marginLeft = (A && A.wrong && dt < .5 ? Math.sin(dt * 70) * 28 * (1 - dt / .5) : (A && dt < .25 ? Math.sin(dt * 80) * 10 : 0)) + 'px';
+      const sr = sl.getBoundingClientRect(); C.slot = [sr.left + sr.width / 2, sr.top + sr.height / 2];
+    } else cd.style.display = 'none';
+  }
+  // the tiles: each attempt's tile waits where his hand will reach (it leaves the orbit early), sits on his fingertip,
+  // flies into the gap; a wrong one is knocked back out into the orbit
+  const tip = f => { const h = handAt(f); return [h[0], h[1] - 22]; };
+  const AT = {}; C.attempts.forEach(a => { (AT[a.k] = AT[a.k] || []).push(a); });
+  C.words.forEach((w, i) => {
+    const el = document.getElementById('t' + i), th = PH[fi] + 2 * Math.PI * i / n;
+    let x = cx + C.rx * Math.cos(th), y = cy + C.ry * Math.sin(th), d = Math.sin(th), s = .74 + .26 * (d + 1) / 2, rot = -6 * Math.cos(th), o = 1, inFront = d >= 0, held = false;
+    for (const a of (AT[i] || [])) {
+      const P = tip(Math.round(a.contact * 30)), pre = a.contact - 1.0, S = C.slot || [700, 335];
+      if (t >= a.contact && t < a.rel) { const h = tip(fi), k = eo((t - a.contact) / .25); x = h[0]; y = h[1]; s += (1.05 - s) * k; rot *= 1 - k; inFront = true; held = true; }
+      else if (t >= a.rel && t < a.land) { const k = eio((t - a.rel) / (a.land - a.rel)), h = tip(Math.round(a.rel * 30));
+        x = h[0] + (S[0] - h[0]) * k; y = h[1] + (S[1] - h[1]) * k - Math.sin(k * Math.PI) * 120; s = 1.05 + .25 * Math.sin(k * Math.PI); rot = 12 * Math.sin(k * Math.PI * 2); inFront = true; }
+      else if (t >= a.land && (!a.back || t < a.back)) o = 0;
+      else if (a.back && t >= a.back && t < a.back + .8) { const k = eio((t - a.back) / .8);
+        x = S[0] + (x - S[0]) * k; y = S[1] + (y - S[1]) * k - Math.sin(k * Math.PI) * 160; rot = 40 * (1 - k); inFront = true; }
+      else continue;
+      break;
+    }
+    const show = front ? inFront : !inFront;
+    el.style.display = show && o > 0 ? 'flex' : 'none';
+    el.classList.toggle('held', held);
+    el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.zIndex = Math.round(1000 + y);
+    el.style.opacity = inFront ? 1 : .9; el.style.transform = `scale(${s}) rotate(${rot}deg)`;
+    el.style.filter = inFront ? 'none' : `brightness(${.82 + .18 * (d + 1)})`;
+  });
+  ['card', 'ring', 'hook', 'lab', 'ask', 'flash'].forEach(id => document.getElementById(id).style.visibility = front ? 'visible' : 'hidden');
+  if (!front) return;
+  // the hook: each word as Callum says it, the loud one slams down from huge
+  const hk = document.getElementById('hook');
+  if (t < C.hookEnd) { hk.style.display = 'block';
+    if (!hk.dataset.k) { hk.dataset.k = 1; hk.innerHTML = C.hook.map(([w, s, l], i) => `<span id="h${i}" class="${l ? 'loud' : ''}">${w}</span>`).join(' '); }
+    C.hook.forEach(([w, s, l], i) => { const el = document.getElementById('h' + i);
+      if (l) { const k = cl(t / Math.max(.15, s + .1)); el.style.opacity = 1; el.style.transform = `scale(${2.2 - 1.2 * Math.pow(k, 3) + (t > s + .1 ? .18 * Math.exp(-(t - s - .1) * 10) : 0)}) rotate(${-7 * (1 - Math.pow(k, 3))}deg)`; }
+      else { const k = eo((t - s + .06) / .25); el.style.opacity = i === 0 ? 1 : k; el.style.transform = `translateX(${(1 - k) * (i % 2 ? -260 : 260)}px)`; el.style.filter = `blur(${(1 - k) * 12}px)`; } });
+    const sh = C.hook.find(h => h[2]), a = t - (sh ? sh[1] + .1 : -9);
+    hk.style.transform = a > 0 && a < .3 ? `translate(${Math.sin(a * 90) * 26 * (1 - a / .3)}px,${Math.cos(a * 70) * 16 * (1 - a / .3)}px)` : 'none';
+    hk.style.opacity = 1 - eo((t - (C.hookEnd - .3)) / .3);
+  } else hk.style.display = 'none';
+  const fl = document.getElementById('flash'), fs = C.flashes.map(f => t - f).filter(a => a >= 0 && a < .3);
+  fl.style.opacity = fs.length ? .75 * (1 - fs[0] / .3) : 0;
+  const lb = document.getElementById('lab'), [l0, l1, ltxt] = C.lab;
+  if (t >= l0 && t < l1) { lb.style.display = 'block'; lb.textContent = ltxt; const k = eo((t - l0) / .25), o = eo((t - (l1 - .25)) / .25); lb.style.opacity = k * (1 - o); lb.style.transform = `scale(${1.3 - .3 * k})`; }
+  else lb.style.display = 'none';
+  // the 3-2-1s
+  const rg = document.getElementById('ring'), Q = C.cds.find(c => t >= c - .3 && t < c + 3);
+  if (Q !== undefined) { rg.style.display = 'block'; const a = t - Q, k = Math.floor(cl(a, 0, 2.999));
+    rg.querySelector('b').textContent = 3 - k; rg.querySelector('.fg').style.strokeDashoffset = 408 * cl(a / 3);
+    rg.style.opacity = eo((a + .3) / .3) * (1 - eo((a - 2.75) / .25)); }
+  else rg.style.display = 'none';
+  const ak = document.getElementById('ask'); if (t >= C.ask[0]) { ak.style.display = 'block'; ak.innerHTML = C.ask[1]; const k = eo((t - C.ask[0]) / .35); ak.style.opacity = k; ak.style.transform = `translateY(${(1 - k) * 60}px)`; } else ak.style.display = 'none';
+}
+</script></body></html>

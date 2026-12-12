@@ -65,6 +65,14 @@ alter table public.billing add column if not exists subscribed_email_sub text;
 alter table public.billing add column if not exists cancel_email_for text;
 -- when this account was last refunded automatically: the automatic refund is once per account
 alter table public.billing add column if not exists refunded_at timestamptz;
+-- "what stopped you?" (#380): when this account was asked, so it's asked once
+alter table public.billing add column if not exists asked_at timestamptz;
+-- The app stores (#345): where the plan was bought. Stripe on the website; Apple and Google in the apps, reported by
+-- RevenueCat (store-webhook). One row per account either way, so every page reads the plan the same.
+alter table public.billing add column if not exists source text not null default 'stripe';
+alter table public.billing add column if not exists store_product text;            -- the store's product id
+alter table public.billing add column if not exists store_transaction_id text;     -- the store's original transaction id
+alter table public.billing add column if not exists store_event_at timestamptz;    -- the newest store event applied (they can arrive out of order)
 
 -- Welcome email: when an address is confirmed, call the emails function. Google (and Apple)
 -- accounts are created already confirmed, so a new account that arrives confirmed counts too (#177).
@@ -248,11 +256,11 @@ grant execute on function public.admin_account_count() to service_role;
 
 -- Taps on the way to an account (#225): how many opened the sign-up form from "Start your free week",
 -- pressed Create account, or pressed Continue with Google, per day. Only the step and the day are kept,
--- nothing about who. login.html calls public.tap(step); the owner dashboard reads public.admin_taps(days).
+-- nothing about who. idle_signout counts people signed out after time away (#373). login.html calls public.tap(step); the owner dashboard reads public.admin_taps(days).
 create table if not exists private.taps (day date not null, step text not null, n int not null default 0, primary key (day, step));
 create or replace function public.tap(step text) returns void
 language sql volatile security definer set search_path = private as $$
-  insert into private.taps (day, step, n) select current_date, tap.step, 1 where tap.step in ('signup_page', 'create', 'google')
+  insert into private.taps (day, step, n) select current_date, tap.step, 1 where tap.step in ('signup_page', 'create', 'google', 'idle_signout')
   on conflict (day, step) do update set n = taps.n + 1
 $$;
 revoke all on function public.tap(text) from public;

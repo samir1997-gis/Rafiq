@@ -8,6 +8,9 @@
   const FILES={ok:'sounds/correct.mp3', no:'sounds/wrong.mp3'}, VOL={ok:0.7, no:0.6};
   const on=()=>{ try{ return localStorage.getItem('rafiq_sounds')!=='off'; }catch(_){ return true; } };
   let ctx=null; const buf={}, els={};
+  // iPhone mutes Web Audio on the silent switch while lesson clips (audio elements) still play: give the page the
+  // same "playback" session as those clips, so right and wrong sound whenever the words do (Safari 17+, the app)
+  try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(_){}
   function load(){
     if(ctx||!window.AudioContext&&!window.webkitAudioContext) return;
     try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(_){ ctx=null; return; }

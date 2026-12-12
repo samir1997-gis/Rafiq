@@ -3,6 +3,9 @@
    SUPABASE_ACCESS_TOKEN (account → Access Tokens) and, for apply, RESEND_API_KEY.
 
      node tools/supabase-auth.js show
+     node tools/supabase-auth.js apple            (APPLE_SIGNIN_KEY, APPLE_SIGNIN_KEY_ID: switches Sign in with Apple on)
+     node tools/supabase-auth.js redirects        (only adds the missing redirect addresses, e.g. the app's com.rafiqarabic.app://login)
+     node tools/supabase-auth.js providers        (read only: Google / Apple on or off, keys filled in or not)
      node tools/supabase-auth.js apply            (CONFIRM=yes|no|keep, SENDER=…, TEMPLATES=dir)
 
    apply sets: site address + redirect addresses (added to what's there),
@@ -15,7 +18,8 @@ const REF = 'gaajfahtrbdybjuunfhe';                 // the Rafiq project (see au
 const API = `https://api.supabase.com/v1/projects/${REF}/config/auth`;
 const TOKEN = process.env.SUPABASE_ACCESS_TOKEN;
 const SITE = 'https://rafiq-arabic.com';
-const REDIRECTS = [`${SITE}/login.html`, `${SITE}/reset-password.html`, `${SITE}/**`];
+const REDIRECTS = [`${SITE}/login.html`, `${SITE}/reset-password.html`, `${SITE}/**`,
+                   'com.rafiqarabic.app://login'];   // the iPhone and Android app's way back from Google / Apple (#35)
 const TEMPLATES = { confirmation: 'confirm-signup.html', recovery: 'reset-password.html', magic_link: 'sign-in-code.html' };
 
 async function call(method, body) {
@@ -62,6 +66,31 @@ function template(dir, file) {
   const cmd = process.argv[2] || 'show';
   const now = await call('GET');
   const sender = process.env.SENDER || 'hello@contact.rafiq-arabic.com';
+  if (cmd === 'redirects') {      // only adds the missing redirect addresses (the app's way back, #35); changes nothing else
+    const urls = new Set((now.uri_allow_list || '').split(',').map(x => x.trim()).filter(Boolean)), before = urls.size;
+    REDIRECTS.forEach(u => urls.add(u));
+    const after = urls.size > before ? await call('PATCH', { uri_allow_list: [...urls].join(',') }) : now;
+    console.log('redirect_urls:', after.uri_allow_list);
+    return;
+  }
+  if (cmd === 'providers') {      // which sign-in providers are on, and whether their keys are filled in (never prints a secret)
+    for (const p of ['google', 'apple']) console.log(p, { enabled: !!now['external_' + p + '_enabled'], client_id_set: !!now['external_' + p + '_client_id'], secret_set: !!now['external_' + p + '_secret'] });
+    return;
+  }
+  if (cmd === 'apple') {          // Sign in with Apple (#107): fills in the Apple provider and switches it on; run again before the secret ends (6 months)
+    const E = process.env, team = E.APPLE_TEAM_ID || '4GU8WC494A', sid = E.APPLE_SERVICES_ID || 'com.rafiqarabic.app.signin', app = 'com.rafiqarabic.app', kid = E.APPLE_SIGNIN_KEY_ID;
+    const need = ['APPLE_SIGNIN_KEY', 'APPLE_SIGNIN_KEY_ID'].filter(k => !E[k]);
+    if (need.length) { console.error('Missing GitHub secrets: ' + need.join(', ')); process.exit(1); }
+    const crypto = require('crypto'), b64 = o => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url'), nowS = Math.floor(Date.now() / 1000);
+    const exp = nowS + 60 * 60 * 24 * 180;                     // Apple allows at most 6 months
+    const head = b64({ alg: 'ES256', kid, typ: 'JWT' }), body = b64({ iss: team, iat: nowS, exp, aud: 'https://appleid.apple.com', sub: sid });
+    const pem = E.APPLE_SIGNIN_KEY.includes('BEGIN') ? E.APPLE_SIGNIN_KEY : Buffer.from(E.APPLE_SIGNIN_KEY, 'base64').toString();   // the .p8 text, or base64 of it
+    const sig = crypto.sign('sha256', Buffer.from(head + '.' + body), { key: pem, dsaEncoding: 'ieee-p1363' }).toString('base64url');
+    const after = await call('PATCH', { external_apple_enabled: true, external_apple_client_id: `${sid},${app}`, external_apple_secret: `${head}.${body}.${sig}` });
+    console.log('apple', { enabled: !!after.external_apple_enabled, client_ids: after.external_apple_client_id, secret_set: !!after.external_apple_secret,
+                           secret_valid_until: new Date(exp * 1000).toISOString().slice(0, 10) });
+    return;
+  }
   if (cmd === 'show') { console.log(JSON.stringify(summary(now), null, 2)); await resendCheck(sender); return; }
   if (cmd !== 'apply') { console.error('use: show | apply'); process.exit(1); }
 

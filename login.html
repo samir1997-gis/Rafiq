@@ -12,7 +12,7 @@
 })();
 </script>
 <script src="theme.js?v=2"></script>
-<script src="pwa.js?v=2"></script>
+<script src="pwa.js?v=3"></script>
 <script src="source.js?v=1"></script>
 <script>(function(){var t;try{t=localStorage.getItem('rafiq_team')}catch(_){}if(t||!/(^|\.)rafiq-arabic\.com$/.test(location.hostname))return;var b=document.createElement('script');b.defer=true;b.src='https://static.cloudflareinsights.com/beacon.min.js';b.setAttribute('data-cf-beacon','{"token": "f18a63c922fa4e15952e791d19df7b06"}');document.head.appendChild(b)})()</script><!-- Cloudflare Web Analytics: visits, no cookies (#186); not on the Rafiq team's own devices (#191), nor test copies like raw.githack.com previews -->
 <script>
@@ -23,7 +23,7 @@ try { if (!sessionStorage.getItem('rafiq_intro') && !matchMedia('(prefers-reduce
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Karla:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=902">
+<link rel="stylesheet" href="site.css?v=904">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317262B'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23F1ECE0' font-family='serif'%3E%D8%B1%3C/text%3E%3Ccircle cx='46' cy='19' r='4' fill='%23B4322A'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -143,6 +143,7 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
 .oauth[hidden],.obtn[hidden],.card.reset .oauth{display:none}
 .or{display:flex;align-items:center;gap:10px;margin:18px 0 12px;font-size:12px;color:var(--ink-soft)}
 .or::before,.or::after{content:"";flex:1;border-top:1px solid var(--rule)}
+.oauth.first:not([hidden]){display:flex;flex-direction:column}.oauth.first .or{order:3;margin:16px 0 4px}.oauth.first .obtn{margin-top:0}.oauth.first .obtn+.obtn{margin-top:10px}
 .obtn{width:100%;min-height:44px;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:3px;
   font:500 15px var(--la);cursor:pointer;touch-action:manipulation;transition:opacity var(--press,120ms) var(--ease-out,ease-out)}
 .obtn:active{opacity:.7}
@@ -230,6 +231,7 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
         Continue with Apple</button>
     </div>
     <div class="toggle" id="toggle">New here? <a data-mode="signup">Create an account</a></div>
+    <label class="note" style="display:block;cursor:pointer"><input type="checkbox" id="shared"> Shared device? Sign me out after a day away</label>
     <p class="note agree">By creating an account you agree to our <a href="terms.html" style="color:var(--ink-soft)">Terms</a> and <a href="privacy.html" style="color:var(--ink-soft)">Privacy policy</a>.</p>
     <p class="note"><a href="terms.html" style="color:var(--ink-soft)">Terms</a> · <a href="privacy.html" style="color:var(--ink-soft)">Privacy policy</a> · <a href="help.html" style="color:var(--ink-soft)">Help</a></p>
   </form>
@@ -330,7 +332,10 @@ const msgEl  = document.getElementById('msg');
 const pwEl   = document.getElementById('pw');
 const seg    = document.getElementById('seg');
 
-const pageUrl = (name) => new URL(name, location.href).href;
+// In the iPhone and Android app (#35) the page lives on the phone, so links that leave it (emails) point at the website
+const NATIVE = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
+const plugin = n => (Capacitor.Plugins && Capacitor.Plugins[n]) || Capacitor.registerPlugin(n);
+const pageUrl = (name) => new URL(name, NATIVE ? 'https://rafiq-arabic.com/' : location.href).href;
 const BTN_TEXT = { signin: 'Sign in', signup: 'Create account', reset: 'Send reset link' };
 
 // Supabase sends auth-link errors back in the hash (implicit flow) or the query (PKCE)
@@ -361,6 +366,11 @@ async function goIn(wait){
   window.location.href = dest;
 }
 
+// "Shared device" (#373): ticked, this browser signs out after a day away (auth.js reads rafiq_shared); otherwise after 30 days
+(() => { const c = document.getElementById('shared'); if (!c) return;
+  try { c.checked = localStorage.getItem('rafiq_shared') === '1'; } catch(_) {}
+  c.onchange = () => { try { c.checked ? localStorage.setItem('rafiq_shared', '1') : localStorage.removeItem('rafiq_shared'); } catch(_) {} };
+})();
 // If already logged in (including arriving from a confirmation link), go in
 (async () => {
   const err = linkError();
@@ -376,6 +386,7 @@ async function goIn(wait){
   }
   if (data && data.session) goIn();
   else if (new URLSearchParams(location.search).get('again')) showMsg('Rafiq has had a big update. Please sign in again to start fresh.', 'ok');
+  else if (new URLSearchParams(location.search).get('away')) { showMsg('You were signed out after a while away. Sign in to carry on: your progress is saved.', 'ok'); tap('idle_signout'); }
 })();
 
 /* Sign in with Google / Apple. Supabase says which providers are switched on
@@ -397,10 +408,30 @@ async function goIn(wait){
     const b = e.target.closest('[data-provider]'); if (!b || !sb) return;
     b.disabled = true; showMsg('');
     if (b.dataset.provider === 'google') await tap('google');   // before Google takes over the page
+    if (NATIVE) {    // in the app: Google / Apple open in the phone's own browser sheet and come back by the app's link
+      const { data, error } = await sb.auth.signInWithOAuth({ provider: b.dataset.provider, options: { redirectTo: APP_BACK, skipBrowserRedirect: true } });
+      if (!error && data && data.url) { await plugin('Browser').open({ url: data.url }); b.disabled = false; return; }
+      b.disabled = false; showMsg('That didn’t work. Please try again, or sign in with your email.'); return;
+    }
     const { error } = await sb.auth.signInWithOAuth({ provider: b.dataset.provider, options: { redirectTo: pageUrl('login.html') } });
     if (error) { b.disabled = false; showMsg('That didn’t work. Please try again, or sign in with your email.'); }
   });
 })();
+
+/* The app's way back from Google / Apple: com.rafiqarabic.app://login, with the session in the link
+   (#access_token…, or ?code=… for the PKCE flow). Close the browser sheet, keep the session, go in. */
+const APP_BACK = 'com.rafiqarabic.app://login';
+if (NATIVE) plugin('App').addListener('appUrlOpen', async ({ url }) => {
+  if (!url || !url.startsWith(APP_BACK)) return;
+  plugin('Browser').close().catch(() => {});
+  const q = new URLSearchParams((url.split('?')[1] || '').split('#')[0]), h = new URLSearchParams(url.split('#')[1] || '');
+  let error = q.get('error_description') || h.get('error_description');
+  if (!error && q.get('code')) error = (await sb.auth.exchangeCodeForSession(q.get('code'))).error;
+  else if (!error && h.get('access_token')) error = (await sb.auth.setSession({ access_token: h.get('access_token'), refresh_token: h.get('refresh_token') })).error;
+  else if (!error) error = 'no session';
+  if (error) showMsg('That didn’t work. Please try again, or sign in with your email.');
+  else goIn(0);
+});
 
 function setMode(m, keepMsg){
   mode = m;
@@ -425,6 +456,10 @@ function setMode(m, keepMsg){
   seg.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
   document.getElementById('nameField').inert = m !== 'signup';
   document.getElementById('pwField').inert = m === 'reset';
+  // Create account: Google / Apple first, the email form under "or" (#210); Sign in keeps them under the form
+  const oa = document.getElementById('oauth');
+  if(m === 'signup') form.insertBefore(oa, document.getElementById('nameField')); else form.insertBefore(oa, toggle);
+  oa.classList.toggle('first', m === 'signup');
   form.querySelectorAll('.field.bad').forEach(clearErr);
   if(!keepMsg) showMsg('');
 }

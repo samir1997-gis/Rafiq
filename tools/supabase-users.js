@@ -3,6 +3,7 @@
    The repo is public, so Action logs are public: emails are always masked.
 
      node tools/supabase-users.js list [days]      accounts created in the last N days (default 3)
+     node tools/supabase-users.js trials           who's on a plan, free-week days left and last study day for every account (read only)
      node tools/supabase-users.js billing-test     billing rows with Stripe details (read only)
      node tools/supabase-users.js billing-check    each billing row next to what Stripe itself says (needs STRIPE_SECRET_KEY; read only)
      node tools/supabase-users.js billing-clear-test CLEAR-TEST-BILLING   empty them, when going live (#70)
@@ -12,9 +13,17 @@
                                                    (default 7; needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID; read only)
      node tools/supabase-users.js thank-preview    new learners (joined in the last 7 days, studied on 3+ days) who'd get the thank-you (read only)
      node tools/supabase-users.js thank SEND-THANKS   add 14 days to their free week and send Samir's thank-you email (needs RESEND_API_KEY)
+     node tools/supabase-users.js extend-trial 'id [months] [quiet]'   free trial ends 2 months (or N) from now, or later if it already does; sends the thank-you with the end date (needs RESEND_API_KEY), unless 'quiet'
      node tools/supabase-users.js mail-test        send one test email to support@rafiq-arabic.com (is forwarding working?)
      node tools/supabase-users.js make-admin id    let this account open the owner dashboard (admin.html)
+     node tools/supabase-users.js team             the team's own accounts (admin) and their access (read only)
+     node tools/supabase-users.js make-free id     free use for a team account: Complete until 2099
+     node tools/supabase-users.js review-account   the App Store / Google Play reviewer's account (#352): review@rafiq-arabic.com,
+                                                   confirmed, set up, Complete free; its password is the secret REVIEW_PASSWORD
+                                                   (never printed: these logs are public). Run again to change the password.
      node tools/supabase-users.js delete id1,id2   delete these accounts (max 5) and their rows
+     node tools/supabase-users.js reset-progress id   start this one account again from the beginning: its progress
+                                                   rows go; the account, billing, onboarding answers and settings stay
      node tools/supabase-users.js reset-preview    who a beta reset would wipe (changes nothing)
      node tools/supabase-users.js reset RESET-BETA wipe progress + onboarding answers for them
      node tools/supabase-users.js signout SIGN-OUT-ALL  end every session on every device
@@ -99,6 +108,36 @@ async function userTables() {
     console.log(`test to support@rafiq-arabic.com at ${at} UTC: ${r.status} ${(await r.text()).slice(0, 200)}`);
     return;
   }
+  if (cmd === 'extend-trial') {
+    // one account, chosen by id (emails stay out of the public Action inputs): free trial runs to 'months' from now
+    // (never shorter than it already was), reminders cleared so they come at the new end, then Samir's thank-you with the date.
+    const [id, m, q] = String(arg || '').trim().split(/[\s,]+/), months = Math.max(1, Math.min(12, parseInt(m, 10) || 2)), quiet = q === 'quiet';
+    if (!UUID.test(id || '')) { console.error('give the account id and months, e.g. "<id> 2"'); process.exit(1); }
+    if (!quiet && !process.env.RESEND_API_KEY) { console.error('RESEND_API_KEY is not set'); process.exit(1); }
+    const u = (await sql(`select email, coalesce(raw_user_meta_data->>'full_name', raw_user_meta_data->>'name', '') as name from auth.users where id = '${id}'`))[0];
+    if (!u) { console.error('no account with that id'); process.exit(1); }
+    const b = await sql(`update public.billing set trial_ends_at = greatest(trial_ends_at, now() + interval '${months} months'),
+                         trial_soon_sent_at = null, trial_last_sent_at = null, trial_ended_sent_at = null, updated_at = now()
+                         where user_id = '${id}'
+                         returning to_char(trial_ends_at at time zone 'Europe/London', 'FMDD FMMonth YYYY') as ends, status`);
+    if (!b.length) { console.error('that account has no billing row; nothing changed'); process.exit(1); }
+    const end = b[0].ends, first = (u.name.trim().split(/\s+/)[0] || '').replace(/[<>&"]/g, '');
+    console.log(`${mask(u.email)}  plan status ${b[0].status || 'none'}  free trial now ends ${end}`);
+    if (quiet) { console.log('no email sent'); return; }
+    const hi = first ? `Hi ${first},` : 'Hi there,';
+    const paras = [`I'm Samir, and I made Rafiq. I just wanted to say a huge thank you for your support. It genuinely means a lot this early on.`,
+      `As a thank you, I've extended your free trial of Rafiq Complete: it now runs until ${end}. No strings attached, and there's nothing you need to do.`,
+      `If there's anything you'd like Rafiq to do better, just hit reply and tell me. I read every message.`];
+    const text = [hi, ...paras, 'Thanks again,\nSamir'].join('\n\n');
+    const html = `<div style="font-family:Georgia,serif;font-size:16px;line-height:1.6;color:#17262B;max-width:560px">` +
+      [hi, ...paras].map(t => `<p>${t}</p>`).join('') + `<p>Thanks again,<br>Samir</p></div>`;
+    const r = await fetch('https://api.resend.com/emails', { method: 'POST',
+      headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: 'Samir from Rafiq <hello@contact.rafiq-arabic.com>', to: [u.email], reply_to: 'support@rafiq-arabic.com',
+                             subject: 'Thank you, and your extended free trial', html, text }) });
+    console.log(`email ${r.ok ? 'sent' : 'FAILED ' + r.status + ' ' + (await r.text()).slice(0, 200)}`);
+    return;
+  }
   if (cmd === 'thank-preview' || cmd === 'thank') {
     // the owner's thank-you to new regular learners (8 Oct 2026): joined in the last 7 days and studied on 3+ days.
     // 'thank' adds 14 days to their free week, clears the trial reminders so they come at the new end, and sends the email.
@@ -131,6 +170,44 @@ async function userTables() {
                                subject: 'A quick thank you from Rafiq', html, text }) });
       const after = (await sql(`select trial_ends_at from public.billing where user_id = '${u.id}'`))[0];
       console.log(`    free week now ends ${String(after && after.trial_ends_at).slice(0, 10)} · email ${r.ok ? 'sent' : 'FAILED ' + r.status + ' ' + (await r.text()).slice(0, 200)}`);
+    }
+    return;
+  }
+  if (cmd === 'ask-preview' || cmd === 'ask') {
+    // "what stopped you?" (#380): a short personal email, once per account, to people who studied and then stopped
+    // (last studied 7 or more days ago, not on a plan). 'ask-preview' only lists them; 'ask' sends and marks billing.asked_at.
+    if (cmd === 'ask' && arg !== 'SEND-ASK') { console.error('type SEND-ASK to send'); process.exit(1); }
+    const has = (await sql(`select exists(select 1 from information_schema.columns
+                            where table_schema = 'public' and table_name = 'billing' and column_name = 'asked_at') as x`))[0].x;
+    if (cmd === 'ask' && !has) await sql('alter table public.billing add column if not exists asked_at timestamptz');
+    const people = await sql(`select u.id, u.email, coalesce(u.raw_user_meta_data->>'full_name', u.raw_user_meta_data->>'name', '') as name,
+                                count(*)::int as days, max(substr(p.item_id, 3)) as last
+                              from auth.users u join public.item_progress p on p.user_id = u.id and p.item_id like 's:%'
+                                left join public.billing b on b.user_id = u.id
+                              where u.email_confirmed_at is not null and coalesce(u.raw_app_meta_data->>'admin', '') <> 'true'
+                                and coalesce(b.status, '') not in ('active', 'trialing', 'past_due') ${has || cmd === 'ask' ? 'and b.asked_at is null' : ''}
+                              group by u.id, u.email, name
+                              having max(substr(p.item_id, 3)) <= to_char(current_date - 7, 'YYYY-MM-DD') order by days desc, last desc`);
+    console.log(`${people.length} learner(s) who studied and then stopped (last studied 7+ days ago, not asked before):`);
+    for (const u of people) {
+      const first = (u.name.trim().split(/\s+/)[0] || '').replace(/[<>&"]/g, '');
+      console.log(`  ${mask(u.email)}  studied on ${u.days} day(s), last ${u.last}`);
+      if (cmd !== 'ask') continue;
+      if (!process.env.RESEND_API_KEY) { console.error('RESEND_API_KEY is not set'); process.exit(1); }
+      await sql(`update public.billing set asked_at = now() where user_id = '${u.id}'`);   // mark first: never asked twice
+      const paras = [u.days > 1 ? `I'm Samir, and I made Rafiq. You came back to it a few times and then stopped, and I'd really like to know why.`
+                                : `I'm Samir, and I made Rafiq. You tried a lesson and didn't come back, and I'd really like to know why.`,
+        `Could you hit reply with one line? What got in the way, or what you hoped to find and didn't. I read every reply myself, and it decides what we fix next.`];
+      const hi = first ? `Hi ${first},` : 'Hi there,';
+      const text = [hi, ...paras, 'Thank you,\nSamir'].join('\n\n');
+      const html = `<div style="font-family:Georgia,serif;font-size:16px;line-height:1.6;color:#17262B;max-width:560px">` +
+        [hi, ...paras].map(t => `<p>${t}</p>`).join('') + `<p>Thank you,<br>Samir</p></div>`;
+      const r = await fetch('https://api.resend.com/emails', { method: 'POST',
+        headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ from: 'Samir from Rafiq <hello@contact.rafiq-arabic.com>', to: [u.email], reply_to: 'support@rafiq-arabic.com',
+                               subject: 'A quick question about Rafiq', html, text }) });
+      console.log(`    email ${r.ok ? 'sent' : 'FAILED ' + r.status + ' ' + (await r.text()).slice(0, 200)}`);
+      await new Promise(r => setTimeout(r, 600));
     }
     return;
   }
@@ -220,6 +297,64 @@ async function userTables() {
     console.log(r.length ? `${mask(r[0].email)} can now open admin.html (sign out and in again)` : 'no such account');
     return;
   }
+  if (cmd === 'team') {   // the Rafiq team's own accounts (app_metadata.admin) and their access (read only)
+    const r = await sql(`select u.id, u.email, u.last_sign_in_at, b.trial_ends_at, b.plan, b.status from auth.users u
+                         left join public.billing b on b.user_id = u.id where coalesce(u.raw_app_meta_data->>'admin', '') = 'true' order by u.created_at`);
+    console.log(`${r.length} team account(s):`);
+    r.forEach(u => console.log(`${u.id}  ${mask(u.email)}  free week ends ${String(u.trial_ends_at).slice(0, 10)}  plan ${u.plan || 'none'} ${u.status || ''}  ` +
+                               `last sign-in ${(u.last_sign_in_at || '—').slice(0, 10)}`));
+    return;
+  }
+  if (cmd === 'make-free') {
+    // free use for a team account: its free week runs to 2099, which the pages (plan.js) and the tutor both read as Complete.
+    // Undo: set billing.trial_ends_at back to the account's created_at + 7 days.
+    if (!UUID.test(arg || '')) { console.error('give the account id (from the team command)'); process.exit(1); }
+    const r = await sql(`update public.billing set trial_ends_at = '2099-12-31', updated_at = now() where user_id = '${arg}'
+                         returning (select email from auth.users where id = '${arg}') as email`);
+    console.log(r.length ? `${mask(r[0].email)} now has Complete free until 2099 (reload the app)` : 'no billing row for that account');
+    return;
+  }
+  if (cmd === 'review-account') {
+    // The account Apple's and Google's reviewers sign in with (they can't confirm an email or pay). Same rules as a team
+    // account (make-free): Complete until 2099, and onboarding already done so it opens on Home.
+    const EMAIL = 'review@rafiq-arabic.com', PW = process.env.REVIEW_PASSWORD || '';
+    if (PW.length < 8) { console.error('set the repository secret REVIEW_PASSWORD (8 characters or more) first'); process.exit(1); }
+    const keys = await (await fetch(`https://api.supabase.com/v1/projects/${REF}/api-keys?reveal=true`, { headers: { Authorization: `Bearer ${TOKEN}` } })).json();
+    const service = (Array.isArray(keys) ? keys : []).find(k => k.name === 'service_role');
+    if (!service || !service.api_key) { console.error('could not read the project keys'); process.exit(1); }
+    const auth = (path, method, body) => fetch(`https://${REF}.supabase.co/auth/v1/admin/${path}`, { method,
+      headers: { Authorization: `Bearer ${service.api_key}`, apikey: service.api_key, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const found = await sql(`select id from auth.users where lower(email) = '${EMAIL}'`);
+    let id = found.length ? found[0].id : null;
+    const r = id ? await auth(`users/${id}`, 'PUT', { password: PW, email_confirm: true })
+                 : await auth('users', 'POST', { email: EMAIL, password: PW, email_confirm: true, user_metadata: { name: 'Reviewer' } });
+    if (!r.ok) { console.error(`account ${id ? 'update' : 'create'} failed: ${r.status} ${(await r.text()).slice(0, 200)}`); process.exit(1); }
+    if (!id) id = (await r.json()).id;
+    await sql(`insert into public.billing (user_id, trial_ends_at) values ('${id}', '2099-12-31')
+               on conflict (user_id) do update set trial_ends_at = '2099-12-31', updated_at = now()`);
+    await sql(`insert into public.profiles (user_id, onboarded, level) values ('${id}', true, 'beginner')
+               on conflict (user_id) do update set onboarded = true`);
+    console.log(`${found.length ? 'updated' : 'created'} ${mask(EMAIL)} (${id}): confirmed, onboarded, Complete free until 2099; password from REVIEW_PASSWORD`);
+    return;
+  }
+  if (cmd === 'trials') {
+    // who has picked a plan, and how much of the free week each account has left, next to when they last studied (read only)
+    const rows = await sql(`select u.email, u.created_at::date::text as joined, b.trial_ends_at, b.plan, b.status, b.interval, b.cancel_at_period_end,
+                              greatest(0, ceil(extract(epoch from b.trial_ends_at - now()) / 86400))::int as left_days,
+                              (select max(substr(p.item_id, 3)) from public.item_progress p where p.user_id = u.id and p.item_id like 's:%') as last_study,
+                              (select count(*)::int from public.item_progress p where p.user_id = u.id and p.item_id like 's:%') as study_days
+                            from auth.users u left join public.billing b on b.user_id = u.id
+                            where coalesce(u.raw_app_meta_data->>'admin', '') <> 'true' order by b.trial_ends_at desc nulls last`);
+    const week = new Date(Date.now() - 6 * 864e5).toISOString().slice(0, 10);
+    const paid = rows.filter(r => r.plan || r.status), free = rows.filter(r => !r.plan && !r.status && r.left_days > 0);
+    console.log(`${rows.length} accounts (owner accounts left out). On a plan or started checkout: ${paid.length}. ` +
+                `Free week still running: ${free.length}, of whom ${free.filter(r => r.last_study >= week).length} studied in the last 7 days. ` +
+                `Free week over, no plan: ${rows.length - paid.length - free.length}.`);
+    for (const r of rows) console.log(`${mask(r.email)}  joined ${r.joined}  free week ends ${String(r.trial_ends_at).slice(0, 10)} (${r.left_days} day(s) left)  ` +
+      `plan ${r.plan ? `${r.plan} ${r.interval || ''} ${r.status}${r.cancel_at_period_end ? ' (cancels at period end)' : ''}` : r.status || 'none'}  ` +
+      `studied on ${r.study_days} day(s), last ${r.last_study || 'never'}`);
+    return;
+  }
   if (cmd === 'billing-check') {
     // Rafiq's copy of each plan next to Stripe's own record (#191): does a cancelled plan show as cancelled?
     const KEY = process.env.STRIPE_SECRET_KEY;
@@ -275,6 +410,16 @@ async function userTables() {
     }
     await sql(`delete from auth.users where id in (${list})`);
     found.forEach(u => console.log(`deleted ${u.id}  ${mask(u.email)}`));
+    return;
+  }
+  if (cmd === 'reset-progress') {
+    // one account from the beginning (#284): its progress rows (lessons, words, letters, study days) are deleted;
+    // the account, its billing, onboarding answers (profiles) and settings are kept. Can't be undone.
+    if (!UUID.test(arg || '')) { console.error('give the account id (from the list or team command)'); process.exit(1); }
+    const u = await sql(`select email from auth.users where id = '${arg}'`);
+    if (!u.length) { console.error('no such account; nothing deleted'); process.exit(1); }
+    const r = await sql(`with d as (delete from public.item_progress where user_id = '${arg}' returning 1) select count(*)::int as n from d`);
+    console.log(`${mask(u[0].email)}: ${r[0].n} progress rows deleted; it starts again from the reading starter (reload the app)`);
     return;
   }
   if (cmd === 'reset-preview' || cmd === 'reset') {

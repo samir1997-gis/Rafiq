@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="theme.js?v=2"></script>
-<script src="pwa.js?v=2"></script>
+<script src="pwa.js?v=3"></script>
 <script>(function(){var t;try{t=localStorage.getItem('rafiq_team')}catch(_){}if(t||!/(^|\.)rafiq-arabic\.com$/.test(location.hostname))return;var b=document.createElement('script');b.defer=true;b.src='https://static.cloudflareinsights.com/beacon.min.js';b.setAttribute('data-cf-beacon','{"token": "f18a63c922fa4e15952e791d19df7b06"}');document.head.appendChild(b)})()</script><!-- Cloudflare Web Analytics: visits, no cookies (#186); not on the Rafiq team's own devices (#191), nor test copies like raw.githack.com previews -->
 <title>Lesson — Rafiq</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Karla:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=902">
+<link rel="stylesheet" href="site.css?v=904">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317262B'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23F1ECE0' font-family='serif'%3E%D8%B1%3C/text%3E%3Ccircle cx='46' cy='19' r='4' fill='%23B4322A'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -38,6 +38,7 @@ body{padding-bottom:0!important}
 .stage>:first-child:has(.chat){margin:0;padding-bottom:0}
 .card{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:30px 22px;text-align:center}
 .pic{font-size:64px;line-height:1.1;margin-bottom:6px}
+.pic .wpic{display:block;width:132px;height:132px;margin:0 auto}
 .big{font-family:var(--ar);direction:rtl;font-size:clamp(2.5rem,11vw,3.5rem);line-height:1.6;font-weight:600;cursor:pointer;touch-action:manipulation}
 .mid{font-family:var(--ar);direction:rtl;font-size:clamp(1.75rem,7.5vw,2.25rem);line-height:1.8;cursor:pointer;touch-action:manipulation}
 .tr{font-family:var(--ut);font-size:.875rem;color:var(--ink-soft);margin-top:4px}
@@ -160,11 +161,38 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
   background:var(--card);color:var(--ink-soft);opacity:.5;cursor:pointer;touch-action:manipulation;transition:transform var(--press) var(--ease-out)}
 .abc-l:active{transform:scale(.92)}
 .abc.intro .abc-l{opacity:1;color:var(--ink);background:var(--paper)}
-.abc-l.got{opacity:1;color:#fff;background:var(--verdigris);border-color:var(--verdigris)}
-/* letters just learned turn green one after another (off with reduced motion, via site.css) */
-.abc-l.new{animation:abc-in 380ms var(--ease-out) both}
+.abc-l.st-met{opacity:1;color:var(--ink);background:var(--card);border-color:var(--ink-soft)}
+.abc-l.st-known{opacity:1;color:#fff;background:var(--verdigris);border-color:var(--verdigris)}
+.abc-l.st-gold{opacity:1;color:var(--ink);background:color-mix(in srgb,var(--gold) 45%,var(--card));border-color:var(--gold)}
+/* letters that just changed settle in one after another (off with reduced motion, via site.css) */
+.abc-l.in{animation:abc-in 380ms var(--ease-out) both}
 @keyframes abc-in{from{opacity:.5;transform:scale(.84);background:var(--card);color:var(--ink-soft);border-color:var(--rule)}}
 .abc-tip{font-size:.9rem;color:var(--ink-soft);text-align:center;margin-top:8px}
+/* the alphabet board's key (#276) */
+.abc-key{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 12px;font-size:.8rem;color:var(--ink-soft);margin:10px 0 0}
+.abc-key span{display:inline-flex;align-items:center;gap:5px}
+.abc-key i{width:12px;height:12px;border-radius:3px;border:1px solid var(--ink-soft);display:inline-block}
+.abc-key i.k-known{background:var(--verdigris);border-color:var(--verdigris)}
+.abc-key i.k-gold{background:color-mix(in srgb,var(--gold) 45%,var(--card));border-color:var(--gold)}
+/* Play (#276): the stars at the end */
+.stars{font-size:40px;letter-spacing:6px;color:var(--gold);margin:10px 0 0;line-height:1.2}
+.stars .off{color:var(--rule)}
+/* Sounding out (#276): a word in pieces, each tapped to see how it's said */
+.sx{display:flex;justify-content:center;gap:10px;direction:rtl;margin:16px 0 4px;flex-wrap:wrap}
+.sx button{font-family:var(--ar);font-size:30px;line-height:1.6;min-width:64px;padding:2px 10px 6px;border-radius:12px;border:1px solid var(--rule);
+  background:var(--paper);color:var(--ink);cursor:pointer;touch-action:manipulation;display:flex;flex-direction:column;align-items:center}
+.sx button.on{border-color:var(--verdigris)}
+.sx button i{font-style:normal;font-family:var(--ut);font-size:.9rem;color:var(--verdigris);min-height:1.3em;direction:ltr;line-height:1.3}
+/* Read your first line (#276): tap a word to see how it's read; lit while it's recited */
+.fl{display:flex;flex-wrap:wrap;direction:rtl;justify-content:center;gap:8px 10px;margin:4px 0 8px}
+.fl button{display:flex;flex-direction:column;align-items:center;border:0;background:transparent;border-radius:12px;padding:4px 8px;
+  cursor:pointer;color:var(--ink);touch-action:manipulation;transition:background .2s}
+.fl button b{font-family:var(--ar);font-size:clamp(1.8rem,8vw,2.4rem);line-height:1.6;font-weight:600}
+.fl button i{font-style:normal;font-size:.85rem;color:var(--ink-soft);direction:ltr;line-height:1.25;max-width:8em;text-align:center}
+.fl button.on{background:color-mix(in srgb,var(--verdigris) 22%,transparent)}
+/* Put it together (#277): record yourself saying your sentence */
+.rec{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.rec .hear{margin-top:8px}
 .abc-h{font-size:22px;margin:4px 0 8px}
 .abc-p{color:var(--ink-soft);font-size:1.05rem;line-height:1.55;margin:0}
 .hear-big{font-size:40px;width:96px;height:96px;border-radius:50%;border:1px solid var(--verdigris);background:var(--paper);cursor:pointer;
@@ -177,6 +205,42 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
 .opt{min-height:56px;border:1px solid var(--rule);border-radius:14px;background:var(--card);font-size:1.0625rem;color:var(--ink);cursor:pointer;padding:8px 12px}
 .opt.right{background:var(--verdigris);border-color:var(--verdigris);color:#fff}
 .opt.wrong{background:var(--rubric);border-color:var(--rubric);color:#fff}
+/* word lessons and reviews (#358): guess first, picture choices, Match-up, Beat the clock */
+.guess{display:block;width:100%;margin-top:14px;min-height:52px;border:1px dashed var(--verdigris);border-radius:14px;background:color-mix(in srgb,var(--verdigris) 8%,var(--card));color:var(--ink);font-size:1rem;line-height:1.35;cursor:pointer;padding:8px 12px;touch-action:manipulation}
+.guess b{display:block;color:var(--verdigris)}
+.pic.sm{margin-bottom:2px}.pic.sm .wpic{width:92px;height:92px}
+.pic-opts{grid-template-columns:1fr 1fr}
+.pic-opts .opt{padding:8px;display:grid;place-items:center}
+.pic-opts .wpic{display:block;width:min(30vw,116px);height:min(30vw,116px)}
+.after{margin-top:12px}.after .big{font-size:clamp(1.8rem,8vw,2.4rem);cursor:default}.after .en{margin-top:2px;font-size:1.05rem}
+.mt-clock,.sp-hud{font-family:var(--ut);font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+.mt-clock{text-align:center;margin-bottom:10px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mt{min-height:60px;border:1px solid var(--rule);border-radius:14px;background:var(--card);color:var(--ink);font-size:1rem;line-height:1.25;padding:8px 10px;cursor:pointer;touch-action:manipulation;transition:transform .15s ease-out,opacity .2s ease-out}
+.mt[lang=ar]{font-family:var(--ar);font-size:1.3rem;line-height:1.5}
+.mt.on{border-color:var(--verdigris);background:color-mix(in srgb,var(--verdigris) 12%,var(--card));box-shadow:inset 0 0 0 2px var(--verdigris),0 6px 16px rgba(23,38,43,.12);transform:scale(1.04);transition:transform .32s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease-out}
+.mt.right{background:color-mix(in srgb,var(--verdigris) 14%,var(--card));border-color:color-mix(in srgb,var(--verdigris) 45%,transparent);color:var(--verdigris);cursor:default;animation:mt-yes .42s cubic-bezier(.34,1.56,.64,1)}
+.mt.wrong{background:var(--rubric);border-color:var(--rubric);color:#fff;animation:mt-no .42s cubic-bezier(.36,.07,.19,.97)}
+@keyframes mt-no{20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-3px)}}
+@keyframes mt-yes{0%{transform:scale(1.06)}100%{transform:scale(1)}}
+/* press feedback the moment a finger lands (#366, apple-design: respond on press, not on release) */
+.opt,.mt,.guess{transition:transform .1s ease-out,background-color .2s ease-out,border-color .2s ease-out}
+.opt:active:not(:disabled),.mt:active:not(:disabled),.guess:active{transform:scale(.97)}
+/* tiles inside a lesson: the app's rounded buttons, and a clear verdict */
+body .tl-bar .btn{border-radius:14px;min-height:48px}
+body .tl-verdict{font-size:1rem;font-weight:600;margin-top:12px}
+body .tl-verdict.ok{display:inline-block;padding:6px 14px;border-radius:999px;background:color-mix(in srgb,var(--verdigris) 14%,var(--card));animation:mt-yes .42s cubic-bezier(.34,1.56,.64,1)}
+.sp-hud{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sp-hud .pen{color:var(--rubric)}
+.sp-bar{flex:1;height:10px;border-radius:5px;background:var(--rule);overflow:hidden}
+.sp-bar i{display:block;height:100%;width:100%;border-radius:5px;background:var(--verdigris);transition:width .2s linear}
+.sp-bar i.low{background:var(--rubric)}
+.sp-opts{grid-template-columns:1fr 1fr}
+/* the reading starter and the basics (#361): the pad a letter is traced on */
+.trace{display:flex;flex-direction:column;align-items:center;gap:4px}
+.trace canvas{width:min(280px,72vw);aspect-ratio:1;border:1px dashed var(--verdigris);border-radius:18px;background:var(--paper);touch-action:none;cursor:crosshair}
+.trace .tr{min-height:1.4em;margin:6px 0 0;font-family:var(--la);font-size:15px;line-height:1.4;letter-spacing:0;text-align:center;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.mt,.opt,.guess{transition:none}.mt.on,.opt:active,.mt:active,.guess:active{transform:none}.mt.wrong,.mt.right,body .tl-verdict.ok{animation:none}.sp-bar i{transition:none}}
 textarea.ar-in{width:100%;min-height:110px;font-family:var(--ar);font-size:21px;line-height:1.7;direction:rtl;text-align:right;background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;color:var(--ink);resize:vertical;margin-top:14px}
 .verdict{font-size:1rem;margin-top:10px;text-align:left}
 .verdict.ok{color:var(--verdigris)} .verdict.no{color:var(--rubric)}
@@ -235,6 +299,7 @@ bdi[lang=ar]{white-space:nowrap;font-family:var(--ar)}
   .pa-mid{padding:6px 0}
   .pa-credit{font-size:.75rem;padding-top:6px}
 }
+@media (min-width:1100px){.lx{max-width:720px}}   /* a lesson on a computer: a bigger card (owner) */
 </style>
 </head>
 <body>
@@ -246,19 +311,20 @@ bdi[lang=ar]{white-space:nowrap;font-family:var(--ar)}
   <div class="stage" id="stage"></div>
 </div>
 
-<script src="vocab-data.js?v=20260930"></script>
-<script src="drills-data.js?v=20260930h"></script>
-<script src="path-data.js?v=20260930b"></script>
-<script src="alphabet-data.js?v=20260930b"></script>
+<script src="vocab-data.js?v=20261113a"></script>
+<script src="drills-data.js?v=20261113h"></script>
+<script src="path-data.js?v=20261113b"></script>
+<script src="pics.js?v=3"></script>
+<script src="alphabet-data.js?v=20261022a"></script>
 <script src="scenes-data.js?v=20260922"></script>
 <script src="audio.js?v=904"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="auth.js?v=10"></script>
+<script src="auth.js?v=12"></script>
 <script src="fsrs.js?v=20260929"></script>
-<script src="progress.js?v=20261001c"></script>
-<script src="basics-data.js?v=4"></script>
-<script src="path.js?v=20260930f"></script>
-<script src="plan.js?v=20261001live"></script>
+<script src="progress.js?v=20261022a"></script>
+<script src="basics-data.js?v=5"></script>
+<script src="path.js?v=20261113c"></script>
+<script src="plan.js?v=20261104store"></script>
 <script src="report.js?v=1"></script>
 <script src="teach.js?v=3"></script>
 <script>RafiqPlan.requirePlan();</script>
@@ -266,9 +332,9 @@ bdi[lang=ar]{white-space:nowrap;font-family:var(--ar)}
 <script src="tiles.js?v=3"></script>
 <script src="salah-data.js?v=1"></script>
 <script src="salah-timings.js?v=1"></script>
-<script src="salah.js?v=6"></script>
+<script src="salah.js?v=8"></script>
 <script src="sounds.js?v=1"></script>
-<script src="tutor.js?v=3"></script>
+<script src="tutor.js?v=5"></script>
 <script src="arkb.js?v=3" defer></script>
 <script>
 DATA.forEach(u=>Object.assign(u,(typeof EXTRA!=='undefined'&&EXTRA[u.n])||{}));
@@ -338,82 +404,107 @@ function partsHTML(ar){
   const ps=window.RafiqTeach && RafiqTeach.parts(ar);
   return ps ? `<div class="wparts" aria-label="Word by word">${ps.map(([a,e])=>`<span><b lang="ar">${esc(a)}</b><i>${esc(e)}</i></span>`).join('')}</div>` : '';
 }
+function wordsDone(p, step, words, note){
+  // into daily review; the first time through, every word counts as met today
+  const first=!RafiqPath.stepDone(p.n, step.key);
+  // a new word comes back tomorrow, then FSRS spaces it out (7, 32, 118 days; #158)
+  words.forEach(w=>{ if(Progress.isNew('v:'+w.id)) Progress.grade('v:'+w.id,'good',1); if(first) RafiqPath.wordMet(); });
+  const br=salahBridge(words);
+  return br ? showBridge(br, ()=>finish(p, step, note)) : finish(p, step, note);
+}
+
+/* ── word lessons on tested methods, with games (#358; every unit since #371) ──────────────
+   Meet: guess the meaning before it's shown (errorful generation: Potts & Shanks 2014) and say the word
+   aloud (the production effect: MacLeod et al. 2010). Then every word is recalled four times, with a growing
+   gap between its questions rather than all at the end (retrieval practice: Karpicke & Roediger 2008), each
+   time a little harder: pick the meaning, hear it and tap its picture, the Match-up game, say it in Arabic.
+   Anything missed comes back until it's right (practice to criterion: Rawson & Dunlosky). Nothing is scored
+   into the review schedule during the lesson; the words go into review at the end, as before.
+   A unit's last lesson can be short (1 to 4 words): with fewer than 3 there's no Match-up. */
+const isPhrase=w=>!w.ar.includes('/') && w.ar.trim().split(/\s+/).length>1;
 function runWords(p, step){
-  const words=RafiqPath.wordsOf(p, step.batch);
-  // teach first (#156): after the meaning check, hear a few and pick the word
-  const HEAR=RafiqPath.teaches(p.n) ? Math.min(5, words.length) : 0, heard=shuffle(words).slice(0,HEAR);
-  const total=words.length*2+HEAR;       // meet each word, then a short check
-  let i=0;
-  const meet=()=>{
-    if(i>=words.length) return check(0);
-    const w=words[i]; setBar(i,total);
-    const pic=PIC[w.id]?`<div class="pic" aria-hidden="true">${PIC[w.id]}</div>`:'';
-    const body=el(`<div><p class="kicker">New word ${i+1} of ${words.length}</p>
+  const words=RafiqPath.wordsOf(p, step.batch), n=words.length;
+  // choices come from this lesson and the unit's earlier ones, so the earlier words keep turning up
+  const pool=[...Array(step.batch+1).keys()].flatMap(j=>RafiqPath.wordsOf(p, j));
+  const plan=[];
+  words.forEach((w,i)=>{ plan.push({meet:w}); if(i>=1) plan.push({w:words[i-1], r:0}); if(i>=3) plan.push({w:words[i-3], r:1}); });
+  const rest=words.slice(Math.max(0,n-3), n-1).map(w=>({w, r:1}));
+  rest.splice(1, 0, {w:words[n-1], r:0}); rest.push({w:words[n-1], r:1});
+  plan.push(...rest, ...(n>=3 ? [{match:true}] : []), ...shuffle(words).map(w=>({w, r:2})));
+  const again=[];                         // missed: asked once more at the end, until right
+  let k=0, missed=0, match=null;
+  const miss=(w, r)=>{ missed++; if(!again.slice(Math.max(0, k+1-plan.length)).some(x=>x.w===w)) again.push({w, r, redo:true}); };
+  const go=()=>{
+    const it=k<plan.length ? plan[k] : again[k-plan.length];
+    if(!it) return wordsDone(p, step, words, note());
+    setBar(k, plan.length+again.length);
+    const next=()=>{ k++; go(); };
+    if(it.meet) return meet(it.meet, next);
+    if(it.match) return matchGame(words, 'Match up · '+n+' pairs', id=>miss(words.find(w=>w.id===id), 0), r=>{ match=r; next(); });
+    const t=['mean','pic','say'][it.r], onAnswer=ok=>{ if(!ok) miss(it.w, it.r); };
+    if(t==='say' && isPhrase(it.w)) return buildOne(it.w, pool, it.redo?'One more try':'Build it in Arabic', false, onAnswer, next);
+    const x=question({t, id:it.w.id}, pool); x.free=true;
+    askOne(x, it.redo ? 'One more try · '+x.kicker : null, onAnswer, next);
+  };
+  const meet=(w, next)=>{
+    const i=words.indexOf(w);
+    const pic=PICS.has(w.id)?`<div class="pic" aria-hidden="true">${wordPic(w.id)}</div>`:PIC[w.id]?`<div class="pic" aria-hidden="true">${PIC[w.id]}</div>`:'';
+    const body=el(`<div><p class="kicker">New word ${i+1} of ${n}</p>
       <div class="card">${pic}<div class="big" id="w">${esc(w.ar)}</div>
-      <div class="tr">${esc(w.tr||'')}</div><div class="en">${esc(w.en)}</div>${partsHTML(w.ar)}
+      <div class="tr">${esc(w.tr||'')}</div>
+      <button class="guess" type="button" id="g">What do you think it means?<b>Tap to see</b></button>
+      <div id="m" hidden><div class="en">${esc(w.en)}</div>${partsHTML(w.ar)}</div>
       <button class="hear" type="button" id="h">🔊 Hear it again</button></div>
       <p class="howto">Say it aloud once, then carry on</p></div>`);
-    screen(body,[button(i<words.length-1?'Next word':'Check yourself',()=>{i++;meet()})]);
+    const nb=button('Next', next); nb.disabled=true;
+    screen(body,[nb]);
+    body.querySelector('#g').onclick=e=>{ e.currentTarget.remove(); body.querySelector('#m').hidden=false; nb.disabled=false; };
     const a=body.querySelector('#w'), play=listenThen(body, done=>say(w.ar,a,done), 'say');
     a.onclick=play; body.querySelector('#h').onclick=play; play();
   };
-  // Light check straight after meeting: pick the meaning. Learning, not a test —
-  // a miss just shows the answer and moves on.
-  const order=shuffle(words);
-  const check=k=>{
-    if(k>=order.length) return hear(0);
-    setBar(words.length+k,total);
-    ask(k);
+  const note=()=>`<div class="wnote">🧠 You recalled each word ${n>=3?4:3} times, in ${n>=3?4:3} different ways. Recalling a word, not rereading it, is what makes it stick.</div>`
+    + (match ? `<p>Match-up in <b>${mmss(match.secs)}</b>${match.record?' · your best yet 🏆':''}${missed?` · ${missed} missed, and back until you had ${missed===1?'it':'them'}`:''}</p>` : '');
+  go();
+}
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+/* Match-up: the lesson's words in one column, their meanings in the other; tap one of each. An Arabic tile
+   says its word. Timed, with the best time kept on this device; a wrong pair shakes and is told to onMiss. */
+function matchGame(words, head, onMiss, onDone){
+  const t0=Date.now(), sel={a:null, e:null};
+  let left=words.length, misses=0, res=null;
+  const body=el(`<div><p class="kicker">${esc(head)}</p><div class="mt-clock" id="c">⏱ 0:00</div>
+    <div class="match" id="g"></div><p class="howto" id="v">Tap a word, then its meaning</p></div>`);
+  const next=button('Next',()=>onDone(res)); next.disabled=true;
+  const secs=()=>Math.round((Date.now()-t0)/1000), clock=body.querySelector('#c');
+  const timer=setInterval(()=>{ if(!body.isConnected || res) return clearInterval(timer); clock.textContent='⏱ '+mmss(secs()); }, 500);
+  const end=()=>{
+    const s=secs(); let best=0;
+    const key='rafiq_match_best'+(words.length===5?'':words.length);         // a best time for each size of game (#361)
+    try{ best=+localStorage.getItem(key)||0; if(!best || s<best) localStorage.setItem(key, s); }catch(_){}
+    res={secs:s, misses, record:best>0 && s<best};
+    clock.textContent='⏱ '+mmss(s);
+    body.querySelector('#v').innerHTML=`All matched in <b>${mmss(s)}</b>`+(res.record?' · your best yet 🏆':best?` · your best: ${mmss(best)}`:'');
+    next.disabled=false;
   };
-  // hear it, then pick the word you heard, so sound and spelling go together
-  const hear=k=>{
-    if(k>=HEAR) return done();
-    setBar(words.length*2+k,total);
-    const w=heard[k];
-    // no two choices with the same letters (ما اسْمُكَ / ما اسْمُكِ differ only in a vowel you can barely hear)
-    const skel=t=>t.replace(/[\u064B-\u0652\u0670\u0640؟?.]/g,'').trim(), used=new Set([skel(w.ar)]);
-    const pool=shuffle(words).filter(x=>!used.has(skel(x.ar)) && used.add(skel(x.ar))).slice(0,3).concat([w]);
-    const body=el(`<div><p class="kicker">Hear it, pick the word</p>
-      <div class="card"><button class="hear big-hear" type="button" id="h" aria-label="Hear it again">🔊</button></div><div class="opts ar-opts" id="o"></div></div>`);
-    const h=body.querySelector('#h'), play=()=>say(w.ar,h); h.onclick=play;
-    const next=button('Next',()=>hear(k+1)); next.disabled=true;
-    shuffle(pool).forEach(x=>{
-      const b=document.createElement('button'); b.className='opt'; b.type='button'; b.lang='ar'; b.dir='rtl'; b.textContent=x.ar;
-      b.onclick=()=>{ if(!next.disabled) return;
-        b.classList.add(x===w?'right':'wrong'); window.RafiqSound&&RafiqSound.answer(x===w);
-        if(x!==w) [...body.querySelectorAll('.opt')].find(o=>o.textContent===w.ar).classList.add('right');
-        next.disabled=false; if(x===w) autoNext(next, w.ar, h); };
-      body.querySelector('#o').appendChild(b);
-    });
-    screen(body,[next]); play();
+  const tap=(b, side)=>{
+    if(b.disabled) return;
+    if(sel[side]) sel[side].classList.remove('on');
+    sel[side]=sel[side]===b ? null : b;
+    if(sel[side]){ b.classList.add('on'); if(side==='a') say(b.textContent, null); }
+    const A=sel.a, E=sel.e; if(!A || !E) return;
+    sel.a=sel.e=null; [A,E].forEach(x=>x.classList.remove('on'));
+    const ok=A.dataset.id===E.dataset.id || A.dataset.g===E.dataset.g;        // two words with one meaning (#371): either pairing is right
+    window.RafiqSound&&RafiqSound.answer(ok);
+    if(ok){ [A,E].forEach(x=>{ x.classList.add('right'); x.disabled=true; }); if(--left===0) end(); }
+    else{ misses++; onMiss(+A.dataset.id); [A,E].forEach(x=>x.classList.add('wrong')); setTimeout(()=>[A,E].forEach(x=>x.classList.remove('wrong')), 500); }
   };
-  const done=()=>{
-    // into daily review; the first time through, every word counts as met today
-    const first=!RafiqPath.stepDone(p.n, step.key);
-    // a new word comes back tomorrow, then FSRS spaces it out (7, 32, 118 days; #158)
-    words.forEach(w=>{ if(Progress.isNew('v:'+w.id)) Progress.grade('v:'+w.id,'good',1); if(first) RafiqPath.wordMet(); });
-    const br=salahBridge(words);
-    return br ? showBridge(br, ()=>finish(p, step)) : finish(p, step);
-  };
-  const ask=k=>{
-    const w=order[k];
-    const pool=shuffle(words.filter(x=>x!==w && !tooClose(x.en,w.en))).slice(0,3).concat([w]);
-    const body=el(`<div><p class="kicker">What does this mean?</p>
-      <div class="card"><div class="big" id="w">${esc(w.ar)}</div></div><div class="opts" id="o"></div></div>`);
-    const a=body.querySelector('#w'); a.onclick=()=>say(w.ar,a);
-    const next=button('Next',()=>check(k+1)); next.disabled=true;
-    shuffle(pool).forEach(x=>{
-      const b=document.createElement('button'); b.className='opt'; b.type='button'; b.textContent=gloss(x.en);
-      b.onclick=()=>{ if(!next.disabled) return;
-        b.classList.add(x===w?'right':'wrong'); window.RafiqSound&&RafiqSound.answer(x===w);
-        if(x!==w) [...body.querySelectorAll('.opt')].find(o=>o.textContent===gloss(w.en)).classList.add('right');
-        next.disabled=false;
-        if(x===w) autoNext(next, w.ar, a); else say(w.ar,a); };
-      body.querySelector('#o').appendChild(b);
-    });
-    screen(body,[next]);
-  };
-  meet();
+  const tile=(w, side)=>{ const b=document.createElement('button'); b.type='button'; b.className='mt'; b.dataset.id=w.id; b.dataset.side=side; b.dataset.g=gloss(w.en);
+    if(side==='a'){ b.lang='ar'; b.dir='rtl'; b.textContent=w.ar; } else b.textContent=gloss(w.en);
+    b.onclick=()=>tap(b, side); return b; };
+  // one grid, a meaning and a word to a row, so a row's two tiles are the same height
+  const en=shuffle(words), ar=shuffle(words), grid=body.querySelector('#g');
+  en.forEach((w,i)=>grid.append(tile(w,'e'), tile(ar[i],'a')));
+  screen(body,[next]);
 }
 
 function runListen(p, step){
@@ -465,25 +556,29 @@ const tooClose=(a,b)=>{ a=gloss(a).toLowerCase(); b=gloss(b).toLowerCase(); retu
    so a new idea is used straight away. A miss shows the right one and why; nothing is scored. */
 // English with Arabic inside: each Arabic run kept together, in its own direction
 const withAr=t=>esc(t).replace(/[\u0600-\u06FF][\u0600-\u06FF\s]*/g, m=>{ const w=m.trimEnd(); return `<bdi lang="ar" dir="rtl">${w}</bdi>`+m.slice(w.length); });
-function quickCheck(g, kicker, then){
-  const [q, opts, a, why, word]=g.check, right=opts[a];   // word: Arabic to hear with the question
+/* guess (#361): asked before the card that teaches it, so the word is heard only once it's answered and a miss
+   makes no sound. onAnswer(ok), for a caller that brings a missed one back. */
+function quickCheck(g, kicker, then, guess, onAnswer){
+  const [q, opts, a, why, word, sayAs]=g.check, right=opts[a];   // word: Arabic to hear with the question (said from sayAs if given)
   const ar=/[\u0600-\u06FF]/.test(opts.join(''));
-  const body=el(`<div><p class="kicker">${esc(kicker)}</p><div class="card">${word?`<div class="big" id="qw">${esc(word)}</div>`:''}<div class="en" style="margin-top:${word?14:0}px">${withAr(q)}</div></div>
-    <div class="opts${ar?' ar-opts':''}" id="o"></div><p class="why hide" id="w">${withAr(why||'')}</p></div>`);
+  const body=el(`<div><p class="kicker">${esc(kicker)}</p><div class="card">${word?`<div class="big" id="qw"${guess?' style="cursor:default"':''}>${esc(word)}</div>`:''}<div class="en" style="margin-top:${word?14:0}px">${withAr(q)}</div></div>
+    <div class="opts${ar?' ar-opts':''}" id="o"></div><p class="why hide" id="w">${withAr(why||'')}</p>${guess?'<p class="taphint" id="gh">Not sure? Just guess. Getting it wrong is fine: the rule comes next.</p>':''}</div>`);
   const next=button('Next',then); next.disabled=true;
+  const qw=body.querySelector('#qw'), hear=()=>say(sayAs||word,qw);
   shuffle(opts).forEach(o=>{
     const b=document.createElement('button'); b.className='opt'; b.type='button'; b.textContent=o; if(ar){ b.lang='ar'; b.dir='rtl'; }
     b.onclick=()=>{ if(!next.disabled) return;
-      const ok=o===right; b.classList.add(ok?'right':'wrong'); window.RafiqSound&&RafiqSound.answer(ok);
+      const ok=o===right; b.classList.add(ok?'right':'wrong'); if(ok || !guess) window.RafiqSound&&RafiqSound.answer(ok);
       if(!ok) [...body.querySelectorAll('.opt')].find(e=>e.textContent===right).classList.add('right');
       if(why) body.querySelector('#w').classList.remove('hide');
-      next.disabled=false;
+      next.disabled=false; if(onAnswer) onAnswer(ok);
       const r=[...body.querySelectorAll('.opt')].find(e=>e.textContent===right);
-      if(ok && !why) autoNext(next, ar?right:null, r); else if(ar) say(right, r); };
+      if(guess){ body.querySelector('#gh').remove(); if(qw){ qw.style.cursor=''; qw.onclick=hear; hear(); } }
+      else if(ok && !why) autoNext(next, ar?right:null, r); else if(ar) say(right, r); };
     body.querySelector('#o').appendChild(b);
   });
   screen(body,[next]);
-  const qw=body.querySelector('#qw'); if(qw){ qw.onclick=()=>say(word,qw); say(word,qw); }
+  if(qw && !guess){ qw.onclick=hear; hear(); }
 }
 function runGrammar(p, step){
   // part 2 (#163): the cards marked part 2 get their own step, after the later words
@@ -528,7 +623,7 @@ const letterOf=ch=>(ALL_LETTERS.find(x=>x.ch===ch)||{}).l;
 function forms(l, joins){
   return joins ? [l, l+ZWJ, ZWJ+l+ZWJ, ZWJ+l] : [l, ZWJ+l];
 }
-const gradeLetter=(ch,ok)=>Progress.grade('l:'+ch, ok?'good':'again');
+const gradeLetter=(ch,ok)=>RafiqPath.letterAnswer(ch,ok);
 const weakLetter=ch=>{ const r=Progress.get('l:'+ch); return !!(r && r.box===1); };
 const lastSeen=ch=>{ const r=Progress.get('l:'+ch); return (r && r.at) || ''; };
 const trHTML=t=>esc(t).replace(/\[(.+?)\]/g,'<b class="hl">$1</b>');
@@ -558,23 +653,24 @@ function hlMark(word, mark){
   return `<span class="mk"><span class="mk-r">${esc(word)}</span><span class="mk-i" aria-hidden="true">${esc(word.slice(0,i)+word.slice(i+mark.length))}</span></span>`;
 }
 
-/* The whole alphabet, right to left from the top right. intro: every letter
-   plain. Otherwise letters from finished groups are green (the ones just learned
-   settle in last) and the rest greyed. Tap any letter to hear its name. */
-function learnedLetters(){
-  return new Set(ALPHABET_GROUPS.flatMap((g,i)=>RafiqPath.stepDone('00','letters'+(i+1)) ? g.letters.map(l=>l[0]) : []));
-}
+/* The alphabet board (#276): the whole alphabet, right to left from the top right. intro: every letter
+   plain. Otherwise each letter shows how well it's known: greyed (not met yet), outlined (met), green
+   (right on two different days) or gold (read inside words too), and the letters in `fresh` settle in
+   one after another. Tap any letter to hear its name. */
+const STATE_SAYS={new:'not met yet', met:'met', known:'known', gold:'known, and read inside words'};
 function alphabetChart(title, fresh, intro){
-  const got=intro?null:learnedLetters();
-  const w=el(`<div class="abc${intro?' intro':''}"><p class="kicker">${esc(title)}${got?` · ${got.size} of ${ALL_LETTERS.length}`:''}</p>
-    <div class="abc-grid"></div><p class="abc-tip">Tap a letter to hear its name</p></div>`);
+  const st=ch=>intro?'new':RafiqPath.letterState(ch);
+  const known=intro?0:ALL_LETTERS.filter(x=>/known|gold/.test(st(x.ch))).length;
+  const w=el(`<div class="abc${intro?' intro':''}"><p class="kicker">${esc(title)}${intro?'':` · ${known} of ${ALL_LETTERS.length} known`}</p>
+    <div class="abc-grid"></div>${intro?'':'<p class="abc-key"><span><i></i>met</span><span><i class="k-known"></i>right on 2 days</span><span><i class="k-gold"></i>read in words</span></p>'}
+    <p class="abc-tip">Tap a letter to hear its name</p></div>`);
   const grid=w.querySelector('.abc-grid');
   ALL_LETTERS.forEach(x=>{
     const b=document.createElement('button'); b.type='button'; b.textContent=x.ch;
-    const on=!!(got&&got.has(x.ch)), nu=on&&!!fresh&&fresh.includes(x.ch);
-    b.className='abc-l'+(on?' got':'')+(nu?' new':'');
+    const s=st(x.ch), nu=!intro&&!!fresh&&fresh.includes(x.ch);
+    b.className='abc-l'+(s!=='new'?' st-'+s:'')+(nu?' in':'');
     if(nu) b.style.animationDelay=(150+70*fresh.indexOf(x.ch))+'ms';
-    b.setAttribute('aria-label', x.name+(got?(on?', learned':', not learned yet'):''));
+    b.setAttribute('aria-label', x.name+(intro?'':', '+STATE_SAYS[s]));
     b.onclick=()=>say(x.name,b);
     grid.appendChild(b);
   });
@@ -602,20 +698,24 @@ function letterCard(l, kicker){
   return {body, speak:()=>say(name,a)};
 }
 
-/* "Which letter is this?": the sound, and the first sound of its example word. */
-function letterQuestion({t, options, kicker, at, total, onNext}){
+/* "Which letter is this?": the sound, and the first sound of its example word.
+   flip (#361): the other way round, the way reading goes: the letter is shown and its sound is picked. */
+const soundOf=l=>l[2].replace(' *','').split(/ — |, /)[0];
+function letterQuestion({t, options, kicker, at, total, onAnswer, onNext, flip}){
   setBar(at,total);
   const [ch,name,sound,,exEn]=t;
   const body=el(`<div><p class="kicker">${esc(kicker)}</p>
-    <div class="card"><div class="en" style="margin:0">${esc(sound.replace(' *','').split(' — ')[0])}</div>
-    <div class="tr">the first sound of the word for "${esc(exEn)}"</div></div><div class="opts" id="o"></div></div>`);
+    <div class="card">${flip?`<div class="big" id="w" style="font-size:72px;cursor:default">${ch}</div><div class="tr">What sound does it make?</div>`
+      :`<div class="en" style="margin:0">${esc(sound.replace(' *','').split(' — ')[0])}</div>
+    <div class="tr">the first sound of the word for "${esc(exEn)}"</div>`}</div><div class="opts" id="o"></div></div>`);
   const next=button('Next',onNext); next.disabled=true;
   shuffle(options).forEach(x=>{
-    const b=document.createElement('button'); b.className='opt'; b.type='button';
-    b.style.fontFamily='var(--ar)'; b.style.fontSize='28px'; b.textContent=x[0];
+    const b=document.createElement('button'); b.className='opt'; b.type='button'; b._l=x;
+    if(flip) b.textContent=soundOf(x); else{ b.style.fontFamily='var(--ar)'; b.style.fontSize='28px'; b.textContent=x[0]; }
     b.onclick=()=>{ if(!next.disabled) return;
       const ok=x===t; b.classList.add(ok?'right':'wrong'); window.RafiqSound&&RafiqSound.answer(ok); gradeLetter(ch,ok);
-      if(!ok) [...body.querySelectorAll('.opt')].find(o=>o.textContent===ch).classList.add('right');
+      if(!ok) [...body.querySelectorAll('.opt')].find(o=>o._l===t).classList.add('right');
+      if(onAnswer) onAnswer(ok);
       next.disabled=false;
       if(ok) autoNext(next, name, null); else say(name,null); };
     body.querySelector('#o').appendChild(b);
@@ -634,13 +734,135 @@ function warmUpLetters(group){
   return shuffle(pick);
 }
 
+/* Letters that are easy to mix up with ch: its own group and the letters that differ only by their
+   dots, then any other letter met so far; n in all, ch first (options are shuffled where they're shown). */
+const FAMILIES=['بتثني','جحخ','دذ','رز','سش','صض','طظ','عغ','فق'];
+function alikeLetters(ch, n){
+  const met=c=>RafiqPath.letterState(c)!=='new' || c===ch;
+  const grp=(ALL_LETTERS.find(x=>x.ch===ch)||{}).group;
+  const fam=[...(FAMILIES.find(f=>f.includes(ch))||'')], mates=shuffle(ALL_LETTERS.filter(x=>x.group===grp).map(x=>x.ch));
+  const out=[ch];
+  shuffle(fam).concat(mates).concat(shuffle(ALL_LETTERS.map(x=>x.ch))).forEach(c=>{ if(out.length<n && !out.includes(c) && met(c)) out.push(c); });
+  return out;
+}
+
+/* The letter check-in (#276): letters met on an earlier day and not known yet come back, and one right
+   again on a later day turns green on the board. It opens a reading-starter step (up to 5 letters,
+   then = what comes next), and once every step is done it's a step of its own (then = null) until all
+   28 letters are green. */
+let checkedIn=false;
+function runCheckIn(letters, then){
+  const home=()=>{location.href='dashboard.html'};
+  if(!letters.length){                     // nothing left to ask today: the letters still to go were answered today
+    setBar(1,1);
+    const left=RafiqPath.LETTERS.filter(ch=>RafiqPath.letterState(ch)==='met').length;
+    const body=el(`<div class="done"><div class="tick">🌙</div><h2>Your last letters need a night’s sleep</h2>
+      <p>A letter turns green when you get it right on two different days. Come back tomorrow for a quick check-in on ${left===1?'the last one':'the last '+left}, and the basics open.</p></div>`);
+    body.appendChild(alphabetChart('Your alphabet'));
+    return screen(body,[button('Back to home',home)]);
+  }
+  const L=letters.map(letterOf).filter(Boolean);
+  let k=0;
+  const q=()=>{
+    if(k>=L.length) return done();
+    const t=L[k];
+    letterQuestion({t, options:alikeLetters(t[0],4).map(letterOf), kicker:`Check-in: letters from before · ${k+1} of ${L.length}`,
+      at:k, total:L.length, onNext:()=>{k++;q();}});
+  };
+  const done=()=>{
+    const green=letters.filter(ch=>/known|gold/.test(RafiqPath.letterState(ch)));
+    if(then && !green.length) return then();
+    if(!then) RafiqPath.markDay();
+    setBar(1,1);
+    const all=RafiqPath.lettersKnown();
+    const body=el(`<div class="done"><div class="tick">${all?'🎉':green.length?'🌱':'💪'}</div>
+      <h2>${all?'Every letter is green':green.length?`${green.length} ${green.length===1?'letter':'letters'} turned green`:'Not green yet'}</h2>
+      <p>${all?'You know all 28 letters: the reading starter is done.':green.length?'Right on two different days: they’re yours now.':'They’ll come back tomorrow. Getting them right on a later day is what turns them green.'}</p></div>`);
+    body.appendChild(alphabetChart('Your alphabet', green));
+    screen(body, then ? [button('Continue',then)] : doneButtons(RafiqPath.next(), false));
+  };
+  q();
+}
+/* Two new letter groups in a day is plenty (#276): before a third, a nudge to stop, with a way on. */
+function plenty(go){
+  setBar(0,1);
+  const body=el(`<div class="done"><div class="tick">🌙</div><h2>That’s plenty of new letters for today</h2>
+    <p>You’ve met two new groups of letters today. They stick best after a night’s sleep: tomorrow starts with a quick check-in on today’s letters, and the ones you get right turn green.</p></div>`);
+  body.appendChild(alphabetChart('Your alphabet'));
+  screen(body,[button('Back to home',()=>{location.href='dashboard.html'}), button('Keep going anyway',go,true)]);
+}
+
+/* Write it (#361): the letter, faint, to trace with a finger. Adults learning Arabic letters by writing them learned
+   them faster, and read with them better, than by typing or watching (Wiley & Rapp 2021). The letter is drawn
+   off-screen to find its ink, in cells of 14px: it's written once nine cells in ten have been passed over and every
+   separate piece of it (each dot: they're what tells ب from ت) has been touched. Ink well away from the letter
+   counts as straying: more of that than the letter itself, and it has to be cleared. */
+let traceTarget=null;                    // the middles of the cells to pass over, for tests/starter_depth.py
+function tracePad(ch, onDone){
+  const S=280, C=14, N=S/C, R=2;         // the pad, a cell, cells a side, canvas pixels to a CSS pixel
+  const box=el(`<div class="trace"><canvas width="${S*R}" height="${S*R}" role="img" aria-label="The letter ${ch}, to trace"></canvas>
+    <p class="tr" id="msg" aria-live="polite"></p><button type="button" class="hear" id="clr">↺ Clear</button></div>`);
+  const cv=box.querySelector('canvas'), g=cv.getContext('2d'), msg=box.querySelector('#msg');
+  const css=getComputedStyle(document.documentElement), col=v=>css.getPropertyValue(v).trim(), fam=col('--ar');
+  let size=200, pos=[0,0], need=new Set(), near=new Set(), hit=new Set(), stray=new Set(), pieces=[], got=new Set(), last=null, done=false;
+  const glyph=(c, colour)=>{ c.font=`600 ${size}px ${fam}`; c.textAlign='left'; c.textBaseline='alphabetic'; c.direction='ltr'; c.fillStyle=colour; c.fillText(ch, pos[0], pos[1]); };
+  const guide=()=>{ g.setTransform(R,0,0,R,0,0); g.clearRect(0,0,S,S); g.globalAlpha=.22; glyph(g, col('--ink')); g.globalAlpha=1; };
+  const box3=(k, fn)=>{ const cx=k%N, cy=(k-cx)/N; for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){ const X=cx+dx, Y=cy+dy; if(X>=0&&X<N&&Y>=0&&Y<N) fn(Y*N+X); } };
+  const build=()=>{
+    const fit=()=>{ g.font=`600 ${size}px ${fam}`; const m=g.measureText(ch); return [m.actualBoundingBoxLeft, m.actualBoundingBoxRight, m.actualBoundingBoxAscent, m.actualBoundingBoxDescent]; };
+    size=200; let [l,r,a,d]=fit();
+    size*=Math.min(.66*S/(l+r), .66*S/(a+d)); [l,r,a,d]=fit();                 // the letter fills the middle two thirds
+    pos=[(S-l-r)/2+l, (S-a-d)/2+a];
+    const off=document.createElement('canvas'); off.width=off.height=S; const o=off.getContext('2d'); glyph(o,'#000');
+    const px=o.getImageData(0,0,S,S).data, ink=new Map();
+    for(let y=0;y<S;y++) for(let x=0;x<S;x++) if(px[(y*S+x)*4+3]>128){ const k=Math.floor(y/C)*N+Math.floor(x/C); ink.set(k,(ink.get(k)||0)+1); }
+    need=new Set([...ink].filter(([,n])=>n>=C*C/10).map(([k])=>k)); near=new Set(ink.keys()); need.forEach(k=>box3(k, j=>near.add(j)));
+    // its separate pieces of ink, each as the box around it [left, top, right, bottom]
+    const seen=new Uint8Array(S*S), on=i=>px[i*4+3]>128; pieces=[];
+    for(let i=0;i<S*S;i++){ if(seen[i] || !on(i)) continue;
+      const bx=[S,S,0,0], todo=[i]; let count=0; seen[i]=1;
+      while(todo.length){ const j=todo.pop(), x=j%S, y=(j-x)/S; count++;
+        bx[0]=Math.min(bx[0],x); bx[1]=Math.min(bx[1],y); bx[2]=Math.max(bx[2],x); bx[3]=Math.max(bx[3],y);
+        [x>0&&j-1, x<S-1&&j+1, j-S, j+S].forEach(q=>{ if(q!==false && q>=0 && q<S*S && !seen[q] && on(q)){ seen[q]=1; todo.push(q); } }); }
+      if(count>20) pieces.push(bx); }
+    traceTarget={S, pts:[...need].map(k=>[(k%N+.5)*C, (Math.floor(k/N)+.5)*C]).concat(pieces.map(b=>[(b[0]+b[2])/2, (b[1]+b[3])/2]))};
+    hit=new Set(); stray=new Set(); got=new Set(); msg.textContent=''; guide();
+  };
+  const mark=(x,y)=>{ const k=Math.floor(y/C)*N+Math.floor(x/C); if(!near.has(k)) stray.add(k); box3(k, j=>{ if(need.has(j)) hit.add(j); });
+    pieces.forEach((b,i)=>{ if(x>=b[0]-6 && x<=b[2]+6 && y>=b[1]-6 && y<=b[3]+6) got.add(i); }); };
+  const stroke=(a,b)=>{
+    g.strokeStyle=g.fillStyle=col('--verdigris'); g.lineWidth=20; g.lineCap=g.lineJoin='round'; g.beginPath(); g.moveTo(a[0],a[1]); g.lineTo(b[0],b[1]); g.stroke();
+    g.beginPath(); g.arc(b[0],b[1],10,0,7); g.fill();                          // a tap (a dot) leaves its mark too
+    const n=Math.max(1, Math.ceil(Math.hypot(b[0]-a[0], b[1]-a[1])/6));
+    for(let i=0;i<=n;i++) mark(a[0]+(b[0]-a[0])*i/n, a[1]+(b[1]-a[1])*i/n);
+    if(stray.size>need.size) return void(msg.textContent='Off the lines a little. Tap Clear and have another go.');
+    if(hit.size>=.9*need.size && got.size===pieces.length){ done=true; last=null; g.clearRect(0,0,S,S); glyph(g, col('--verdigris')); msg.textContent='✓ Written. Try it on paper too.'; onDone(); }
+  };
+  const at=e=>{ const r=cv.getBoundingClientRect(); return [(e.clientX-r.left)*S/r.width, (e.clientY-r.top)*S/r.height]; };
+  cv.onpointerdown=e=>{ if(done) return; e.preventDefault(); try{ cv.setPointerCapture(e.pointerId); }catch(_){} last=at(e); stroke(last,last); };
+  cv.onpointermove=e=>{ if(!last) return; const q=at(e); stroke(last,q); last=q; };
+  cv.onpointerup=cv.onpointercancel=()=>{ last=null; };
+  box.querySelector('#clr').onclick=()=>{ if(!done) build(); };
+  build();
+  // the Arabic font may still be on its way: once it's here, draw the letter in it (unless tracing has begun)
+  if(document.fonts && document.fonts.load) document.fonts.load(`600 ${size}px ${fam}`, ch).then(()=>{ if(!done && !hit.size && !stray.size && box.isConnected) build(); }, ()=>{});
+  return box;
+}
+
 function runLetters(p, step){
   const g=ALPHABET_GROUPS[step.group], L=g.letters;
   const intro=step.group===0;
   // straight on from the last group (Continue learning) the earlier letters are fresh: no warm-up
-  const warm=step.group>0 && !qs.get('cont') ? warmUpLetters(step.group) : [];
+  const warm=step.group>0 && !qs.get('cont') && !checkedIn ? warmUpLetters(step.group) : [];
   const earlier=ALPHABET_GROUPS.slice(0,step.group).flatMap(x=>x.letters);
-  const before=(intro?1:0)+warm.length, total=before+L.length*2;
+  /* #361: each letter is met, written, then recalled twice with a growing gap: by ear (hear its name, tap it) and by
+     eye (see it, pick its sound). A letter missed comes back once more at the end. */
+  const n=L.length, plan=[], again=[];
+  L.forEach((l,i)=>{ plan.push({meet:l, i}, {write:l}); if(i>=1) plan.push({l:L[i-1], r:0}); if(i>=3) plan.push({l:L[i-3], r:1}); });
+  const rest=L.slice(Math.max(0,n-3), n-1).map(l=>({l, r:1}));
+  rest.splice(1, 0, {l:L[n-1], r:0}); rest.push({l:L[n-1], r:1});
+  plan.push(...rest);
+  const before=(intro?1:0)+warm.length, total=before+plan.length;
   const start=()=>{
     if(!intro) return warmUp(0);
     setBar(0,total);
@@ -648,39 +870,69 @@ function runLetters(p, step){
       <h2 class="abc-h">The Arabic alphabet</h2>
       <p class="abc-p">These are the 28 letters of Arabic. They're read from right to left, starting at the top right. You'll learn them in 7 small groups, beginning with the first four.</p></div></div>`);
     body.querySelector('.card').appendChild(alphabetChart('All 28 letters', null, true));
-    screen(body,[button('Start with the first letters',()=>meet(0))]);
+    screen(body,[button('Start with the first letters',go)]);
   };
   const warmUp=k=>{
-    if(k>=warm.length) return meet(0);
+    if(k>=warm.length) return go();
     const t=warm[k], mates=ALPHABET_GROUPS.find(x=>x.letters.includes(t)).letters;
     const opts=[t].concat(shuffle(mates.filter(l=>l!==t)).slice(0,3));
     shuffle(earlier.filter(l=>!opts.includes(l))).slice(0,Math.max(0,4-opts.length)).forEach(l=>opts.push(l));
     letterQuestion({t, options:opts, kicker:`Warm-up before new letters · ${k+1} of ${warm.length}`,
       at:k+(intro?1:0), total, onNext:()=>warmUp(k+1)});
   };
-  const meet=i=>{
-    if(i>=L.length) return check(0);
-    setBar(before+i,total);
-    const c=letterCard(L[i], `${g.title} · ${i+1} of ${L.length}`);
-    screen(c.body,[button(i<L.length-1?'Next letter':'Check yourself',()=>meet(i+1))]);
-    c.speak();
+  let k=0;
+  const go=()=>{
+    const it=k<plan.length ? plan[k] : again[k-plan.length];
+    if(!it) return finish(p, step, `<div class="wnote">🧠 You recalled each letter twice, by ear and by eye. Writing them on paper too helps them stick.</div>`);
+    const at=before+k, all=total+again.length, next=()=>{ k++; go(); };
+    setBar(at, all);
+    if(it.meet){ const c=letterCard(it.meet, `${g.title} · ${it.i+1} of ${n}`);
+      screen(c.body,[button('Now write it',next)]); return c.speak(); }
+    if(it.write) return write(it.write, next);
+    const l=it.l; playAnswer=l[0];
+    const onAnswer=ok=>{ if(!ok && !again.some(x=>x.l===l)) again.push({l, r:it.r, redo:true}); };
+    if(it.r) letterQuestion({t:l, options:L, flip:true, kicker:it.redo?'One more try':'See it, pick its sound', at, total:all, onAnswer, onNext:next});
+    else hearQuestion({it:[l[1], l[0], L.map(x=>x[0]).join(''), soundOf(l)], ask:'Which letter is it?', kicker:it.redo?'One more try':'Hear it, tap the letter', at, total:all, onAnswer, onNext:next});
   };
-  const order=shuffle(L);
-  const check=k=>{
-    if(k>=order.length) return finish(p, step);
-    letterQuestion({t:order[k], options:L, kicker:'Which letter is this?', at:before+L.length+k, total, onNext:()=>check(k+1)});
+  const write=(l, next)=>{
+    const body=el(`<div><p class="kicker">${esc(g.title)} · write it</p><div class="card"><p class="howto" style="margin:0 0 12px">Trace the letter with your finger</p></div></div>`);
+    const on=button('Next',next); on.disabled=true;
+    body.querySelector('.card').appendChild(tracePad(l[0], ()=>{ on.disabled=false; window.RafiqSound&&RafiqSound.answer(true); say(l[1],null); }));
+    screen(body,[on, button('Skip',next,true)]);
   };
-  start();
+  // two new letter groups a day is plenty (#276): a third waits for tomorrow, unless the learner insists
+  if(!RafiqPath.stepDone(p.n, step.key) && RafiqPath.newGroupsToday()>=2) plenty(start); else start();
 }
 
+/* #361: the marks are met on ب, then read on other letters, so they aren't learned as part of ب: the letter's own
+   sound in place of the b ("tu", "saa"). Letters whose sound is one English letter, and no ل (لا comes later). */
+const MARK_ON={ت:'t',د:'d',ر:'r',ز:'z',س:'s',ك:'k',م:'m',ن:'n',ف:'f'};
+const onLetter=(v,c)=>[v[0].replace('ب',c), v[1].replace(/b/g, MARK_ON[c])];
 function runVowels(p, step){
-  const V=VOWEL_MARKS, total=V.length+5;
+  const V=VOWEL_MARKS;
   // the mark after ب in red; for a long vowel, the letter after it
   const shown=(w,word,pos)=>{ const m=w.slice(1); return AR_MARK.test(m) ? hlMark(word,m) : hlWord(word,m,pos); };
-  const meet=i=>{
-    if(i>=V.length) return check(0);
-    setBar(i,total);
-    const [w,sound,what,ex]=V[i];
+  /* Each mark is read on another letter one card after it's met (#361), then four "which one says" on ب close the
+     lesson, and a mark missed either way comes back once more. */
+  const plan=[], again=[];
+  V.forEach((v,i)=>{ plan.push({meet:v, i}); if(i>=1) plan.push({v:V[i-1], read:true}); });
+  plan.push({v:V[V.length-1], read:true}, ...shuffle(V).slice(0,4).map(v=>({v})));
+  let k=0;
+  const go=()=>{
+    const it=k<plan.length ? plan[k] : again[k-plan.length];
+    if(!it) return finish(p, step);
+    setBar(k, plan.length+again.length);
+    const next=()=>{ k++; go(); };
+    if(it.meet) return meet(it.meet, it.i, next);
+    const t=it.v, miss=ok=>{ if(!ok && !again.some(x=>x.v===t)) again.push({v:t, read:it.read, redo:true}); };
+    // wrong choices: the marks whose sound is nearest in length (ta / ti / tu; taa / tii / tuu)
+    const others=shuffle(V.filter(x=>x!==t)).sort((x,y)=>Math.abs(x[1].length-t[1].length)-Math.abs(y[1].length-t[1].length));
+    if(it.read){ const c=shuffle(Object.keys(MARK_ON))[0], [w, sound]=onLetter(t,c);
+      return pick(it.redo?'One more try':'Same mark, new letter: how does it sound?', w, [sound].concat(others.slice(0,2).map(x=>onLetter(x,c)[1])), sound, miss, next); }
+    pick(it.redo?`One more try: which one says "${t[1]}"?`:`Which one says "${t[1]}"?`, '', [t[0]].concat(others.slice(0,3).map(x=>x[0])), t[0], miss, next);
+  };
+  const meet=(v, i, next)=>{
+    const [w,sound,what,ex]=v;
     const body=el(`<div><p class="kicker">The vowel marks · ${i+1} of ${V.length}</p>
       <div class="card"><div class="big" style="font-size:80px;cursor:default">${shown(w,w,'end')}</div>
       <div class="en">"${esc(sound)}"</div><p style="color:var(--ink-soft);margin-top:10px">${esc(what)}</p>
@@ -689,49 +941,202 @@ function runVowels(p, step){
         <span class="ex-tx"><span class="ex-tr">${trHTML(ex[1])}</span><span class="ex-en">${esc(ex[2])}</span></span></button></div>`:''}</div>
       <p class="x-note taphint">Most books for learners — and this app — show every vowel</p></div>`);
     const x=body.querySelector('#x'); if(x) x.onclick=()=>say(ex[0],x);
-    screen(body,[button(i<V.length-1?'Next':'Check yourself',()=>meet(i+1))]);
+    screen(body,[button('Next',next)]);
   };
-  const order=shuffle(V).slice(0,5);
-  const check=k=>{
-    if(k>=order.length) return finish(p, step);
-    setBar(V.length+k,total);
-    const t=order[k];
-    const body=el(`<div><p class="kicker">Which one says "${esc(t[1])}"?</p><div class="opts" id="o"></div></div>`);
-    const next=button('Next',()=>check(k+1)); next.disabled=true;
-    shuffle(V.filter(x=>x!==t)).slice(0,3).concat([t]).sort(()=>Math.random()-.5).forEach(x=>{
-      const b=document.createElement('button'); b.className='opt'; b.type='button';
-      b.style.fontFamily='var(--ar)'; b.style.fontSize='30px'; b.textContent=x[0];
+  // one pick: a mark on a letter to read (show), or the written forms to choose from
+  const pick=(kicker, show, opts, right, onAnswer, onNext)=>{
+    const body=el(`<div><p class="kicker">${esc(kicker)}</p>${show?`<div class="card"><div class="big" id="w" style="font-size:80px;cursor:default">${esc(show)}</div>
+      <div class="tr">How is it said?</div></div>`:''}<div class="opts" id="o"></div></div>`);
+    const next=button('Next',onNext); next.disabled=true;
+    shuffle(opts).forEach(x=>{
+      const b=document.createElement('button'); b.className='opt'; b.type='button'; b.textContent=x;
+      if(!show){ b.style.fontFamily='var(--ar)'; b.style.fontSize='30px'; }
       b.onclick=()=>{ if(!next.disabled) return;
-        b.classList.add(x===t?'right':'wrong'); window.RafiqSound&&RafiqSound.answer(x===t);
-        if(x!==t) [...body.querySelectorAll('.opt')].find(o=>o.textContent===t[0]).classList.add('right');
-        next.disabled=false;
-        if(x===t) autoNext(next, null); };
+        const ok=x===right; b.classList.add(ok?'right':'wrong'); window.RafiqSound&&RafiqSound.answer(ok);
+        if(!ok) [...body.querySelectorAll('.opt')].find(o=>o.textContent===right).classList.add('right');
+        next.disabled=false; onAnswer(ok);
+        if(ok) autoNext(next, null); };
       body.querySelector('#o').appendChild(b);
     });
     screen(body,[next]);
   };
-  meet(0);
+  go();
+}
+
+/* Play (#276): after each letter group, a round of quick questions on its letters, with three from
+   earlier groups mixed in: which letter is red inside a word, which letter a joined form is, letters
+   that differ only by their dots, and the first letter of a word you hear. Stars for answers right
+   first time (no clock, so care beats speed); a missed question comes back once at the end. */
+function pickLetter({kicker, show, sub, ch, at, total, inWord, sayAfter, reveal, onAnswer, onNext}){
+  setBar(at,total);
+  const body=el(`<div><p class="kicker">${esc(kicker)}</p>
+    <div class="card"><div class="big" id="w" style="cursor:default">${show}</div><div class="tr">${esc(sub)}</div><div id="rev" class="rev hide"></div></div>
+    <div class="opts" id="o"></div></div>`);
+  const next=button('Next',onNext); next.disabled=true;
+  shuffle(alikeLetters(ch,4)).forEach(c=>{
+    const b=document.createElement('button'); b.className='opt'; b.type='button';
+    b.style.fontFamily='var(--ar)'; b.style.fontSize='28px'; b.textContent=c;
+    b.onclick=()=>{ if(!next.disabled) return;
+      const ok=c===ch; b.classList.add(ok?'right':'wrong'); window.RafiqSound&&RafiqSound.answer(ok);
+      RafiqPath.letterAnswer(ch, ok, inWord);
+      if(!ok) [...body.querySelectorAll('.opt')].find(o=>o.textContent===ch).classList.add('right');
+      if(reveal){ const rv=body.querySelector('#rev'); rv.innerHTML=reveal; rv.classList.remove('hide'); }
+      onAnswer(ok); next.disabled=false;
+      const w=body.querySelector('#w');
+      if(ok) autoNext(next, sayAfter, w); else say(sayAfter, w); };
+    body.querySelector('#o').appendChild(b);
+  });
+  screen(body,[next]);
+}
+function playItems(group){
+  const G=ALPHABET_GROUPS[group].letters, E=ALPHABET_GROUPS.slice(0,group).flatMap(g=>g.letters);
+  const spot=l=>{ const k=Math.floor(Math.random()*3); return {type:'spot', l, k}; };
+  const form=l=>({type:'form', l});
+  const items=[];
+  shuffle(G).slice(0,3).forEach(l=>items.push(spot(l)));
+  shuffle(G).slice(0,3).forEach(l=>items.push(form(l)));
+  shuffle(G.filter(l=>FAMILIES.some(f=>f.includes(l[0])))).slice(0,2).forEach(l=>items.push({type:'dots', l}));
+  shuffle(G).slice(0,2).forEach(l=>items.push({type:'hear', l}));
+  // keep it fresh: three from earlier groups
+  shuffle(E).slice(0,3).forEach((l,i)=>items.push(i===0?spot(l):i===1?{type:'hear', l}:form(l)));
+  return shuffle(items);
+}
+let playAnswer=null;                     // the letter the Play question on screen wants (for tests/starter_game.py)
+function playQuestion(it, kicker, at, total, onAnswer, onNext){
+  const l=it.l, [ch,name,sound,,exEn,exs]=l;
+  playAnswer=ch;
+  if(it.type==='spot'){ const [w,tr,en]=exs[it.k];
+    return pickLetter({kicker, show:hlWord(w,ch,POS[it.k]), sub:'Which letter is in red?', ch, at, total, inWord:true, sayAfter:w,
+      reveal:`<div class="tr">${trHTML(tr)} · ${esc(en)}</div>`, onAnswer, onNext}); }
+  if(it.type==='form'){ const joins=!sound.includes('*'), f=forms(ch,joins), k=joins?1+Math.floor(Math.random()*3):1;
+    const where=joins?['','at the start of a word','in the middle of a word','at the end of a word'][k]:'at the end of a word';
+    return pickLetter({kicker, show:`<span style="font-size:72px">${f[k]}</span>`, sub:`Which letter is this? It’s its shape ${where}.`, ch, at, total, sayAfter:name, onAnswer, onNext}); }
+  if(it.type==='dots')
+    return letterQuestion({t:l, options:alikeLetters(ch,4).map(letterOf), kicker, at, total, onAnswer, onNext});
+  hearQuestion({it:[exs[0][0], ch, alikeLetters(ch,3).join(''), exs[0][2]], kicker, at, total, onAnswer, onNext});
+}
+const starsHTML=n=>`<div class="stars" aria-label="${n} of 3 stars">${'★'.repeat(n)}<span class="off">${'★'.repeat(3-n)}</span></div>`;
+function runPlay(p, step){
+  const items=playItems(step.group), total=items.length, again=[];
+  let k=0, firstRight=0, combo=0;
+  const streak=()=>combo>=2?` · 🔥 ${combo} in a row`:'';
+  const q=()=>{
+    if(k>=total) return retry(0);
+    playQuestion(items[k], `Play · ${k+1} of ${total}`+streak(), k, total+again.length,
+      ok=>{ if(ok){ firstRight++; combo++; } else { combo=0; again.push(items[k]); } }, ()=>{k++;q();});
+  };
+  // the ones missed come back once, for practice: they don't change the stars
+  const retry=i=>{
+    if(i>=again.length) return end();
+    playQuestion(again[i], 'Play · one more try'+streak(), total+i, total+again.length,
+      ok=>{ combo=ok?combo+1:0; }, ()=>retry(i+1));
+  };
+  const end=()=>{
+    const n=firstRight/total>=0.9?3:firstRight/total>=0.7?2:1, best=Math.max(n, RafiqPath.stars(p.n, step.key));
+    RafiqPath.saveStars(p.n, step.key, n);
+    const more=n<3 ? [button('Play again for more stars',()=>{location.href='learn.html?u='+p.n+'&s='+step.key},true)] : [];
+    // #361: reading needs letters known at a glance, so a timed bonus on every letter met so far (nothing scored)
+    more.push(button(`⚡ Bonus game: how many in ${SPEED_SECS} seconds?`,()=>speedRound(p, {head:'tap its sound', key:'rafiq_letters_best',
+      pool:ALPHABET_GROUPS.slice(0,step.group+1).flatMap(g=>g.letters).map(l=>({ar:l[0], en:soundOf(l)}))}),true));
+    finish(p, step, `${starsHTML(n)}<p>${firstRight} of ${total} right first time${best>n?` · your best: ${best} stars`:''}</p>`
+      + (step.group===ALPHABET_GROUPS.length-1 ? `<div class="wnote up">🔓 You’ve met all 28 letters. Next: the vowel marks, then your first words.</div>` : ''), more);
+  };
+  q();
+}
+
+/* Read a word, then pick how it's said: you hear it, with its meaning, once you've chosen (#276).
+   Right first time: every letter in it counts as read inside a word (gold on the board). */
+function readPick({kicker, word, right, wrong, en, at, total, onAnswer, onNext}){
+  setBar(at,total);
+  const v=VOCAB.find(x=>x.ar===word), pic=v && PICS.has(v.id) ? `<div class="pic sm" aria-hidden="true">${wordPic(v.id)}</div>` : '';   // #361: its drawing, with the meaning
+  const body=el(`<div><p class="kicker">${esc(kicker)}</p><div class="card"><div class="big" id="w" style="cursor:default">${esc(word)}</div>
+    <div class="hide" id="m">${pic}<div class="en">${esc(en)}</div></div></div><p class="howto">How is it said?</p><div class="opts" id="o"></div></div>`);
+  const w=body.querySelector('#w');
+  const next=button('Next',onNext); next.disabled=true;
+  shuffle([right].concat(wrong)).forEach(o=>{
+    const b=document.createElement('button'); b.className='opt'; b.type='button'; b.textContent=o;
+    b.onclick=()=>{ if(!next.disabled) return;
+      const ok=o===right; b.classList.add(ok?'right':'wrong'); window.RafiqSound&&RafiqSound.answer(ok);
+      if(ok) RafiqPath.readWord(word); else [...body.querySelectorAll('.opt')].find(e=>e.textContent===right).classList.add('right');
+      body.querySelector('#m').classList.remove('hide'); next.disabled=false; if(onAnswer) onAnswer(ok);
+      w.style.cursor='pointer'; w.onclick=()=>say(word,w);       // heard only once you've read it
+      if(ok) autoNext(next, word, w); else say(word, w); };
+    body.querySelector('#o').appendChild(b);
+  });
+  screen(body,[next]);
+}
+/* Sounding out (#276): a word in pieces, each a letter with its vowel. Tap each piece, from the right,
+   to see how it's said and say it aloud, then pick how the whole word is said, and hear it. */
+function runSound(p, step){
+  const W=SOUNDING, total=W.length*2;
+  let i=0;
+  const pieces=()=>{
+    if(i>=W.length) return finish(p, step);
+    setBar(i*2,total);
+    const [word, ps]=W[i];
+    const body=el(`<div><p class="kicker">Sounding out · ${i+1} of ${W.length}</p><div class="card">
+      <div class="big" style="cursor:default">${esc(word)}</div>
+      <div class="sx">${ps.map(([a],k)=>`<button type="button" data-k="${k}"><span>${esc(a)}</span><i></i></button>`).join('')}</div>
+      <p class="howto">Tap each piece, from the right, and say it aloud</p></div></div>`);
+    const btns=[...body.querySelectorAll('.sx button')];
+    const next=button('Now the whole word',whole); next.disabled=true;
+    btns.forEach((b,k)=>b.onclick=()=>{ b.querySelector('i').textContent=ps[k][1]; b.classList.add('on');
+      if(btns.every(x=>x.classList.contains('on'))) next.disabled=false; });
+    screen(body,[next]);
+  };
+  const whole=()=>{
+    const [word, ps, en, wrong]=W[i];
+    readPick({kicker:`Sounding out · ${i+1} of ${W.length} · the whole word`, word, right:ps.map(x=>x[1]).join(''), wrong, en,
+      at:i*2+1, total, onNext:()=>{i++;pieces();}});
+  };
+  pieces();
+}
+/* Your first words (#276): twelve words from the letter cards, easy to harder, each read before it's heard. */
+function runFirstWords(p, step){
+  const W=FIRST_WORDS, queue=W.slice();      // #361: a word read wrong comes back at the end, until it's read right
+  let i=0, right=0;
+  const q=()=>{
+    if(!queue.length) return finish(p, step, `<div class="wnote up">📖 <b>${right} of ${W.length}</b> Arabic words read right first time</div>`);
+    const it=queue.shift(), [word, reading, wrong, en]=it, first=i<W.length;
+    readPick({kicker:first?`Your first words · ${i+1} of ${W.length}`:'Your first words · one more try', word, right:reading, wrong, en,
+      at:Math.min(i,W.length), total:W.length+queue.length, onAnswer:ok=>{ if(!ok) queue.push(it); else if(first) right++; }, onNext:()=>{i++;q();}});
+  };
+  q();
 }
 
 /* Reading rules (#163): what the marks alone don't tell you (ة, ال, sun letters, the joining alif,
    stopping), one rule a screen with examples to tap, each followed by a quick check. */
+const RULE_SETS={rules:()=>READING_RULES, rules2:()=>READING_RULES_2, rules3:()=>READING_RULES_3};   // #276: two more sets
 function runRules(p, step){
-  const R=READING_RULES;
+  const R=RULE_SETS[step.key](), sayOf=e=>e[3]||e[0], total=R.length*3;
+  /* #361: a guess before each rule (trying first, even wrongly, helps what's taught next to stick), and the checks
+     together at the end of the set rather than straight after each card; one missed comes back. */
+  const guess=i=>{
+    if(i>=R.length) return checks(shuffle(R.map((_,k)=>k)), 0);
+    setBar(i*2,total);
+    quickCheck({check:R[i][3]}, `${step.title} · ${i+1} of ${R.length} · have a guess first`, ()=>show(i), true);
+  };
   const show=i=>{
-    if(i>=R.length) return finish(p, step);
-    setBar(i,R.length);
-    const [title, what, exs, check]=R[i];
-    const body=el(`<div><p class="kicker">Reading rules · ${i+1} of ${R.length}</p>
+    setBar(i*2+1,total);
+    const [title, what, exs]=R[i];
+    const body=el(`<div><p class="kicker">${esc(step.title)} · ${i+1} of ${R.length}</p>
       <div class="card note"><h3 class="gh">${withAr(title)}</h3><p style="text-align:left">${withAr(what)}</p>
       <p class="kicker ex-k">Tap to hear</p><div class="exs">${exs.map((e,k)=>`<button type="button" class="ex" data-k="${k}">
         <span class="ex-ar">${esc(e[0])}</span><span class="ex-tx"><span class="ex-tr">${trHTML(e[1])}</span><span class="ex-en">${esc(e[2])}</span></span></button>`).join('')}</div></div></div>`);
     const btns=[...body.querySelectorAll('.ex')];
-    btns.forEach(b=>b.onclick=()=>say(exs[+b.dataset.k][0],b));
-    screen(body,[button('Check yourself',()=>quickCheck({check}, 'Quick check', ()=>show(i+1)))]);
-    const play=k=>{ if(k<btns.length && btns[k].isConnected) say(exs[k][0],btns[k],()=>setTimeout(()=>play(k+1),400)); };
+    btns.forEach(b=>b.onclick=()=>say(sayOf(exs[+b.dataset.k]),b));
+    screen(body,[button(i<R.length-1?'Next rule':'Check yourself',()=>guess(i+1))]);
+    const play=k=>{ if(k<btns.length && btns[k].isConnected) say(sayOf(exs[k]),btns[k],()=>setTimeout(()=>play(k+1),400)); };
     play(0);
   };
-  show(0);
+  const checks=(queue, n)=>{
+    if(!queue.length) return finish(p, step);
+    setBar(Math.min(R.length*2+n, total-1), total);
+    let missed=false;
+    quickCheck({check:R[queue[0]][3]}, n<R.length?`Check yourself · ${n+1} of ${R.length}`:'One more try',
+      ()=>checks(queue.slice(1).concat(missed?[queue[0]]:[]), n+1), false, ok=>{ missed=!ok; });
+  };
+  guess(0);
 }
 
 /* Listening test: a word is played (not shown) and the learner picks the letter
@@ -745,14 +1150,14 @@ function testItems(){
   shuffle(LISTEN_TEST.filter(x=>!pick.includes(x))).slice(0,TEST_LEN-pick.length).forEach(x=>pick.push(x));
   return shuffle(pick);
 }
-function hearQuestion({it, kicker, at, total, onAnswer, onNext}){
+function hearQuestion({it, kicker, at, total, onAnswer, onNext, ask}){            // ask (#361): a letter's name is played, not a word
   setBar(at,total);
   const [word,ch,opts,en]=it;
   const body=el(`<div><p class="kicker">${esc(kicker)}</p>
-    <div class="card"><button type="button" class="hear-big" id="play" aria-label="Play the word again">🔊</button>
-    <div class="tr" style="margin-top:10px">Which letter does this word start with?</div>
+    <div class="card"><button type="button" class="hear-big" id="play" aria-label="Play ${ask?'it':'the word'} again">🔊</button>
+    <div class="tr" style="margin-top:10px">${esc(ask||'Which letter does this word start with?')}</div>
     <div id="rev" class="rev hide"></div></div><div class="opts" id="o"></div></div>`);
-  const play=body.querySelector('#play'), hear=listenThen(body, done=>say(word,play,done), 'pick', 'Now pick the first letter');
+  const play=body.querySelector('#play'), hear=listenThen(body, done=>say(word,play,done), 'pick', ask?'Now pick the letter':'Now pick the first letter');
   play.onclick=hear;
   const next=button('Next',onNext); next.disabled=true;
   shuffle([...opts]).forEach(x=>{
@@ -826,6 +1231,49 @@ function runHearing(p, step){
   intro();
 }
 
+/* Read your first line (#276): the first two verses of al-Fātiḥah. Read each verse yourself first (tap
+   a word to see how it's read and what it means), then hear al-Husary recite it, each word lighting up
+   as he says it. Only ever his licensed recitation (salah.js), never a generated voice: without it,
+   a read-along. */
+function runLine(p, step){
+  const S=window.RafiqSalah, part=S && S.part && S.part('fatiha1');
+  const lines=FIRST_LINE.map(f=>({tr:f.tr, line:part && part.lines.find(l=>l.ref===f.ref)})).filter(x=>x.line);
+  const total=lines.length*2;
+  let i=0;
+  const read=()=>{
+    if(i>=lines.length) return end();
+    setBar(i*2,total);
+    const {tr, line}=lines[i];
+    const body=el(`<div><p class="kicker">Read your first line · al-Fātiḥah ${esc(line.ref)}</p><div class="card">
+      <div class="fl">${line.words.map((w,k)=>`<button type="button" data-k="${k}"><b>${esc(w.ar)}</b><i></i></button>`).join('')}</div>
+      <p class="howto">Read it yourself first, from the right. Tap a word to check how it’s read.</p></div></div>`);
+    body.querySelectorAll('.fl button').forEach(b=>b.onclick=()=>{ const k=+b.dataset.k; b.classList.add('on');
+      b.querySelector('i').innerHTML=`${esc(tr[k])}<br>${esc(line.words[k].en)}`; });
+    screen(body,[button('Now hear al-Husary',hear)]);
+  };
+  const hear=()=>{
+    setBar(i*2+1,total);
+    const {line}=lines[i];
+    const body=el(`<div><p class="kicker">Al-Fātiḥah ${esc(line.ref)} · recited by al-Husary</p><div class="card">
+      <div class="fl">${line.words.map(w=>`<button type="button" tabindex="-1"><b>${esc(w.ar)}</b></button>`).join('')}</div>
+      <div class="en">${esc(line.en)}</div><p class="taphint" id="nt">Loading the recitation…</p></div></div>`);
+    const ws=[...body.querySelectorAll('.fl button')], note=body.querySelector('#nt');
+    const lit=k=>ws.forEach((w,j)=>w.classList.toggle('on',j===k));
+    const play=()=>{ const go=()=>{ if(!note.isConnected) return;
+        if(S.recitation(line)){ note.textContent=S.credit()||''; recite(line, lit, ()=>lit(-1)); } else note.textContent=silentWhy(); };
+      S.ready().then(go, go); };
+    screen(body,[button(i<lines.length-1?'Next verse':'Continue',()=>{i++;read();}), button('Hear it again',play,true)]);
+    play();
+  };
+  const end=()=>{
+    const share=navigator.share ? [button('Share it',()=>navigator.share({title:'Rafiq',
+      text:'I just read the first line of al-Fātiḥah in Arabic, letter by letter, with Rafiq.', url:'https://rafiq-arabic.com'}).catch(()=>{}),true)] : [];
+    finish(p, step, `<div class="wnote up">📖 <b>You read the first line of al-Fātiḥah</b>, letter by letter<br><span lang="ar" dir="rtl" style="font-family:var(--ar);font-size:1.3rem">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span></div>`, share);
+  };
+  if(!lines.length) return end();          // no salah data on this page: nothing to read
+  read();
+}
+
 /* Conversation partner: the other speaker's lines are the unit's own
    conversation, read aloud; the learner answers in their own words and the
    judge says whether the reply fits and how the grammar looks. Nothing is
@@ -840,11 +1288,10 @@ function runChat(p, step, opts){
   const judge=window.RafiqJudge&&RafiqJudge.on;
   // The conversation partner is part of Complete (everyone has Complete during the beta).
   if(judge && window.RafiqPlan && !RafiqPlan.isComplete()){
-    const c=RafiqPlan.PRICES.complete;
     const body=el(`<div><p class="kicker">${opts?esc(opts.title):'Have the conversation'}</p><div class="card">
       <div style="font-size:40px">💬</div><h3 style="margin:8px 0">Part of Rafiq Complete</h3>
       <p style="color:var(--ink-soft)">Reply to the other speaker in your own words and get feedback on every reply.
-      ${c.yearly} a year or ${c.monthly} a month.</p></div></div>`);
+      ${RafiqPlan.priceLine('complete')}</p></div></div>`);
     screen(body,[button('See Complete',()=>{location.href='plans.html'}),
       opts ? button('Back to practice',()=>{location.href='practise.html'},true) : button('Skip this step',done,true)]);
     return;
@@ -978,7 +1425,18 @@ function question(q, pool){
     const others=shuffle(pool).filter(x=>!used.has(skel(x.ar)) && used.add(skel(x.ar))).slice(0,3);
     return {kicker:'Hear it, pick the word', id:'v:'+w.id, opts:others.map(x=>x.ar).concat(w.ar), right:w.ar, ar:true, say:w.ar, answer,
       html:`<div class="card"><button class="hear big-hear" type="button" id="w" aria-label="Hear it again">🔊</button></div>`}; }
+  // hear it, tap its picture (#358): no two pictures the same, and no word that sounds almost like it
+  if(q.t==='pic'){ const pics=[];
+    if(PICS.has(w.id)) shuffle(pool).forEach(x=>{ if(pics.length<3 && x!==w && PICS.has(x.id) && skel(x.ar)!==skel(w.ar) && !tooClose(x.en,w.en)
+      && ![w].concat(pics).some(y=>samePic(x.id,y.id))) pics.push(x); });
+    if(pics.length<3) return question({t:'hear', id:q.id}, pool);
+    return {kicker:'Hear it, tap the picture', id:'v:'+w.id, opts:pics.map(x=>x.id).concat(w.id), right:w.id, pic:true, say:w.ar, answer,
+      html:`<div class="card"><button class="hear big-hear" type="button" id="w" aria-label="Hear it again">🔊</button><div class="after" hidden>${answer}</div></div>`}; }
   const others=shuffle(pool.filter(x=>x!==w && !tooClose(x.en,w.en))).slice(0,3);
+  // from the meaning to the Arabic (#358): the harder way round; nothing is said until it's answered
+  if(q.t==='say'){ const used=new Set([w.ar.trim()]), ar=others.filter(x=>!used.has(x.ar.trim()) && used.add(x.ar.trim()));
+    return {kicker:'How do you say it in Arabic?', id:'v:'+w.id, opts:ar.map(x=>x.ar).concat(w.ar), right:w.ar, ar:true, quiet:true, say:w.ar, answer,
+      html:`<div class="card">${PICS.has(w.id)?`<div class="pic sm" aria-hidden="true">${wordPic(w.id)}</div>`:''}<div class="en" id="w" style="margin:0">${esc(gloss(w.en))}</div><p class="howto">In Arabic?</p></div>`}; }
   return {kicker:'What does this mean?', id:'v:'+w.id, opts:others.map(x=>gloss(x.en)).concat(gloss(w.en)), right:gloss(w.en), say:w.ar, answer,
     html:`<div class="card"><div class="big" id="w">${esc(w.ar)}</div></div>`};
 }
@@ -986,21 +1444,41 @@ function question(q, pool){
 let asking=null;                         // the question on screen (for tests/review.py)
 function askOne(x, head, onAnswer, onNext){
   asking=x;
-  const body=el(`<div><p class="kicker">${esc(head||x.kicker)}</p>${x.html}<div class="opts${x.ar?' ar-opts':''}" id="o"></div></div>`);
-  const a=body.querySelector('#w'), play=()=>say(x.say,a); a.onclick=play;
+  const body=el(`<div><p class="kicker">${esc(head||x.kicker)}</p>${x.html}<div class="opts${x.ar?' ar-opts':''}${x.pic?' pic-opts':''}" id="o"></div></div>`);
+  const a=body.querySelector('#w'), play=()=>say(x.say,a); if(!x.quiet) a.onclick=play;
   const next=button('Next',onNext); next.disabled=true;
   shuffle(x.opts).forEach(o=>{
-    const b=document.createElement('button'); b.className='opt'; b.type='button'; b.textContent=o; if(x.ar){ b.lang='ar'; b.dir='rtl'; }
+    const b=document.createElement('button'); b.className='opt'; b.type='button'; b._o=o; if(x.ar){ b.lang='ar'; b.dir='rtl'; }
+    if(x.pic){ b.innerHTML=wordPic(o); b.setAttribute('aria-label', gloss(RafiqPath.wordById(o).en)); } else b.textContent=o;
     b.onclick=()=>{ if(!next.disabled) return;
       const ok=o===x.right; b.classList.add(ok?'right':'wrong'); window.RafiqSound&&RafiqSound.answer(ok);
-      if(!ok) [...body.querySelectorAll('.opt')].find(e=>e.textContent===x.right).classList.add('right');
-      if(!ok && !x.id.startsWith('b:')) Progress.grade(x.id,'again');   // a basics pick isn't a review item
+      if(!ok) [...body.querySelectorAll('.opt')].find(e=>e._o===x.right).classList.add('right');
+      if(!ok && !x.free && !x.id.startsWith('b:')) Progress.grade(x.id,'again');   // a basics pick isn't a review item; a lesson's own questions aren't either (free)
+      const af=body.querySelector('.after'); if(af) af.hidden=false;
       next.disabled=false; onAnswer(ok);
       if(ok) autoNext(next, x.say, a); else say(x.say,a); };
     body.querySelector('#o').appendChild(b);
   });
   screen(body,[next]);
   if(x.kicker.startsWith('Hear')) play();
+}
+/* A phrase built from its words (tiles.js), from the meaning (#358): the exact order, with up to two tiles that
+   don't belong. Right first time counts as right; graded: a miss goes into review, as askOne's does. */
+function buildOne(w, pool, head, graded, onAnswer, onNext){
+  const parts=w.ar.trim().split(/\s+/);
+  asking={id:'v:'+w.id, build:true, right:w.ar, parts};
+  // tiles that don't belong: other words' pieces, but never a piece's twin with or without its last vowel mark (السَّلام / السَّلامُ)
+  const bare=t=>t.replace(/[\u064B-\u0652]+$/,'');
+  const decoys=shuffle([...new Set(pool.filter(x=>x!==w && !x.ar.includes('/')).flatMap(x=>x.ar.trim().split(/\s+/)))]
+    .filter(t=>!parts.some(q=>q===t || bare(q)===t || bare(t)===q))).slice(0,2);
+  const body=el(`<div><p class="kicker">${esc(head)}</p><div class="card">${PICS.has(w.id)?`<div class="pic sm" aria-hidden="true">${wordPic(w.id)}</div>`:''}
+    <div class="en" style="margin:0">${esc(gloss(w.en))}</div><p class="howto">Build the Arabic: tap the tiles in order.${decoys.length?' Some tiles are extra.':''}</p></div><div id="t"></div></div>`);
+  const next=button('Next',onNext); next.disabled=true;
+  let told=false;
+  const settle=ok=>{ if(told) return; told=true; if(!ok && graded) Progress.grade('v:'+w.id,'again'); next.disabled=false; onAnswer(ok); };
+  const tl=RafiqTiles.create({parts, extra:decoys, en:w.en, strict:true, say:(t,e)=>say(t,e), onCorrect:r=>settle(r.firstTry)});
+  body.querySelector('#t').appendChild(tl.el);
+  screen(body,[next, button('Show the answer',()=>{ tl.reveal(); say(w.ar,null); settle(false); },true)]);
 }
 
 /* Recap: before the next lesson, every two lessons (RafiqPath.recapDue), five
@@ -1015,6 +1493,86 @@ function recapWords(p){
   const rest=met.filter(w=>!Progress.isDue('v:'+w.id)).sort((a,b)=>at(a)<at(b)?-1:1);
   return {pick:due.concat(rest).slice(0,RECAP_N), pool:met};
 }
+/* Review (#335): after each lesson of 5, ten quick questions: three of the words just met and seven
+   earlier ones (due first, then those reviewed longest ago), mixed, in three kinds of question in turn.
+   Teach a small set together, then mix it with older words (the report, #324). A right answer on a
+   word that was due moves it on in the schedule; a miss brings any word back tomorrow. It counts as
+   the recap (#158), so the two don't stack. */
+const REVIEW_N=10, REVIEW_FRESH=3;
+function reviewWords(p, step){
+  const fresh=RafiqPath.wordsOf(p, step.batch), freshIds=new Set(fresh.map(w=>w.id));
+  const met=[...RafiqPath.metWords()].filter(id=>!freshIds.has(id)).map(RafiqPath.wordById).filter(Boolean);
+  const at=w=>{ const r=Progress.get('v:'+w.id); return r&&r.at||''; };
+  const due=shuffle(met.filter(w=>Progress.isDue('v:'+w.id)));
+  const rest=met.filter(w=>!Progress.isDue('v:'+w.id)).sort((a,b)=>at(a)<at(b)?-1:1);
+  const earlier=due.concat(rest).slice(0, REVIEW_N-REVIEW_FRESH);
+  // few earlier words yet (the first lessons): more of the new ones
+  return {pick:shuffle(earlier.concat(shuffle(fresh).slice(0, REVIEW_N-earlier.length))), pool:met.concat(fresh)};
+}
+function runReview(p, step){
+  const {pick, pool}=reviewWords(p, step);
+  let k=0, right=0;
+  const show=()=>{
+    if(k>=pick.length){ RafiqPath.recapDone();
+      return finish(p, step, `<p>${right} of ${pick.length} right. ${right===pick.length?'You remembered every one 🎉':'The ones you missed come back tomorrow.'}</p>`,
+        speedPool(p).length>=4 ? [button(`⚡ Bonus game: how many in ${SPEED_SECS} seconds?`,()=>speedRound(p),true)] : []); }
+    setBar(k,pick.length);
+    const w=pick[k], due=Progress.isDue('v:'+w.id), head=`Review · ${k+1} of ${pick.length}`;
+    const onAnswer=ok=>{ if(ok){ right++; if(due) Progress.grade('v:'+w.id,'good'); } }, onNext=()=>{k++;show();};
+    // by meaning, by ear with pictures, and from the meaning to the Arabic (#358)
+    const t=['mean','pic','say'][k%3];
+    if(t==='say' && isPhrase(w)) return buildOne(w, pool, head, true, onAnswer, onNext);
+    askOne(question({t, id:w.id}, pool), head, onAnswer, onNext);
+  };
+  show();
+}
+/* Beat the clock (#358): a bonus after a review, started from its done screen, so the step is
+   already finished and nothing here is scored into the review schedule. 40 seconds; a word comes up with two
+   meanings, as many as you can. Quick recall of words already met builds fluency (the fourth of Nation's four
+   strands). A miss shows the right one and costs 3 seconds, so guessing never beats knowing. The best score
+   is kept on this device. */
+const SPEED_SECS=40, SPEED_MISS=3;
+// the words it draws on: the unit's words met so far, or every word met when those are few
+function speedPool(p){
+  const unit=new Set(p.words), all=[...RafiqPath.metWords()].map(RafiqPath.wordById).filter(Boolean), mine=all.filter(w=>unit.has(w.id));
+  return mine.length>=4 ? mine : all;
+}
+function speedRound(p, o){              // o (#361): {pool, head, key}, a round on something other than the unit's words (letters and their sounds)
+  const pool=o?o.pool:speedPool(p), key=o?o.key:'rafiq_speed_best';
+  const body=el(`<div><p class="kicker">Beat the clock · ${o?o.head:'tap the meaning'}</p>
+    <div class="sp-hud"><span id="t">0:${SPEED_SECS}</span><div class="sp-bar"><i id="b"></i></div><span id="s">⚡ 0</span></div>
+    <div class="card"><div class="big" id="w" lang="ar" style="cursor:default"></div></div><div class="opts sp-opts" id="o"></div></div>`);
+  const big=body.querySelector('#w'), opts=body.querySelector('#o'), tEl=body.querySelector('#t'), bar=body.querySelector('#b'), sEl=body.querySelector('#s');
+  let score=0, last=null, locked=false, over=false, endAt=Date.now()+SPEED_SECS*1000;
+  const ask=()=>{
+    if(over) return;
+    let w; do{ w=pool[Math.floor(Math.random()*pool.length)]; }while(w===last); last=w;
+    const far=pool.filter(x=>x!==w && !tooClose(x.en,w.en)), d=far[Math.floor(Math.random()*far.length)];
+    big.textContent=w.ar; opts.innerHTML=''; locked=false;
+    shuffle([w,d]).forEach(x=>{ const b=document.createElement('button'); b.className='opt'; b.type='button'; b.textContent=gloss(x.en); b._w=x;
+      b.onclick=()=>{ if(over || locked) return; locked=true;
+        const ok=x===w; b.classList.add(ok?'right':'wrong'); window.RafiqSound&&RafiqSound.answer(ok);
+        if(ok){ score++; sEl.textContent='⚡ '+score; return setTimeout(ask, 220); }
+        [...opts.children].find(o=>o._w===w).classList.add('right');
+        endAt-=SPEED_MISS*1000; tEl.classList.add('pen'); setTimeout(()=>{ tEl.classList.remove('pen'); ask(); }, 1100); };
+      opts.appendChild(b); });
+  };
+  const end=()=>{
+    over=true; clearInterval(timer);
+    let best=0; try{ best=+localStorage.getItem(key)||0; if(score>best) localStorage.setItem(key, score); }catch(_){}
+    const n=RafiqPath.next();
+    const done=el(`<div class="done"><div class="tick">⚡</div><h2>${score} right in ${SPEED_SECS} seconds</h2>
+      <p>${best && score>best ? `Your best yet 🏆 (it was ${best})` : best ? `Your best: ${best}` : 'Nice! Next time, try to beat it.'}</p></div>`);
+    screen(done, doneButtons(n, n.step&&n.unit.n===p.n).concat([button('Play again',()=>speedRound(p, o),true)]));
+  };
+  const timer=setInterval(()=>{
+    if(!body.isConnected) return clearInterval(timer);
+    const left=Math.max(0, (endAt-Date.now())/1000);
+    tEl.textContent='0:'+String(Math.ceil(left)).padStart(2,'0'); bar.style.width=(100*left/SPEED_SECS)+'%'; bar.classList.toggle('low', left<=10);
+    if(left<=0) end();
+  }, 200);
+  screen(body,[]); ask();
+}
 function runRecap(p, then){
   const {pick, pool}=recapWords(p);
   if(pick.length<RECAP_N) return then();
@@ -1022,7 +1580,7 @@ function runRecap(p, then){
   const show=()=>{
     if(k>=pick.length){ RafiqPath.recapDone(); RafiqPath.markDay(); setBar(1,1);
       const body=el(`<div class="done"><div class="tick">✓</div><h2>Recap — ${right} of ${pick.length}</h2>
-        <p>${right===pick.length?'All still there. On to the next lesson.':'The ones you missed come back for review tomorrow.'}</p></div>`);
+        <p>${right===pick.length?'You remembered every one 🎉 On to the next lesson.':'The ones you missed come back for review tomorrow.'}</p></div>`);
       return screen(body,[button('Start the lesson',then)]); }
     setBar(k,pick.length);
     askOne(question({t:k%2?'hear':'mean', id:pick[k].id}, pool), `Quick recap · ${k+1} of ${pick.length}`, ok=>{ if(ok) right++; }, ()=>{k++;show();});
@@ -1038,7 +1596,7 @@ function runRecap(p, then){
 const PASS=0.8;
 function testQuestions(p){
   if(p.basics){ const ws=shuffle(RafiqPath.wordsOf(p));
-    return shuffle(BASICS.flatMap((l,li)=>shuffle(l.drills.map((_,i)=>({t:'b', id:li*100+i}))).slice(0,2)))
+    return shuffle(BASICS.flatMap((l,li)=>shuffle(l.drills.map((_,i)=>({t:'b', id:li*100+i}))).slice(0,2))).slice(0,12)   // 18 in all, however many lessons (#277)
       .concat(ws.slice(0,4).map(w=>({t:'mean',id:w.id})), ws.slice(4,6).map(w=>({t:'hear',id:w.id}))); }
   const words=shuffle(RafiqPath.wordsOf(p)), u=RafiqPath.unitData(p.n);
   let cl=((u&&u.cloze)||[]).map((d,i)=>({t:'cloze',u:p.n,i,d}));
@@ -1050,8 +1608,9 @@ function testQuestions(p){
     cl.map(({t,u,i})=>({t,u,i})));
 }
 function runTest(p, step){
-  const pool=RafiqPath.wordsOf(p), missedBefore=RafiqPath.testReview(p.n);
-  if(missedBefore) return reviewMistakes(p, step, missedBefore);
+  const pool=RafiqPath.wordsOf(p), drillOf=q=>(BASICS[Math.floor(q.id/100)]||{drills:[]}).drills[q.id%100];
+  const missedBefore=(RafiqPath.testReview(p.n)||[]).filter(q=>q.t!=='b' || drillOf(q));   // the basics' lessons moved (#277)
+  if(missedBefore.length) return reviewMistakes(p, step, missedBefore);
   const qs=testQuestions(p), missed=[];
   let k=0;
   const show=()=>{
@@ -1063,7 +1622,8 @@ function runTest(p, step){
     const right=qs.length-missed.length, pct=Math.round(100*right/qs.length);
     if(right>=Math.ceil(PASS*qs.length))
       return finish(p, step, `<div class="wnote up">🎓 <b>${right} of ${qs.length}</b> (${pct}%) — ${p.basics?'the basics':'unit '+(+p.n)} passed</div>`
-        + (p.basics ? `<div class="wnote"><span lang="ar" dir="rtl" style="font-family:var(--ar);font-size:1.2rem">${withMyName(BASICS_GOAL[basicsG()]).html}</span><br>${myName()?'You can say it.':'You can say it, with your own name.'}</div>` : ''));
+        + (p.basics ? `<div class="wnote"><span lang="ar" dir="rtl" style="font-family:var(--ar);font-size:1.2rem">${withMyName(BASICS_GOAL[basicsG()]).html}</span><br>${myName()?'You can say it.':'You can say it, with your own name.'}</div>` : ''),
+        p.basics && speedPool(p).length>=4 ? [button(`⚡ Bonus game: how many in ${SPEED_SECS} seconds?`,()=>speedRound(p),true)] : []);   // #361: the basics' words against the clock
     RafiqPath.testFailed(p.n, missed); setBar(1,1);
     const body=el(`<div class="done"><div class="tick">${right} / ${qs.length}</div><h2>Not quite yet</h2>
       <p>You need ${Math.ceil(PASS*qs.length)} to pass. Go over the ${missed.length} you missed, then try the test again.</p></div>`);
@@ -1097,13 +1657,13 @@ function runPractise(p){
    single words and short sentences. A missed pick comes back at the end until it's right. When it's done,
    the lesson's words count as met: into review, back tomorrow. */
 const hasAr=t=>/[\u0600-\u06FF]/.test(t);
-function basicsDrill(d, head, onAnswer, onNext){
+function basicsDrill(d, head, onAnswer, onNext, guess){        // guess (#361): asked before the teaching, so a miss makes no sound
   const [q, shown, opts, why]=d, right=opts[0], ar=hasAr(opts.join(''));
   const gap=shown.includes('___');
   const body=el(`<div><p class="kicker">${esc(head)}</p><div class="card">
       ${shown?`<div class="big" id="w" style="font-size:${gap||shown.length>12?'clamp(1.6rem,7vw,2.2rem)':''}">${esc(shown).replace('___','<span class="gap">___</span>')}</div>`:''}
       <div class="en" style="margin-top:${shown?12:0}px">${withAr(q)}</div></div>
-    <div class="opts${ar?' ar-opts':''}" id="o"></div><p class="why hide" id="y">${withAr(why||'')}</p></div>`);
+    <div class="opts${ar?' ar-opts':''}" id="o"></div><p class="why hide" id="y">${withAr(why||'')}</p>${guess?'<p class="taphint" id="gh">Not sure? Just guess. Getting it wrong is fine: the lesson comes next.</p>':''}</div>`);
   const w=body.querySelector('#w');
   // what to say: the finished sentence for a gap, the right Arabic answer, or the Arabic shown
   const spoken=gap ? shown.replace('___', right) : ar ? right : shown;
@@ -1112,10 +1672,10 @@ function basicsDrill(d, head, onAnswer, onNext){
   shuffle(opts).forEach(o=>{
     const b=document.createElement('button'); b.className='opt'; b.type='button'; b.textContent=o; if(hasAr(o)){ b.lang='ar'; b.dir='rtl'; }
     b.onclick=()=>{ if(!next.disabled) return;
-      const ok=o===right; b.classList.add(ok?'right':'wrong'); window.RafiqSound&&RafiqSound.answer(ok);
+      const ok=o===right; b.classList.add(ok?'right':'wrong'); if(ok || !guess) window.RafiqSound&&RafiqSound.answer(ok);
       const r=[...body.querySelectorAll('.opt')].find(e=>e.textContent===right); if(!ok) r.classList.add('right');
       if(gap && w) w.textContent=spoken;
-      body.querySelector('#y').classList.remove('hide');
+      body.querySelector('#y').classList.remove('hide'); if(guess) body.querySelector('#gh').remove();
       next.disabled=false; onAnswer(ok);
       if(spoken) say(spoken, w||r); };
     body.querySelector('#o').appendChild(b);
@@ -1168,20 +1728,24 @@ function basicsGoal(then){
 function basicsSoFar(L, i, then){
   const so=L.sofar, line=so[basicsG()], mine=withMyName(line);
   const shown=mine.html.replace(esc(so.adds), `<mark class="new">${esc(so.adds)}</mark>`);
-  const pieces=BASICS.filter(l=>!l.sofar.bonus).length;
-  const body=el(`<div><p class="kicker">${so.bonus?'A bonus':`Your sentence so far · ${Math.min(i+1,pieces)} of ${pieces}`}</p><div class="card note">
-    <h3 class="gh">${so.bonus?'You can also say':i+1>=pieces?'You can say the whole sentence':'You can now say'}</h3>
+  const pieces=BASICS.filter(l=>!l.sofar.bonus).length, piece=BASICS.slice(0,i+1).filter(l=>!l.sofar.bonus).length;
+  const body=el(`<div><p class="kicker">${so.bonus?'A bonus':`Your sentence so far · ${piece} of ${pieces}`}</p><div class="card note">
+    <h3 class="gh">${so.bonus?'You can also say':piece>=pieces?'You can say the whole sentence':'You can now say'}</h3>
     <div class="mid" id="s" style="line-height:1.9">${shown}</div><div class="gtr">${withAr(mine.own ? so.en.replace('…', myName().latin) : so.en)}</div>
-    <p class="taphint">🔊 Tap to hear it, then say it aloud${so.bonus||i===0||mine.own?'':' with your own name'}</p></div></div>`);
+    <p class="taphint">🔊 Tap to hear it, then say it aloud${so.bonus||piece===1||mine.own?'':' with your own name'}</p><div class="rec" id="rec"></div></div></div>`);
   const sEl=body.querySelector('#s'); sEl.onclick=()=>sayInTurn(mine.play,sEl);
+  recorder(body.querySelector('#rec'));      // #361: hear yourself beside the recording, lesson by lesson
   screen(body,[button('Continue',then)]);
   sayInTurn(mine.play,sEl);
 }
 function runBasics(p, step){
   const L=BASICS[step.lesson], T=L.teach;
+  if(L.build) return runTogether(p, step, L);
+  // three drills from earlier lessons at the end (#277), so nothing is learned once and dropped
+  const fresh=shuffle(BASICS.slice(0,step.lesson).flatMap(l=>l.drills)).slice(0,3), all=2+T.length+L.drills.length+fresh.length;   // 2: the guess and the Match-up (#361)
   const teach=i=>{
-    if(i>=T.length) return drill();
-    setBar(i, T.length+L.drills.length);
+    if(i>=T.length) return match();
+    setBar(1+i, all);
     const t=T[i];
     const body=el(`<div><p class="kicker">${esc(L.title)} · ${i+1} of ${T.length}</p><div class="card note">
       <h3 class="gh">${withAr(t.h)}</h3>
@@ -1193,21 +1757,106 @@ function runBasics(p, step){
     const playRow=k=>{ if(k<rows.length && rows[k].isConnected) say(rows[k].dataset.say, rows[k].querySelector('.mid'), ()=>setTimeout(()=>playRow(k+1),350)); };
     playRow(0);
   };
-  let queue=[], right=0;
+  /* #361: the lesson's examples become a Match-up straight after the teaching screens (the short ones, 3 to 5 of
+     them), so they're used before they're asked about. */
+  const match=()=>{
+    const pairs=shuffle(T.flatMap(t=>t.pairs).filter(([a])=>!a.includes('·') && a.length<=22))
+      .filter(([a,e],k,all)=>all.findIndex(x=>x[0]===a || gloss(x[1])===gloss(e))===k).slice(0,5);
+    if(pairs.length<3) return drill();
+    setBar(1+T.length, all);
+    matchGame(pairs.map(([ar,en],id)=>({id, ar, en})), `${L.title} · match-up`, ()=>{}, drill);
+  };
+  /* #361: after the picks, saying it, not recognising it: one or two of the lesson's "How do you say" answers of two
+     words or more, built from tiles. The tiles that don't belong are the words of its wrong choices (the endings
+     are the lesson, so near-twins stay), and only tiles with a recording are used. */
+  const recorded=t=>!!(window.RQ && RQ.clipId(t));
+  const decoys=o=>[...new Set(o.slice(1).flatMap(x=>x.split(' ')))].filter(t=>!o[0].split(' ').includes(t) && recorded(t)).slice(0,2);
+  let B=null, bi=0;
+  const build=()=>{
+    // the ones with a tile that doesn't belong first: without one, two tiles only ask for their order
+    if(!B) B=shuffle(L.drills.filter(([,shown,o])=>!shown && hasAr(o[0]) && o[0].includes(' ') && o[0].split(' ').every(recorded)))
+      .sort((x,y)=>decoys(y[2]).length-decoys(x[2]).length).slice(0,2);
+    if(bi>=B.length) return f<fresh.length ? again() : done();
+    const [q,,o]=B[bi], parts=o[0].split(' '), extra=decoys(o);
+    const body=el(`<div><p class="kicker">${esc(L.title)} · build it</p><div class="card"><div class="en" style="margin:0">${withAr(q)}</div>
+      <p class="howto">Build the Arabic: tap the tiles in order.${extra.length?' Some tiles are extra.':''}</p></div><div id="t"></div></div>`);
+    const next=button('Next',()=>{bi++;build();}); next.disabled=true;
+    const tl=RafiqTiles.create({parts, extra, en:q, strict:true, say:(t,e)=>say(t,e), onCorrect:()=>{ next.disabled=false; }});
+    body.querySelector('#t').appendChild(tl.el);
+    screen(body,[next, button('Show the answer',()=>{ tl.reveal(); say(o[0],null); next.disabled=false; },true)]);
+  };
+  let queue=[], right=0, f=0;
   const drill=()=>{
     if(!queue.length && !right) queue=shuffle(L.drills.map((_,k)=>k));
-    if(!queue.length) return done();
+    if(!queue.length) return build();
     const k=queue.shift();
-    setBar(T.length+right, T.length+L.drills.length);
+    setBar(2+T.length+right, all);
     basicsDrill(L.drills[k], `${L.title} · practise`, ok=>{ if(ok) right++; else queue.push(k); }, drill);
+  };
+  const again=()=>{
+    setBar(2+T.length+L.drills.length+f, all);
+    basicsDrill(fresh[f], 'Keep it fresh · from earlier lessons', ()=>{}, ()=>{f++; drill();});
   };
   const done=()=>{
     const first=!RafiqPath.stepDone(p.n, step.key);
     L.words.forEach(id=>{ if(Progress.isNew('v:'+id)){ Progress.grade('v:'+id,'good',1); if(first) RafiqPath.wordMet(); } });
     basicsSoFar(L, step.lesson, ()=>finish(p, step));
   };
+  // #361: one of the lesson's picks before the teaching: a guess, even a wrong one, helps what's taught next to stick
+  const guess=()=>{ setBar(0, all); basicsDrill(L.drills[0], `${L.title} · before you start, have a guess`, ()=>{}, ()=>teach(0), true); };
   // the first lesson opens with the goal (#168)
-  if(step.lesson===0 && !RafiqPath.stepDone(p.n, step.key)) basicsGoal(()=>teach(0)); else teach(0);
+  if(step.lesson===0 && !RafiqPath.stepDone(p.n, step.key)) basicsGoal(guess); else guess();
+}
+
+/* Put it together (#277): six sentences built from word tiles, each with a tile that doesn't belong;
+   then the goal sentence with your own name: hear it, say it, and record yourself where the browser
+   can, to hear the two side by side. */
+function runTogether(p, step, L){
+  const B=L.build, total=B.length+1;
+  let i=0;
+  const build=()=>{
+    if(i>=B.length) return sayIt();
+    setBar(i,total);
+    const s=B[i];
+    const body=el(`<div><p class="kicker">Put it together · ${i+1} of ${B.length}</p><div class="card"><div class="en" style="margin:0">${esc(s.en)}</div>
+      <p class="howto">Build the Arabic: tap the tiles in order. One tile is extra.</p></div><div id="t"></div></div>`);
+    const next=button('Next',()=>{i++;build();}); next.disabled=true;
+    const tl=RafiqTiles.create({parts:s.ar.split(' '), extra:s.extra||[], en:s.en, say:(t,e)=>say(t,e), onCorrect:()=>{ next.disabled=false; }});
+    body.querySelector('#t').appendChild(tl.el);
+    screen(body,[next, button('Show the answer',()=>{ tl.reveal(); say(s.ar,null); next.disabled=false; },true)]);
+  };
+  const sayIt=()=>{
+    setBar(B.length,total);
+    const mine=withMyName(BASICS_GOAL[basicsG()]);
+    const body=el(`<div><p class="kicker">Put it together · your sentence</p><div class="card note">
+      <h3 class="gh">Now say your sentence</h3><div class="mid" id="s" style="line-height:1.9">${mine.html}</div>
+      <div class="gtr">${esc(mine.own?BASICS_GOAL.en.replace('…', myName().latin):BASICS_GOAL.en)}</div>
+      <p class="taphint">🔊 Tap to hear it, then say it aloud${mine.own?'':' with your own name'}</p><div class="rec" id="rec"></div></div></div>`);
+    const sEl=body.querySelector('#s'); sEl.onclick=()=>sayInTurn(mine.play,sEl);
+    recorder(body.querySelector('#rec'));
+    screen(body,[button('Finish the lesson',()=>finish(p, step, `<div class="wnote up">🗣 <b>Your first Arabic sentence</b>, with your own name</div>`))]);
+    sayInTurn(mine.play,sEl);
+  };
+  build();
+}
+/* Record yourself (#277), where the browser can: the recording stays on this device and is only played back. */
+function recorder(box){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) return;
+  let rec=null, url=null;
+  const mk=(t,fn)=>{ const b=document.createElement('button'); b.type='button'; b.className='hear'; b.textContent=t; b.onclick=fn; box.appendChild(b); return b; };
+  const recBtn=mk('🎙 Record yourself',()=>toggle()), playBtn=mk('▶ Play yours',()=>{ if(url) new Audio(url).play().catch(()=>{}); });
+  playBtn.style.display='none';
+  async function toggle(){
+    if(rec && rec.state==='recording'){ rec.stop(); return; }
+    try{
+      const stream=await navigator.mediaDevices.getUserMedia({audio:true}), chunks=[];
+      rec=new MediaRecorder(stream);
+      rec.ondataavailable=e=>{ if(e.data.size) chunks.push(e.data); };
+      rec.onstop=()=>{ stream.getTracks().forEach(t=>t.stop()); if(url) URL.revokeObjectURL(url);
+        url=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||'audio/webm'})); recBtn.textContent='🎙 Record again'; playBtn.style.display=''; };
+      rec.start(); recBtn.textContent='■ Stop';
+    }catch(_){ recBtn.textContent='The microphone isn’t available'; recBtn.disabled=true; }
+  }
 }
 
 /* "Say it yourself" in units 1-3 (#164): no writing from scratch. Build your own sentences one gap at
@@ -1340,21 +1989,27 @@ function wordsNote(step){
     : `<b>${r.today}</b> new word${r.today===1?'':'s'} today`;
   return `<div class="wnote${r.record||r.aboveUsual?' up':''}">${msg}</div>`;
 }
-function finish(p, step, note){
+/* How many words and sentences are due by tomorrow (#376): what the learner comes back to. */
+function dueTomorrow(){
+  const d=new Date(); d.setDate(d.getDate()+1); const t=d.toISOString().slice(0,10);   // the way progress.js works out a due date
+  return Progress.ids().filter(id=>{ if(!/^(v|d):/.test(id)) return false; const r=Progress.get(id); return r && r.box>0 && r.due && r.due<=t; }).length;
+}
+function finish(p, step, note, extra){
   RafiqPath.complete(p.n, step.key);
   setBar(1,1);
   const n=RafiqPath.next();
   const sameUnit=n.step&&n.unit.n===p.n;
   const s=RafiqPath.streak(), today=RafiqPath.doneToday(), sg=RafiqPath.streakGoal(s);
-  // the first step of the day that lands on a streak goal gets a celebration
-  const hit = sg.reached && today===1;
+  // the step that meets today's goal (and so adds the day to the streak) and lands on a streak goal gets a celebration
+  const hit = sg.reached && today===RafiqPath.GOAL;
+  const back=dueTomorrow();
   const body=el(`<div class="done"><div class="tick">${hit?'🎉':'✓'}</div><h2>${hit?`${s}-day streak!`:esc(step.title)+' — done'}</h2>
     <p>${hit?esc(sg.reached.why):today>=RafiqPath.GOAL?'Daily goal reached. Anything more is a bonus.':'One more step and today\'s goal is done.'}</p>
-    ${note||''}${wordsNote(step)}
+    ${note||''}${wordsNote(step)}${back?`<div class="wnote" id="tmrw">📅 Tomorrow: <b>${back}</b> ${back===1?'word or sentence comes':'words and sentences come'} back for a quick review.</div>`:''}
     <span class="streak">🔥 ${s}-day streak${sg.next?` · next goal ${sg.next.days} days`:''}</span></div>`);
-  if(p.alpha && step.kind==='letters') body.appendChild(alphabetChart('Letters you can read so far', ALPHABET_GROUPS[step.group].letters.map(l=>l[0])));
-  if(p.alpha && step.kind==='hearing') body.appendChild(alphabetChart('The whole alphabet', []));
-  screen(body,doneButtons(n, sameUnit));
+  if(p.alpha && step.kind==='letters') body.appendChild(alphabetChart('Your alphabet', ALPHABET_GROUPS[step.group].letters.map(l=>l[0])));
+  if(p.alpha && (step.kind==='play' || step.kind==='hearing')) body.appendChild(alphabetChart('Your alphabet', []));
+  screen(body,doneButtons(n, sameUnit).concat(extra||[]));
 }
 /* Every finished step: Complete (home) first, Continue learning (the next step,
    named underneath) second. cont=1 tells the next step it follows straight on. */
@@ -1441,11 +2096,10 @@ function recite(line, onWord, after, elx, onSpoken, onPlay){
 /* The rest of Your salah is Complete (salah.js): say what it is, offer the plans. */
 function salahUpsell(title){
   document.title='Your salah — Rafiq'; document.querySelector('.close').href='salah.html';
-  const c=RafiqPlan.PRICES.complete;
   screen(el(`<div><p class="kicker">🕌 ${esc(title)}</p><div class="card"><div style="font-size:40px">🕌</div>
     <h3 style="margin:8px 0">Understand your whole salah with Complete</h3>
     <p style="color:var(--ink-soft)">You've got your most-said words. Complete takes you through every part of the prayer and the short surahs,
-      word by word, with Pray along and the salah drills. ${c.yearly} a year or ${c.monthly} a month.</p></div></div>`),
+      word by word, with Pray along and the salah drills. ${RafiqPlan.priceLine('complete')}</p></div></div>`),
     [button('See Complete',()=>{location.href='plans.html'}), button('Back to your salah',()=>{location.href='salah.html'},true)]);
 }
 function runSalah(id){
@@ -1738,14 +2392,20 @@ function showBridge(b, then){
   // A locked unit or step (someone typed the address, or an old link) sends
   // you to where you actually are on the path.
   if(!RafiqPath.unitOpen(p.n)) p=RafiqPath.next().unit;
+  // every step of the reading starter done, letters still to turn green: the check-in (#276)
+  if(p.alpha && qs.get('s')==='checkin'){ document.title='Letter check-in — Rafiq'; return runCheckIn(RafiqPath.checkInLetters().slice(0,10), null); }
   const steps=RafiqPath.steps(p);
-  let step=steps.find(s=>s.key===qs.get('s'))||steps.find(s=>!RafiqPath.stepDone(p.n,s.key))||steps[0];
+  let step=steps.find(s=>s.key===RafiqPath.stepKey(qs.get('s')))||steps.find(s=>!RafiqPath.stepDone(p.n,s.key))||steps[0];
   if(!RafiqPath.stepOpen(p.n,step.key)) step=steps.find(s=>RafiqPath.stepOpen(p.n,s.key)&&!RafiqPath.stepDone(p.n,s.key))||steps[0];
   document.title=step.title+' — Rafiq';
-  const run=()=>({words:runWords,listen:runListen,grammar:runGrammar,practise:runPractise,speak:runSpeak,
-    letters:runLetters,vowels:runVowels,rules:runRules,hearing:runHearing,chat:runChat,test:runTest,basics:runBasics})[step.kind](p,step);
+  const run=()=>({words:runWords,review:runReview,listen:runListen,grammar:runGrammar,practise:runPractise,speak:runSpeak,
+    letters:runLetters,vowels:runVowels,rules:runRules,hearing:runHearing,chat:runChat,test:runTest,basics:runBasics,
+    play:runPlay,sound:runSound,firstwords:runFirstWords,line:runLine})[step.kind](p,step);
+  // a new reading-starter step starts with a check-in on letters from an earlier day (#276)
+  const ci=p.alpha && step.kind!=='hearing' && !RafiqPath.stepDone(p.n,step.key) ? RafiqPath.checkInLetters().slice(0,5) : [];
+  if(ci.length) runCheckIn(ci, ()=>{ checkedIn=true; run(); });
   // every two lessons, a short recap before the next new one (#158)
-  if(!p.pre && step.kind!=='test' && !RafiqPath.stepDone(p.n,step.key) && RafiqPath.recapDue()) runRecap(p, run); else run();
+  else if(!p.pre && step.kind!=='test' && step.kind!=='review' && !RafiqPath.stepDone(p.n,step.key) && RafiqPath.recapDue()) runRecap(p, run); else run();
 })();
 </script>
 </body>

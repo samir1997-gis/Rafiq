@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       command:
-        description: "show (read only) | apply"
+        description: "show (read only) | providers (read only) | redirects (adds the app's return link) | apply | apple (switch Sign in with Apple on)"
         required: true
         default: "show"
       confirm_email:
@@ -43,5 +43,7 @@ jobs:
           CONFIRM: ${{ inputs.confirm_email }}
           SENDER: ${{ inputs.sender }}
           TEMPLATES: templates-src/supabase/email-templates
+          APPLE_SIGNIN_KEY: ${{ secrets.APPLE_SIGNIN_KEY }}
+          APPLE_SIGNIN_KEY_ID: ${{ secrets.APPLE_SIGNIN_KEY_ID }}
           CMD: ${{ inputs.command }}
         run: node tools/supabase-auth.js "$CMD"

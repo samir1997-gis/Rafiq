@@ -1,0 +1,22 @@
+{
+  "name": "rafiq-app",
+  "private": true,
+  "description": "Rafiq for iPhone and Android (#35): the website's own pages inside a Capacitor shell",
+  "scripts": {
+    "web": "node build-web.js",
+    "sync": "node build-web.js && npx cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.0",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/browser": "8.0.5",
+    "@capacitor/core": "8.6.0",
+    "@capacitor/ios": "8.6.0",
+    "@capacitor/local-notifications": "8.3.1",
+    "@revenuecat/purchases-capacitor": "13.7.6"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "8.6.0"
+  }
+}

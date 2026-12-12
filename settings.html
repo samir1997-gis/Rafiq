@@ -12,24 +12,26 @@
 })();
 </script>
 <script src="theme.js?v=2"></script>
-<script src="pwa.js?v=2"></script>
+<script src="pwa.js?v=3"></script>
 <script>(function(){var t;try{t=localStorage.getItem('rafiq_team')}catch(_){}if(t||!/(^|\.)rafiq-arabic\.com$/.test(location.hostname))return;var b=document.createElement('script');b.defer=true;b.src='https://static.cloudflareinsights.com/beacon.min.js';b.setAttribute('data-cf-beacon','{"token": "f18a63c922fa4e15952e791d19df7b06"}');document.head.appendChild(b)})()</script><!-- Cloudflare Web Analytics: visits, no cookies (#186); not on the Rafiq team's own devices (#191), nor test copies like raw.githack.com previews -->
 <title>Settings — Rafiq</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Karla:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=902">
+<link rel="stylesheet" href="site.css?v=904">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F1ECE0">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1B1815">
 <meta name="color-scheme" content="light dark">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="auth.js?v=10"></script>
-<script src="reminders.js?v=2"></script>
-<script src="nav.js?v=20261001"></script>
+<script src="auth.js?v=12"></script>
+<script src="reminders.js?v=3"></script>
+<script src="nav.js?v=20261105c"></script>
+<script src="tour.js?v=2" defer></script>
 <script src="sounds.js?v=1"></script>
-<script src="plan.js?v=20261001live"></script>
+<script src="plan.js?v=20261104store"></script>
 <style>
 main.wrap{max-width:680px}
+@media (min-width:1100px){main.wrap{max-width:1180px;columns:2;column-gap:40px}main.wrap>.head{column-span:all}main.wrap>.group{break-inside:avoid;display:inline-block;width:100%}}
 .head{padding:30px 0 6px}
 .head h1{font-size:26px;font-weight:700}
 .head p{color:var(--ink-soft);font-size:14px;margin-top:4px}
@@ -280,6 +282,10 @@ a.rowlink{color:var(--verdigris);font-size:14px;text-decoration:none;white-space
   <div class="group">
     <div class="glabel">More</div>
     <div class="row">
+      <div class="rl"><div class="rt">Tour of Rafiq</div><div class="rs">A quick look around: what each part is for.</div></div>
+      <button class="btn" type="button" id="tourAgain" onclick="RafiqTour.again()" style="height:36px;padding:0 16px;font-size:14px">Show me around</button>
+    </div>
+    <div class="row">
       <div class="rl"><div class="rt">Appearance</div><div class="rs">Follows your device by default — or pick one to always use.</div></div>
       <span class="seg" id="themeSeg" role="group" aria-label="Theme">
         <button type="button" data-v="system">System</button>
@@ -438,7 +444,7 @@ function wireProfileField(inputId, savedId, key, evt){
         await put({ push: null, enabled: enabled(time.value, email.value === 'on', null) }, 'remPushSaved');
       } else {
         let sub;
-        try{ sub = await R.subscribe(); }
+        try{ sub = await R.subscribe(time.value === 'off' ? null : +time.value); }
         catch(e){ fail(e.message === 'blocked' ? "Notifications are blocked for this site. Allow them in your browser's settings, then try again."
                                                 : "Couldn't turn on notifications here. Please try again later."); return; }
         await put({ push: sub, hour: +time.value, goal: goal(), enabled: true }, 'remPushSaved');
@@ -543,6 +549,11 @@ async function resetProgress(){
         : s.status === 'trialing' ? `Your first payment is on ${P.dateText(s.periodEnd)}.`
         : s.status === 'past_due' ? 'Your last payment didn’t go through. Please update your card.'
         : `Renews on ${P.dateText(s.periodEnd)}.`;
+      if(s.source !== 'stripe'){       // bought in an app (#345): Apple or Google manage it, not us
+        const st = s.source === 'apple' ? ['the App Store', 'https://apps.apple.com/account/subscriptions'] : ['Google Play', 'https://play.google.com/store/account/subscriptions'];
+        $('planInfo').textContent += ` Bought through ${st[0]}: change, cancel or update your payment there.`;
+        acts.append(btn(`Manage in ${st[0]}`, st[1], 'a'));
+      } else {
       if(s.cancelAtPeriodEnd) acts.append(btn('Resume my plan', async e => { const r = await act('resume', e.target); if(r && r.ok){ await P.load(); loading(); } }));
       else acts.append(btn('Cancel subscription', () => { $('cancelText').innerHTML =
         s.status === 'trialing'
@@ -550,6 +561,11 @@ async function resetProgress(){
           : `If this is within 14 days of your first payment (or of a yearly renewal), it’s refunded in full and your plan ends now. Otherwise your plan stops on <b>${P.dateText(s.periodEnd)}</b>, the end of the period you’ve paid for, and you won’t be charged again. We’ll email you to confirm.`;
         $('cancelBox').hidden = false; $('cancelErr').textContent = ''; }, 'danger'));
       acts.append(btn('Manage billing', e => act('portal', e.target), 'ghost'));
+      }
+    } else if(s.kind === 'trial' && s.team){
+      $('planName').textContent = 'Team account';
+      $('planInfo').textContent = 'Complete, free. Nothing to pay.';
+      acts.append(btn('See plans', 'plans.html', 'a'));   // so an app reviewer on the review account can find the subscriptions (#351)
     } else if(s.kind === 'trial'){
       $('planName').textContent = 'Free week';
       $('planInfo').textContent = `${s.daysLeft} day${s.daysLeft===1?'':'s'} left, until ${P.dateText(s.trialEndsAt)}. No card needed.`;
@@ -617,6 +633,6 @@ async function resetProgress(){
   paint();
 })();
 </script>
-<script src="vocab-data.js?v=20260930"></script>
+<script src="vocab-data.js?v=20261113a"></script>
 </body>
 </html>

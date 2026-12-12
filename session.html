@@ -10,10 +10,10 @@
 })();
 </script>
 <script src="theme.js?v=2"></script>
-<script src="pwa.js?v=2"></script>
+<script src="pwa.js?v=3"></script>
 <script>(function(){var t;try{t=localStorage.getItem('rafiq_team')}catch(_){}if(t||!/(^|\.)rafiq-arabic\.com$/.test(location.hostname))return;var b=document.createElement('script');b.defer=true;b.src='https://static.cloudflareinsights.com/beacon.min.js';b.setAttribute('data-cf-beacon','{"token": "f18a63c922fa4e15952e791d19df7b06"}');document.head.appendChild(b)})()</script><!-- Cloudflare Web Analytics: visits, no cookies (#186); not on the Rafiq team's own devices (#191), nor test copies like raw.githack.com previews -->
 <title>Today's session — Rafiq</title>
-<link rel="stylesheet" href="site.css?v=902">
+<link rel="stylesheet" href="site.css?v=904">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F1ECE0">
@@ -58,6 +58,7 @@ main.wrap{display:flex;flex-direction:column;min-height:calc(100dvh - 95px)}
 .big-ar:active{opacity:.55}
 .reveal{border-top:1px dashed var(--rule);margin-top:14px;padding-top:14px;text-align:center}
 .reveal .en{font-size:18.5px}
+.reveal .wpic{display:block;width:112px;height:112px;margin:0 auto 6px}
 .reveal .tr{font-family:var(--ut);font-size:13.5px;color:var(--ink-soft);margin-top:4px}
 .gap{color:var(--rubric);border-bottom:2px solid var(--rubric);padding:0 14px}
 .gap.filled{border-bottom-color:var(--verdigris);color:var(--verdigris)}
@@ -184,31 +185,32 @@ input.ar-in{flex:1;min-width:200px;font-family:var(--ar);font-size:21px;line-hei
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="auth.js?v=10"></script>
+<script src="auth.js?v=12"></script>
 <script src="fsrs.js?v=20260929"></script>
-<script src="progress.js?v=20261001c"></script>
+<script src="progress.js?v=20261022a"></script>
 <script src="arkb.js?v=3" defer></script>
 <script src="translations.js?v=1"></script>
-<script src="plan.js?v=20261001live"></script>
+<script src="plan.js?v=20261104store"></script>
 <script src="report.js?v=1"></script>
 <script>RafiqPlan.requirePlan();</script>
 <script src="judge.js?v=20260922"></script>
 <script>requireLogin();</script>
-<script src="vocab-data.js?v=20260930"></script>
+<script src="vocab-data.js?v=20261113a"></script>
 <script src="toolkit-data.js?v=901"></script>
-<script src="drills-data.js?v=20260930h"></script>
+<script src="drills-data.js?v=20261113h"></script>
 <script src="audio.js?v=904"></script>
-<script src="path-data.js?v=20260930b"></script>
-<script src="alphabet-data.js?v=20260930b"></script>
-<script src="basics-data.js?v=4"></script>
-<script src="path.js?v=20260930f"></script>
+<script src="path-data.js?v=20261113b"></script>
+<script src="pics.js?v=2"></script>
+<script src="alphabet-data.js?v=20261022a"></script>
+<script src="basics-data.js?v=5"></script>
+<script src="path.js?v=20261113c"></script>
 <script src="tiles.js?v=3"></script>
 <script src="mistakes.js?v=20260922"></script>
 <script src="item-tags.js?v=20260922"></script>
 <script src="teach.js?v=3"></script>
-<script src="nav.js?v=20261001"></script>
+<script src="nav.js?v=20261105c"></script>
 <script src="sounds.js?v=1"></script>
-<script src="tutor.js?v=3"></script>
+<script src="tutor.js?v=5"></script>
 <script>
 DATA.forEach(u=>Object.assign(u,EXTRA[u.n]||{}));
 const glue=(a,s)=>a+(s.startsWith('،')?'':' ')+s, joinAr=a=>a.reduce(glue);
@@ -461,7 +463,7 @@ function vWord(it){
   c.appendChild(tappable(ar,it.w.ar));
   const btn=document.createElement('button');btn.className='btn';btn.textContent='Reveal';btn.style.width='100%';
   const rev=document.createElement('div');rev.className='reveal';rev.style.display='none';
-  rev.innerHTML=`<div class="en">${it.w.en}</div><div class="tr">${it.w.tr}</div>`;
+  rev.innerHTML=`${wordPic(it.w.id)}<div class="en">${it.w.en}</div><div class="tr">${it.w.tr}</div>`;   // its drawing too (#332)
   btn.onclick=()=>{rev.style.display='block';btn.style.display='none';say(it.w.ar,ar);
     c.appendChild(rateRow(q=>Progress.grade(ID.word(it.w),q),it.kind))};
   c.appendChild(btn);c.appendChild(rev);panel.appendChild(c);

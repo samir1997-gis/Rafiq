@@ -4,7 +4,8 @@
   python3 reel.py WORK fetch <google-drive-file-id>   download the clip to WORK/clip.mp4
   python3 reel.py WORK words      transcribe (WORK/words.json)
   python3 reel.py WORK cut        cut only true silences, keep a breath; prints the cut's transcript to check no word is clipped
-  python3 reel.py WORK base [nologo]   frame-exact pieces (sound stays in sync), DJI watermark out (nologo: footage without one), the grade → WORK/cut.mov; word times
+  python3 reel.py WORK base [nologo] [dark] [tight]   frame-exact pieces (sound stays in sync), DJI watermark out (nologo: footage without one), the grade
+                                  (dark: a little darker; tight: a touch closer, 6%) → WORK/cut.mov; word times
   python3 reel.py WORK plan       draft WORK/config.json: captions, stressed words (gold pops), punch-ins. Then fill in by hand,
                                   from the transcript: "titles" [start, end, small line, BIG WORD, size], "split" [start, end],
                                   "flicks" [[start, end, TITLE], ...] (the hook at 0, the ending, camera changes),
@@ -13,11 +14,12 @@
   python3 reel.py WORK zoom       the slow push per section → WORK/base.mov
   python3 reel.py WORK masks      the speaker cut out wherever a title sits behind him (rembg; about a second a frame)
   python3 reel.py WORK layers     titles (behind) and captions, split frame, flicker (in front)
-  python3 reel.py WORK mix        clean the voice before the gain, -14 LUFS, sound effects by sfx_rules.py, punch-ins → WORK/reel.mp4
+  python3 reel.py WORK mix [keepvoice]   clean the voice before the gain, -14 LUFS, sound effects by sfx_rules.py, punch-ins → WORK/reel.mp4
+                                  (keepvoice: the voice exactly as recorded, sound effects added on top)
 """
 import json, os, re, subprocess, sys, shutil
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-CHROME = "/opt/pw-browsers/chromium-1194/chrome-linux/chrome"; FPS = 30
+CHROME = next((p for p in ("/opt/pw-browsers/chromium-1194/chrome-linux/chrome", "/opt/pw-browsers/chromium") if os.path.exists(p)), None); FPS = 30
 W = sys.argv[1]; STEP = sys.argv[2]; os.makedirs(W, exist_ok=True); os.chdir(W)
 sh = lambda *a: subprocess.run(list(a), check=True)
 J = lambda f: json.load(open(f)); P = lambda f, o: json.dump(o, open(f, "w"), ensure_ascii=False, indent=1)
@@ -50,6 +52,8 @@ elif STEP == "cut":     # only true silence (-40 dB, 0.4 s+), a 0.12 s breath ke
 
 elif STEP == "base":
     G = open(os.path.join(HERE, "grade.txt")).read().strip(); os.makedirs("parts", exist_ok=True); lst = []
+    if "dark" in sys.argv: G += ",eq=brightness=-0.045:gamma=0.93"                  # owner, 25 Oct 2026 (tomorrow people): a bit darker
+    if "tight" in sys.argv: G = "crop=trunc(iw/1.06/2)*2:trunc(ih/1.06/2)*2," + G      # and a touch closer
     w, h = map(int, subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height", "-of", "csv=p=0", "clip.mp4"], capture_output=True, text=True).stdout.strip().split(","))
     logo = f"delogo=x={int(90*w/2160)}:y={int(600*h/3840)}:w={int(780*w/2160)}:h={int(110*h/3840)}," if w * 16 == h * 9 and "nologo" not in sys.argv else ""
     for i, (a, b) in enumerate(J("chunks.json")):
@@ -91,7 +95,7 @@ elif STEP == "plan":    # captions, stressed words (loud against their neighbour
 elif STEP == "zoom":    # a slow push in each section (restarts at each section start)
     C = J("config.json"); S = C["sections"] or [[0, C["end"]]]
     z = "1+0.055*(" + "+".join(f"between(t,{a},{b})*(t-{a})/{b-a:.3f}" for a, b in S) + ")"
-    sh("ffmpeg", "-v", "error", "-y", "-i", "cut.mov", "-vf", f"scale=w='trunc(1080*({z})/2)*2':h='trunc(1920*({z})/2)*2':eval=frame:flags=lanczos,crop=1080:1920:'(iw-1080)*0.5':'(ih-1920)*0.35',setsar=1,format=yuv420p",
+    sh("ffmpeg", "-v", "error", "-y", "-i", "cut.mov", "-vf", f"scale=w='trunc(1080*({z})/2)*2':h='trunc(1920*({z})/2)*2':eval=frame:flags=lanczos,crop=1080:1920:'(1080*({z})-1080)*0.5':'(1920*({z})-1920)*0.35',setsar=1,format=yuv420p",
        "-c:v", "libx264", "-crf", "15", "-preset", "medium", "-c:a", "pcm_s16le", "base.mov")
 
 elif STEP == "masks":
@@ -125,6 +129,13 @@ elif STEP == "layers":
     for c in C["broll"]["flick"]:
         if not os.path.exists(f"broll/{c}"):
             os.makedirs(f"broll/{c}"); sh("ffmpeg", "-v", "error", "-y", "-i", f"{clips}/{c}.mp4", "-t", "3", "-vf", "fps=30,scale=920:-2,crop=920:1500:0:(ih-1500)*0.3", "-q:v", "3", f"broll/{c}/%04d.jpg")
+    for c in {p[3]["clip"] for p in C.get("panels", []) if p[2] == "app"}:    # the phone cutaways: the whole recording
+        if not os.path.exists(f"broll/app_{c}"):
+            os.makedirs(f"broll/app_{c}"); sh("ffmpeg", "-v", "error", "-y", "-i", f"{clips}/{c}.mp4", "-vf", "fps=30,scale=610:-2", "-q:v", "3", f"broll/app_{c}/%04d.jpg")
+    for p in [p for p in C.get("panels", []) if p[2] == "gfx"]:        # full-screen motion graphics (a rendered clip) while the speaker keeps talking
+        c = "gfx_" + os.path.splitext(os.path.basename(p[3]["src"]))[0]; p[3]["clip"] = c
+        if not os.path.exists(f"broll/{c}"):
+            os.makedirs(f"broll/{c}"); sh("ffmpeg", "-v", "error", "-y", "-i", p[3]["src"], "-vf", "fps=30,scale=1080:1920", "-q:v", "2", f"broll/{c}/%04d.jpg")
     C["n"] = {c: len(os.listdir(f"broll/{c}")) for c in os.listdir("broll")}
     C["split"] = C["split"] or [-1, -1]
     for L in ("back", "front"): os.makedirs(L, exist_ok=True)
@@ -149,9 +160,10 @@ elif STEP == "mix":
     sys.path.insert(0, HERE); from sfx_rules import events
     C = J("config.json")
     CLEAN = "highpass=f=80,lowpass=f=13000,afftdn=nr=18:nf=-66:tn=1,agate=threshold=0.003:ratio=2.5:range=0.15:attack=6:release=220,acompressor=threshold=-28dB:ratio=2:attack=12:release=220"
-    sh("ffmpeg", "-v", "error", "-y", "-i", "base.mov", "-vn", "-af", CLEAN, "-ar", "48000", "-ac", "2", "voice_clean.wav")
+    keep = "keepvoice" in sys.argv     # the owner's sound as recorded: no cleaning, no gain, no limiter (owner, 18 Oct 2026: sujood reel)
+    sh("ffmpeg", "-v", "error", "-y", "-i", "base.mov", "-vn", *([] if keep else ["-af", CLEAN]), "-ar", "48000", "-ac", "2", "voice_clean.wav")
     m = subprocess.run(["ffmpeg", "-i", "voice_clean.wav", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
-    gain = -14.5 - float(re.findall(r"I:\s+(-?[\d.]+) LUFS", m)[-1])
+    gain = 0 if keep else -14.5 - float(re.findall(r"I:\s+(-?[\d.]+) LUFS", m)[-1])
     # zoom builds through a section: each emphasis (punch or step word) goes one level deeper (slow, eased),
     # and it only eases back out as the section ends (next title, split, flicker or the end): in, in, in, out
     sm = lambda u: f"({u})*({u})*(3-2*({u}))"
@@ -165,7 +177,6 @@ elif STEP == "mix":
     E = events(C)
     args = ["ffmpeg", "-v", "error", "-y", "-i", "base.mov", "-framerate", "30", "-i", "back/%05d.png", "-framerate", "30", "-i", "mask/%05d.png",
             "-framerate", "30", "-i", "front/%05d.png", "-i", "voice_clean.wav"]
-    for f, _, _ in E: args += ["-i", f]
     fc = ["[0:v]split=2[v0][v1]", "[v0][1:v]overlay=0:0:format=auto[bb]", "[2:v]format=gray[m]", "[v1][m]alphamerge[fg]",
           "[bb][fg]overlay=0:0:format=auto,format=yuv420p[sc]",
           f"[sc]scale=w='trunc(1080*({Z})/2)*2':h='trunc(1920*({Z})/2)*2':eval=frame:flags=bicubic,crop=1080:1920:'(1080*({Z})-1080)/2':'(1920*({Z})-1920)*0.4'[zs]",
@@ -179,10 +190,20 @@ elif STEP == "mix":
             fc.insert(-1, f"[q{i}]scale=trunc(iw*{s_}/2)*2:-2[qs{i}]")
             fc.insert(-1, f"[zp{i}][qs{i}]overlay=x={hx - fx * s_:.0f}:y={hy - fy * s_:.0f}:enable='between(t,{p0},{p1})'[zp{i + 1}]")
         fc.insert(-1, f"[zp{len(pips)}][3:v]overlay=0:0:format=auto,format=yuv420p[v]")
-    for i, (f, t, v) in enumerate(E):
-        ms = int(max(0, t) * 1000); fc.append(f"[{i+5}:a]aresample=48000,aformat=channel_layouts=stereo,volume={v},adelay={ms}|{ms}[s{i}]")
-    fc.append("".join(f"[s{i}]" for i in range(len(E))) + f"amix=inputs={len(E)}:normalize=0,apad[sfx]")
-    fc.append("[voice][sfx]amix=inputs=2:normalize=0:duration=first,lowpass=f=16000:poles=2,alimiter=limit=0.8:level=false[a]")
+    # the sound effects are mixed on their own first, into one track (sfx.wav): with a hundred-odd inputs in the same pass as the
+    # video, ffmpeg's mixer let the later ones drop out (found on the tomorrow-people reel, 26 Oct 2026)
+    S = []
+    for f, t, v in E:
+        if keep: v *= 10 ** ((float(re.findall(r"I:\s+(-?[\d.]+) LUFS", m)[-1]) + 14.5) / 20)   # effects sit against the voice as it is
+        S.append((f, t, v))
+    S += [tuple(x) for x in C.get("audio", [])]                             # other sound at its own level (a recitation): [file, start, volume]
+    sa, sf = ["ffmpeg", "-v", "error", "-y"], []
+    for i, (f, t, v) in enumerate(S):
+        ms = int(max(0, t) * 1000); sa += ["-i", f]; sf.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,volume={v},adelay={ms}|{ms}[s{i}]")
+    sf.append("".join(f"[s{i}]" for i in range(len(S))) + f"amix=inputs={len(S)}:normalize=0:duration=longest,apad,atrim=0:{C['end'] + 1}[o]")
+    sh(*sa, "-filter_complex", ";".join(sf), "-map", "[o]", "-c:a", "pcm_s24le", "sfx.wav")
+    args += ["-i", "sfx.wav"]
+    fc.append("[voice][5:a]amix=inputs=2:normalize=0:duration=first" + ("[a]" if keep else ",lowpass=f=16000:poles=2,aresample=192000,alimiter=limit=0.7:attack=1:release=60:level=false,alimiter=limit=0.7:attack=0.5:release=60:level=false,aresample=48000[a]"))   # twice: one pass let +5 dB through on the Aḥad 60 s (7 Nov 2026)
     sh(*args, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "21", "-preset", "slow", "-maxrate", "4.2M", "-bufsize", "8M",
        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "reel.mp4")
     print("reel.mp4 ready")
