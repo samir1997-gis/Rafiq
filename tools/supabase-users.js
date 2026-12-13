@@ -59,6 +59,11 @@ async function userTables() {
 (async () => {
   if (!TOKEN) { console.error('SUPABASE_ACCESS_TOKEN is not set'); process.exit(1); }
   const [cmd, arg] = process.argv.slice(2);
+  if (cmd === 'app-email') {     // the App Store launch email (tools/send-app-email.js), run from here because this workflow is on main:
+    // arg "test" (the team's own accounts) | "all-preview" | "all SEND-TO-ALL"
+    const r = require('child_process').spawnSync('node', [require('path').join(__dirname, 'send-app-email.js'), ...String(arg || 'test').trim().split(/\s+/)], { stdio: 'inherit' });
+    process.exit(r.status || 0);
+  }
   if (cmd === 'list') {
     const days = Math.max(1, Math.min(60, parseInt(arg, 10) || 3));
     const tables = await userTables();
