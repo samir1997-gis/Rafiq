@@ -11,7 +11,9 @@ import { fromEvent, live } from '../_shared/store.ts';
 
 const AUTH = (Deno.env.get('REVENUECAT_WEBHOOK_AUTH') || '').trim();   // a space or line break pasted with the secret must not lock RevenueCat out
 const OWNER = 'support@rafiq-arabic.com';
-const CODE_LIMITS: Record<string, number> = { RAFIQ10: 10 };   // offer codes to watch: the owner turns the code off in App Store Connect at the limit
+// offer codes to watch, counted together: the first 10 to subscribe with either get the free month; the owner turns both off at the limit
+// (RAFIQ10 is on Complete Yearly, COMPLETE10 on Complete Monthly: Apple allows one subscription per custom code)
+const CODE_GROUP = ['RAFIQ10', 'COMPLETE10'], CODE_LIMIT = 10;
 const same = (a: string, b: string) => { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; };
 
 Deno.serve(async (req) => {
@@ -36,13 +38,15 @@ Deno.serve(async (req) => {
   let codeNote = '';
   const code = r.alert && r.alert.offerCode;
   if (code) {                                              // count the code's uses so far; at the limit, tell the owner to turn it off
-    const { count } = await admin.from('billing').select('user_id', { count: 'exact', head: true }).eq('store_offer_code', code);
-    const used = count || 0, limit = CODE_LIMITS[code];
-    codeNote = ` Used the offer code ${code}: ${used}${limit ? ` of ${limit}` : ''} so far.`;
+    const watched = CODE_GROUP.includes(code), codes = watched ? CODE_GROUP : [code];
+    const { count } = await admin.from('billing').select('user_id', { count: 'exact', head: true }).in('store_offer_code', codes);
+    const used = count || 0, limit = watched ? CODE_LIMIT : 0, names = codes.join(' and ');
+    codeNote = ` Used the offer code ${code}: ${used}${limit ? ` of ${limit} (${names} together)` : ''} so far.`;
     if (limit && used >= limit) {
-      const h = `<p>The offer code <b>${code}</b> has now been used <b>${used}</b> times (the limit is ${limit}).</p>` +
-                `<p>Turn it off now: App Store Connect → Rafiq Arabic → Subscriptions → Rafiq → the subscription → Offer Codes → ${code} → Deactivate.</p>`;
-      try { await sendEmail(OWNER, `[Rafiq] ${code} has reached ${used} of ${limit}: turn it off`, h, text(h)); } catch (x) { console.error(x); }
+      const h = `<p>The offer codes <b>${names}</b> have now been used <b>${used}</b> times together (the limit is ${limit}).</p>` +
+                `<p>Turn both off now: App Store Connect → Rafiq Arabic → Subscriptions → Rafiq → Complete Yearly → Offer Codes → RAFIQ10 → Deactivate, ` +
+                `and Complete Monthly → Offer Codes → COMPLETE10 → Deactivate.</p>`;
+      try { await sendEmail(OWNER, `[Rafiq] The free-month codes have reached ${used} of ${limit}: turn them off`, h, text(h)); } catch (x) { console.error(x); }
     }
   }
   if (r.alert) {
