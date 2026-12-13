@@ -33,6 +33,12 @@ essentials_monthly), public key in `app/app-store.js`. First TestFlight build 4 
 Pricing: the store's 15% split 50/50 (app ≈ website × 1.081); no website price shown inside the app (`RafiqPlan.priceLine`).
 Fixed for the app: microphone/speech permission text (iOS) and RECORD_AUDIO (Android); pages kept below the status bar (build-web.js).
 
+**App 1.0.1 (build 11, 13 Dec 2026), tested by the owner:** the questions' Continue always moves on; audio stops when you move on;
+the confirm-email link from an app sign-up opens the app (emailRedirectTo = com.rafiqarabic.app://login in the app; login.html appBack,
+auth.js passes the link on from any page, getLaunchUrl when the app was closed). Owner to submit 1.0.1 with build 11 for review.
+Each new App Store version needs a higher MARKETING_VERSION in app/ios/App/App.xcodeproj/project.pbxproj.
+Emails landing in junk: SPF, DKIM and DMARC are all in place; likely a young domain plus a promotional email. Owner to check "Show original".
+
 **App Store launch email sent (13 Dec 2026):** to all 72 confirmed accounts (tools/send-app-email.js, template app-launch.html,
 "App launch email" workflow; TypeSafe in tools/typesafe-exp/appstore_email.py). Offer: the first 10 to subscribe to Complete in the app
 get a month free with COMPLETE10 (monthly) or RAFIQ10 (yearly), one code per subscription; the store webhook counts both together and
