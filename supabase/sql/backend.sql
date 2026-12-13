@@ -73,6 +73,7 @@ alter table public.billing add column if not exists source text not null default
 alter table public.billing add column if not exists store_product text;            -- the store's product id
 alter table public.billing add column if not exists store_transaction_id text;     -- the store's original transaction id
 alter table public.billing add column if not exists store_event_at timestamptz;    -- the newest store event applied (they can arrive out of order)
+alter table public.billing add column if not exists store_offer_code text;       -- an App Store offer code used for the first purchase (e.g. RAFIQ10), to count redemptions
 
 -- Welcome email: when an address is confirmed, call the emails function. Google (and Apple)
 -- accounts are created already confirmed, so a new account that arrives confirmed counts too (#177).

@@ -33,6 +33,7 @@ def run():
         "alias": ev(type="RENEWAL", app_user_id="$RCAnonymousID:abc", aliases=["$RCAnonymousID:abc", UID]),
         "stripe": ev(type="INITIAL_PURCHASE", store="STRIPE"),
         "other": ev(type="INITIAL_PURCHASE", product_id="rafiq_coins"),
+        "code": ev(type="INITIAL_PURCHASE", offer_code="rafiq10"),
     }
     open(os.path.join(d, "run.ts"), "w").write(
         "import { fromEvent } from './store.ts';\n"
@@ -59,6 +60,8 @@ def main():
     ok.append(("refund: plan ends now", u("refund").get("plan") is None and u("refund").get("status") == "canceled" and r["refund"]["alert"]["kind"] == "refund"))
     ok.append(("expiry: plan ends", u("expire").get("plan") is None and u("expire").get("status") == "canceled"))
     ok.append(("billing problem: past_due, plan kept", u("billing").get("status") == "past_due" and u("billing").get("plan") == "complete"))
+    ok.append(("an offer code is kept (upper case) and named in the alert; none: nothing stored", u("code").get("store_offer_code") == "RAFIQ10"
+               and r["code"]["alert"]["offerCode"] == "RAFIQ10" and "store_offer_code" not in u("buy")))
     ok.append(("a price in dollars: £0 and the price shown as paid", r["dollars"]["alert"]["pence"] == 0 and "14.99 USD" in r["dollars"]["alert"]["via"]))
     ok.append(("skipped: plan change (applied at renewal), test, anonymous id, Stripe, unknown product",
                all(r[k].get("skip") for k in ("change", "test", "anon", "stripe", "other"))))
