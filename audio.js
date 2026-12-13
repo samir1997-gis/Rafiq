@@ -62,7 +62,7 @@
      (the next line, after the last one ends) once a tap has started that same
      player, so a fresh Audio() per clip needed a tap every time. The first tap
      anywhere unlocks this one; after that lines follow each other on their own. */
-  let player=null;
+  let player=null, curEl=null;   // curEl: the word on screen whose sound is playing
   const SILENT='data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
   function getPlayer(){ if(!player){ player=new Audio(); player.preload='auto'; } return player; }
   function unlock(){
@@ -73,7 +73,7 @@
   ['touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
 
   function stop(){
-    if(curAudio){curAudio.onended=curAudio.onerror=null; curAudio.pause(); curAudio=null}
+    if(curAudio){curAudio.onended=curAudio.onerror=null; curAudio.pause(); curAudio=null} curEl=null;
     if(window.speechSynthesis) speechSynthesis.cancel();
     document.querySelectorAll('.speaking').forEach(e=>e.classList.remove('speaking'));
   }
@@ -99,7 +99,7 @@
       a.src=opts.src||('audio/'+id+'.mp3');
       const r=opts.src?1:Math.max(0.6,Math.min(1.3,rate()+0.15));
       a.defaultPlaybackRate=r; a.playbackRate=r;          // a new src resets the rate to the default
-      curAudio=a;
+      curAudio=a; curEl=el||null;
       const mine=()=>my===seq;                            // this line is still the one playing
       a.onended=()=>{ if(!mine()) return; curAudio=null; done(); };
       a.onerror=()=>{ if(!mine()) return; curAudio=null; if(opts.src) done(); else tts(text,done); };
@@ -162,6 +162,17 @@
     try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}
     setTimeout(sync,350);
   },{once:true,passive:true}));
+
+  /* Moving on stops the sound: leaving the page (a link, Back, the app going to the background), and the word that was
+     playing leaving the screen (the next card, the next question). */
+  const leave=()=>{ blocked=null; if(cue){ cue.remove(); cue=null; } stop(); };
+  addEventListener('pagehide',leave);
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) leave(); });
+  document.addEventListener('click',e=>{ const a=e.target.closest && e.target.closest('a[href]');
+    if(a && !a.target && !/^(#|javascript:)/.test(a.getAttribute('href')||'')) leave(); },{capture:true});
+  setInterval(()=>{                                   // the speaking word has gone (replaced, or hidden with its card)
+    if(curAudio && curEl && (!curEl.isConnected || !curEl.getClientRects().length)) stop();
+  },200);
 
   window.RQ={speak,stop,mount,sync,available,aid,clipId,rate,list,chosen};
 })();
