@@ -33,6 +33,12 @@ essentials_monthly), public key in `app/app-store.js`. First TestFlight build 4 
 Pricing: the store's 15% split 50/50 (app ≈ website × 1.081); no website price shown inside the app (`RafiqPlan.priceLine`).
 Fixed for the app: microphone/speech permission text (iOS) and RECORD_AUDIO (Android); pages kept below the status bar (build-web.js).
 
+**App Store launch email sent (13 Dec 2026):** to all 72 confirmed accounts (tools/send-app-email.js, template app-launch.html,
+"App launch email" workflow; TypeSafe in tools/typesafe-exp/appstore_email.py). Offer: the first 10 to subscribe to Complete in the app
+get a month free with COMPLETE10 (monthly) or RAFIQ10 (yearly), one code per subscription; the store webhook counts both together and
+emails the owner to turn them off at 10. Unsubscribe requests arrive at support@ by email: take those people off by hand next time.
+Next: the social post (TypeSafe: a "what you say in ruku" teaching reel ending on the App Store, then the owner on camera; tools/typesafe-exp/appstore_post.py).
+
 **wip is live on main (12 Dec 2026).** The iPhone app was approved by Apple and released by the owner. main and wip had no common history, so the release is a
 commit on main whose content is wip's and whose parents are old main and wip (no force-push). The old main is saved as branch `main-backup-2026-12-12`.
 Pages needed a `.nojekyll` (a docs .md with `{{` broke the Jekyll build). To release again: `git commit-tree origin/wip^{tree} -p origin/main -p origin/wip`
