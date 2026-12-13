@@ -2,6 +2,8 @@
 # Run: TYPE_SAFE_KEY=... python3 tools/typesafe-exp/appstore_email.py
 # Result (13 Dec, 4 readers x 2): subject "new" 2.94 > salam 2.88 > plain 2.79 > phone 2.75 > offer 2.43 (the offer in the subject reads as spam).
 # Offer in the body: first10_plain 5.61 (subscribe 1.31, trust 2.25) > none 5.53 (trust 2.46) > week 5.24 > first10 5.20. Chosen: "new" + first10_plain.
+# Apple custom codes start at 500 uses, so re-tested: first10_reply 5.75 (10 one-time codes, sent to the first 10 who reply) ~ thanks_all_week 5.70
+#   (everyone, code RAFIQ10 until 20 Dec; best subscribe 1.39) > first10_plain 5.62 > none 5.56.
 from concurrent.futures import ThreadPoolExecutor
 exec(open("tools/typesafe-exp/darasa_caption.py").read().split("CTX =")[0])
 WHO = {"active": "a 29-year-old UK Muslim who uses Rafiq on the website a few times a week",
