@@ -13,7 +13,7 @@
 const fs = require('fs'), path = require('path');
 const REF = 'gaajfahtrbdybjuunfhe';
 const TOKEN = process.env.SUPABASE_ACCESS_TOKEN, KEY = process.env.RESEND_API_KEY;
-const FROM = 'Samir from Rafiq <hello@contact.rafiq-arabic.com>', REPLY_TO = 'support@rafiq-arabic.com';
+const FROM = 'Rafiq <hello@contact.rafiq-arabic.com>', REPLY_TO = 'support@rafiq-arabic.com';
 const TAG = process.argv[2] === 'test' ? `test-${Date.now()}` : 'all';   // a test can be sent again; 'all' only once a day
 
 async function sql(query) {

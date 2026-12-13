@@ -208,7 +208,7 @@
 <script src="plan.js?v=20261104store"></script>
 <script src="reminders.js?v=3"></script>
 <script src="judge.js?v=20260922"></script>
-<script src="audio.js?v=904"></script>
+<script src="audio.js?v=905"></script>
 <script src="arkb.js?v=3" defer></script>
 <script>
 /* A guest (#381): ?guest=1 with nobody signed in runs the first lesson without an account. Nothing is saved until they
@@ -349,12 +349,16 @@ document.getElementById('skipBtn').onclick=async()=>{
   if(typeof cloudSaveProfile==='function') await cloudSaveProfile({});
   home();
 };
+// Continue always moves on: a step that hangs or fails (a slow connection, the app's reminder set-up) can't leave the button dead
+const within=(p,ms)=>Promise.race([Promise.resolve(p).catch(e=>console.warn('[onboarding]',e)),new Promise(r=>setTimeout(r,ms))]);
 document.getElementById('doneBtn').onclick=async()=>{
-  document.getElementById('doneBtn').disabled=true;
-  await Progress.init();
-  await save();
-  if(answers.reads==='yes' || answers.reads==='knows') RafiqPath.skipReading();
-  if(answers.reads==='knows' && window.RafiqJudge && RafiqJudge.on) return placement();
+  const b=document.getElementById('doneBtn'); b.disabled=true; b.textContent='Saving…';
+  await within(Progress.init(),6000);
+  await within(save(),8000);
+  try{
+    if(answers.reads==='yes' || answers.reads==='knows') RafiqPath.skipReading();
+    if(answers.reads==='knows' && window.RafiqJudge && RafiqJudge.on) return placement();
+  }catch(e){ console.warn('[onboarding]',e); }
   home();
 };
 
