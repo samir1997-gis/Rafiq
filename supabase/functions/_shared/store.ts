@@ -22,7 +22,7 @@ export type Result = {
   uid?: string; at?: string; source?: Source;
   update?: Record<string, unknown>;
   alert?: { event: 'bought' | 'cancelled'; plan: Plan; interval: string; pence: number; firstCharge?: Date | null;
-            kind?: 'free' | 'refund' | 'keep'; until?: Date | null; via: string };
+            kind?: 'free' | 'refund' | 'keep'; until?: Date | null; via: string; offerCode?: string | null };
 };
 
 export function accountOf(e: Ev): string | null {
@@ -49,8 +49,11 @@ export function fromEvent(e: Ev): Result {
   const r = { uid, at, source };
   switch (e.type) {
     case 'INITIAL_PURCHASE':
-      return { ...r, update: { ...base, plan, status: trial ? 'trialing' : 'active', cancel_at_period_end: false },
-               alert: { event: 'bought', plan, interval, pence, firstCharge: trial && end ? new Date(end) : null, via } };
+    {                                                       // an App Store offer code (e.g. RAFIQ10) is kept, so its uses can be counted
+      const offerCode = typeof e.offer_code === 'string' && e.offer_code ? e.offer_code.toUpperCase() : null;
+      return { ...r, update: { ...base, plan, status: trial ? 'trialing' : 'active', cancel_at_period_end: false, ...(offerCode ? { store_offer_code: offerCode } : {}) },
+               alert: { event: 'bought', plan, interval, pence, firstCharge: trial && end ? new Date(end) : null, via, offerCode } };
+    }
     case 'RENEWAL': case 'UNCANCELLATION': case 'SUBSCRIPTION_EXTENDED': case 'TEMPORARY_ENTITLEMENT_GRANT':
       return { ...r, update: { ...base, plan, status: trial ? 'trialing' : 'active', cancel_at_period_end: false } };
     case 'BILLING_ISSUE':

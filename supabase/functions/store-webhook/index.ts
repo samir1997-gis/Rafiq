@@ -11,6 +11,9 @@ import { fromEvent, live } from '../_shared/store.ts';
 
 const AUTH = (Deno.env.get('REVENUECAT_WEBHOOK_AUTH') || '').trim();   // a space or line break pasted with the secret must not lock RevenueCat out
 const OWNER = 'support@rafiq-arabic.com';
+// offer codes to watch, counted together: the first 10 to subscribe with either get the free month; the owner turns both off at the limit
+// (RAFIQ10 is on Complete Yearly, COMPLETE10 on Complete Monthly: Apple allows one subscription per custom code)
+const CODE_GROUP = ['RAFIQ10', 'COMPLETE10'], CODE_LIMIT = 10;
 const same = (a: string, b: string) => { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; };
 
 Deno.serve(async (req) => {
@@ -32,6 +35,20 @@ Deno.serve(async (req) => {
   const { error } = await admin.from('billing').update(r.update!).eq('user_id', r.uid!);
   if (error) { console.error(error); return new Response('db error', { status: 500 }); }   // RevenueCat retries
 
+  let codeNote = '';
+  const code = r.alert && r.alert.offerCode;
+  if (code) {                                              // count the code's uses so far; at the limit, tell the owner to turn it off
+    const watched = CODE_GROUP.includes(code), codes = watched ? CODE_GROUP : [code];
+    const { count } = await admin.from('billing').select('user_id', { count: 'exact', head: true }).in('store_offer_code', codes);
+    const used = count || 0, limit = watched ? CODE_LIMIT : 0, names = codes.join(' and ');
+    codeNote = ` Used the offer code ${code}: ${used}${limit ? ` of ${limit} (${names} together)` : ''} so far.`;
+    if (limit && used >= limit) {
+      const h = `<p>The offer codes <b>${names}</b> have now been used <b>${used}</b> times together (the limit is ${limit}).</p>` +
+                `<p>Turn both off now: App Store Connect → Rafiq Arabic → Subscriptions → Rafiq → Complete Yearly → Offer Codes → RAFIQ10 → Deactivate, ` +
+                `and Complete Monthly → Offer Codes → COMPLETE10 → Deactivate.</p>`;
+      try { await sendEmail(OWNER, `[Rafiq] The free-month codes have reached ${used} of ${limit}: turn them off`, h, text(h)); } catch (x) { console.error(x); }
+    }
+  }
   if (r.alert) {
     const { data } = await admin.auth.admin.getUserById(r.uid!);
     const u = data?.user;
@@ -39,7 +56,7 @@ Deno.serve(async (req) => {
     const a = r.alert;
     const m = ownerAlert(a.event, { email: u?.email || r.uid!, joined: u?.created_at ? new Date(u.created_at) : null, studyDays: count || 0 },
                          a.plan, a.interval, a.pence, { firstCharge: a.firstCharge, kind: a.kind, until: a.until,
-                         via: a.via + (alsoStripe && a.event === 'bought' ? ' ⚠️ They also have a website (Stripe) subscription: refund one.' : '') });
+                         via: a.via + codeNote + (alsoStripe && a.event === 'bought' ? ' ⚠️ They also have a website (Stripe) subscription: refund one.' : '') });
     try { await sendEmail(OWNER, m.subject, m.html, text(m.html)); } catch (x) { console.error(x); }
   }
   return new Response('ok');

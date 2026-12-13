@@ -33,6 +33,11 @@ essentials_monthly), public key in `app/app-store.js`. First TestFlight build 4 
 Pricing: the store's 15% split 50/50 (app ≈ website × 1.081); no website price shown inside the app (`RafiqPlan.priceLine`).
 Fixed for the app: microphone/speech permission text (iOS) and RECORD_AUDIO (Android); pages kept below the status bar (build-web.js).
 
+**wip is live on main (12 Dec 2026).** The iPhone app was approved by Apple and released by the owner. main and wip had no common history, so the release is a
+commit on main whose content is wip's and whose parents are old main and wip (no force-push). The old main is saved as branch `main-backup-2026-12-12`.
+Pages needed a `.nojekyll` (a docs .md with `{{` broke the Jekyll build). To release again: `git commit-tree origin/wip^{tree} -p origin/main -p origin/wip`
+and push that to main (a normal fast-forward), then check the Pages run and that rafiq-arabic.com serves the new files.
+
 **Backend deployed from wip (4 Dec, #399):** the live Supabase functions only allowed https://rafiq-arabic.com, so the TestFlight app said
 "You seem to be offline" (Ask Rafiq, recitation). Checked main vs wip (SQL is additive columns only, no function removed, no new required
 secret), ran the funnel, store_webhook and emails tests (all pass), then ran **Backend deploy on wip** (it deploys the backend only, not the
