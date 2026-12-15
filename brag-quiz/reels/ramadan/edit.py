@@ -24,7 +24,7 @@ VIDEOS = {
    spans=[(0, 0.0, 12.65),      # (Ramadan is) less than 100 days away … making a difference in your life
           (0, 22.2, 33.0),      # but here's the thing, change doesn't happen overnight … six months in advance  (his 4th take; "now if you" trails off)
           (1, 0.9, 5.6),        # So if you want to have the best Ramadan … start preparing now.
-          (1, 24.0, 27.1),      # And the best thing you can do that will have a significant impact  (4th take)
+          (1, 24.0, 27.17, "hard"),   # And the best thing you can do that will have a significant impact  (4th take; his "not only on your—" runs on from "impact")
           (1, 28.5, 34.9),      # not only on your Ramadan but your entire life is learning the Arabic language. You only need to learn Arabic once.  (he restarts "not only on…" at 28.6)
           (1, 37.1, 39.2),      # And you carry it for the rest of your life.
           (1, 43.0, 76.0)],     # Now if learning the whole Arabic language is a big task … comment Ramadan down below and I will help you get started.  (2nd take)
@@ -32,9 +32,29 @@ VIDEOS = {
  "r2": dict(id="ramadan-2", clips=["1tCZDFZVE2nnApk88KnK0Gx8OF_4vTdY7", "18Zn5sgYFOhoUrLSW8ov4HO6U3p3T27Wb"],   # DJI 0149, 0150
    spans=[(0, 6.2, 8.8),        # Ramadan is around the corner  (his 3rd take)
           (1, 0.0, 15.2),       # You've got about two months … Ramadan's already over.
-          (1, 19.2, 49.2),      # Start reading the Quran and also the translation … (his 2nd go at "start reading Quran daily now") … your relationship with your deen.
+          (1, 19.2, 28.58, "hard"),   # Start reading the Quran and also the translation … You only have to learn Arabic once  (then "and it—" runs on: a slip)
+          (1, 30.0, 49.2),      # and it's for life. And Arabic is the key … your relationship with your deen.
           (1, 60.5, 66.0)],     # So if you want to get started, click the link in my bio and download Rafiq, 7-day free trial.  (replaces "send me a DM…")
    fix={"rafeegh": "Rafiq", "nafal": "nafl", "qutba,": "khuṭbah,", "7": "7-day", "-day": ""}),
+ "r3": dict(id="ramadan-3", clips=["1oLYKyJDyijlNvzngMqQrE3tTX3KCWscp"],                                       # DJI 0157, folder "Ramadan 3"
+   spans=[(0, 4.2, 40.05),      # Here's the thing, Ramadan comes and goes (2nd take) … so now is the perfect time
+          (0, 44.4, 58.6),      # Now is the time for you to start praying salah with khushūʿ … unlocks everything for you  (his aside "well it's not the perfect time…" out)
+          (0, 61.1, 76.5),      # instead of just performing actions … a conversation with your Lord … So now is the time.  ("You'll be able to understand what, you know" out)
+          (0, 87.6, 97.3),      # Listen guys, sign up to rafiq-arabic.com … start learning the words that you say in your salah.
+          (0, 98.9, 104.1),     # you can track your progress, you get a salah map … that you've learned.  ("You can track it," out)
+          (0, 109.2, 114.9)],   # Sign up to rafiq-arabic.com or click the link in my bio and download the app.  ("over 60%" sentence out: the app's count is 56%)
+   fix={}),
+ "taunt": dict(id="taunt", clips=["151LMZmI4XllczBYDImm_W-8WbveilEvh"],                                        # DJI 0155, folder "Taunt"
+   spans=[(0, 0.5, 34.0),       # How are you telling me that you are Muslim? … 7-day free trial.
+          (0, 36.6, 39.6)],     # What are you waiting for?  ("We are now on the App Store" out until the app is live)
+   fix={}),
+ "life": dict(id="arabic-is-for-life", clips=["14h9KGsJpPlJBW15-XVK8rcHpLoPjJsMf"],                            # DJI 0156, folder "Aarbic is for life"
+   spans=[(0, 1.0, 77.2),       # Islam is a lot harder … and you can connect with it
+          (0, 80.2, 85.6),      # you can go away from the Friday prayer feeling closer and connected with your deen.  (his 2nd go)
+          (0, 86.6, 93.9),      # Guys, if you want to learn the Arabic language … download Rafiq, you get a seven-day free trial
+          (0, 107.2, 111.5),    # within those seven days you will start actually understanding the Arabic language.  (the tangled "guarantee" takes out)
+          (0, 113.0, 118.5)],   # Guys, it's time for you to invest in yourself … in your religion.
+   fix={}),
 }
 V = VIDEOS[sys.argv[1]]; W = sys.argv[2]; CMD = sys.argv[3]
 os.makedirs(W, exist_ok=True); os.chdir(W)
@@ -56,7 +76,9 @@ if CMD == "cut":
         if not os.path.exists(f"c{i}.wav"): sh("ffmpeg", "-v", "error", "-y", "-i", f"c{i}.mp4", "-vn", "-ac", "1", "-ar", "16000", f"c{i}.wav")
     chunks = []
     for ci in range(len(V["clips"])):
-        spans = [(a, b) for k, a, b in V["spans"] if k == ci]
+        spans = [(sp[1], sp[2]) for sp in V["spans"] if sp[0] == ci]
+        hard = [sp[2] for sp in V["spans"] if sp[0] == ci and len(sp) > 3]   # "hard": the take ends exactly here (a slip runs on from the
+                                                                              # last good word with no silence, so the audio can't split them)
         x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f"c{ci}.wav", "-f", "s16le", "-"], capture_output=True).stdout, np.int16) / 32768
         e = 20 * np.log10(np.sqrt(np.convolve(x ** 2, np.ones(160) / 160, "same"))[::160] + 1e-9)
         runs, cur = [], None
@@ -78,7 +100,10 @@ if CMD == "cut":
         for g in groups:
             s0, s1 = runs[g[0]][0], runs[g[-1]][1]
             pre = runs[g[0] - 1][1] if g[0] else 0.0; nxt = runs[g[-1] + 1][0] if g[-1] + 1 < len(runs) else s1 + 1
-            chunks.append((ci, round(max(0, s0 - min(0.08, (s0 - pre) / 2)), 3), round(s1 + min(0.20, (nxt - s1) / 2), 3)))
+            c0, c1 = round(max(0, s0 - min(0.08, (s0 - pre) / 2)), 3), round(s1 + min(0.20, (nxt - s1) / 2), 3)
+            for h in hard:
+                if c0 < h < c1: c1 = h
+            chunks.append((ci, c0, c1))
     json.dump(chunks, open("chunks.json", "w"))
     print(len(chunks), "pieces,", round(sum(b - a for _, a, b in chunks), 1), "s")
     # one piece at a time (ten 4K chains in one filter graph ran out of memory), each frame-accurate, then joined; the clean-up runs on
@@ -104,9 +129,12 @@ AR = lambda s: f'<div class="aa">{s}</div>'
 EN = lambda s: f'<div class="ee">{s}</div>'
 REF = lambda s: f'<small>{s}</small>'
 Y122 = AR("إِنَّا أَنزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ") + EN("“Indeed, We have sent it down as an Arabic Qurʾān so that you may understand.”") + REF("Yūsuf 12:2")
+FIXR = {"rafiharabic": "rafiq-arabic", "rafihirabic": "rafiq-arabic", "rafih": "Rafiq", "rafih,": "Rafiq,", "rafeegh": "Rafiq", "khutba": "khuṭbah", "khutba.": "khuṭbah.",
+   "khatib": "khaṭīb", "khushoo,": "khushūʿ,", "sahaba": "ṣaḥābah", "taraweeh": "tarāwīḥ", "lord": "Lord", "quran": "Qurʾān", "quran,": "Qurʾān,", "quran.": "Qurʾān."}
 PAGE = {
  "r1": dict(
-   title=("RAMADAN IS…", 0.0, 1.6),
+   title=None,
+   hook=("RAMADAN IS LESS THAN<br><b>100 DAYS</b> AWAY", 0.0, 3.2),     # owner: "a lot more emphasis… yellow and more bubbly… a warning… pulsate"
    cards=[("six", 1, 6.5, EN("“They would ask Allah for six months to let them reach Ramaḍān, then for six months to accept it from them.”")
                         + REF("Muʿallā ibn al-Faḍl, on the salaf · Ibn Rajab, Laṭāʾif al-Maʿārif")),
           ("arabic", 1, 6.0, Y122),
@@ -127,6 +155,32 @@ PAGE = {
           ("click", 1, 6.0, '<div class="pillc">link in bio · Rafiq · free week ✅</div>')],
    gold={"ramadan", "corner.", "two", "months", "habit", "quran", "translation", "arabic", "once", "life.", "key", "salah,", "quran,", "everything.", "allah", "rafiq"},
    fix={"nafal": "nafl", "qutba,": "khuṭbah,", "rafiq's": "Rafiq,", "seven": "7-day", "day": "", "quran": "Qurʾān", "quran,": "Qurʾān,"}),
+ "r3": dict(
+   title=None,
+   cards=[("100", 1, 3.5, '<div class="pillc">less than 100 days to Ramaḍān</div>'),
+          ("six", 1, 6.5, EN("“They would ask Allah for six months to let them reach Ramaḍān, then for six months to accept it from them.”")
+                        + REF("Muʿallā ibn al-Faḍl, on the salaf · Ibn Rajab, Laṭāʾif al-Maʿārif")),
+          ("khushoo", 1, 6.0, AR("قَدْ أَفْلَحَ الْمُؤْمِنُونَ ۝ الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ") + EN("“Successful indeed are the believers: those who are humble in their prayer.”") + REF("al-Muʾminūn 23:1–2")),
+          ("conversation", 1, 6.5, EN("“I have divided the prayer between Myself and My servant… When he says ‘All praise is for Allah, Lord of the worlds’, Allah says: ‘My servant has praised Me.’”")
+                        + REF("Ṣaḥīḥ Muslim 395 · a ḥadīth qudsī")),
+          ("map", 1, 4.5, '<div class="pillc">🗺️ your salah map: every word you’ve learnt</div>'),
+          ("sign", 2, 5.0, '<div class="pillc">rafiq-arabic.com · link in bio</div>')],
+   gold={"ramadan", "chest", "prepare", "advance", "six", "months", "time", "khushoo,", "arabic", "everything", "conversation", "lord", "allah", "connected", "map"},
+   fix=FIXR),
+ "taunt": dict(
+   title=None,
+   cards=[("arabic", 1, 6.0, Y122),
+          ("click", 1, 5.0, '<div class="pillc">link in bio · Rafiq · free week ✅</div>')],
+   gold={"muslim?", "pray,", "quran,", "jummah", "understand", "salah.", "reading.", "muslim.", "arabic", "waiting"},
+   fix=FIXR),
+ "life": dict(
+   title=None,
+   cards=[("quran", 1, 5.5, Y122),
+          ("reward", 1, 6.0, EN("“Whoever takes a path to seek knowledge, Allah will make easy for him a path to Paradise.”") + REF("Ṣaḥīḥ Muslim 2699")),
+          ("once,", 1, 4.0, '<div class="pillc">learn it once · use it for life</div>'),
+          ("click", 1, 5.0, '<div class="pillc">link in bio · Rafiq · free week ✅</div>')],
+   gold={"harder", "arabic", "fact", "barrier,", "opportunity", "reward", "advantage", "once,", "life,", "taraweeh", "understand", "closer", "deen.", "invest", "religion."},
+   fix=FIXR),
 }
 
 if CMD == "page":
@@ -142,7 +196,7 @@ if CMD == "page":
     # a keyframe every second for the renderer (it seeks the footage frame by frame: sparse keyframes freeze it)
     sh("ffmpeg", "-v", "error", "-y", "-i", "cut.mp4", "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-r", "30", "-g", "30", "-keyint_min", "30",
        "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", os.path.join(a, "cut.mp4"))
-    for f in ("cinzel-latin-700-normal.woff2", "anton-latin-400-normal.woff2"): shutil.copy(os.path.join(ROOT, "brag-quiz/fonts", f), a)
+    for f in ("cinzel-latin-700-normal.woff2", "anton-latin-400-normal.woff2", "fredoka-latin-700-normal.woff2"): shutil.copy(os.path.join(ROOT, "brag-quiz/fonts", f), a)
     shutil.copy(os.path.join(V6, "fonts", "karla-latin-700-normal.woff2"), a)
     shutil.copy(os.path.join(ROOT, "brag-quiz/reels/umrah-vlog/fonts/NotoNaskhArabic-Bold.ttf"), a)
     shutil.copy(os.path.join(V6, "lib/gsap.min.js"), a)
@@ -165,6 +219,14 @@ if CMD == "page":
         html += f'<div class="ttl" id="ttl">{txt}</div>'
         T(f'tl.fromTo("#ttl", {{opacity:0, y:30}}, {{opacity:1, y:0, duration:0.4, ease:"power3.out"}}, {t0:.2f});')
         T(f'tl.to("#ttl", {{opacity:0, y:-30, duration:0.35, ease:"power2.in"}}, {t1:.2f});')
+    if P.get("hook"):
+        txt, t0, t1 = P["hook"]
+        html += f'<div id="hook"><div class="warn">⚠️</div><div class="hk">{txt}</div></div>'
+        T(f'tl.fromTo("#hook", {{opacity:0, scale:0.5}}, {{opacity:1, scale:1, duration:0.5, ease:"back.out(2)"}}, {t0:.2f});')
+        T(f'tl.fromTo("#hook", {{scale:1}}, {{scale:1.07, duration:0.32, yoyo:true, repeat:{max(1, int((t1 - t0 - 0.6) / 0.32) // 2 * 2 - 1)}, ease:"sine.inOut", immediateRender:false}}, {t0 + 0.5:.2f});')
+        T(f'tl.fromTo("#hook .warn", {{rotation:-10}}, {{rotation:10, duration:0.16, yoyo:true, repeat:{int((t1 - t0) / 0.16) // 2 * 2 - 1}, ease:"sine.inOut"}}, {t0 + 0.3:.2f});')
+        T(f'tl.to("#hook", {{opacity:0, scale:0.85, duration:0.35, ease:"power2.in"}}, {t1:.2f});')
+        snd("tick-lo.wav", t0 + 0.05, 0.5)
     if P.get("bubbles"):
         (k0, o0), *ticks = P["bubbles"]; tb = at(k0, o0)
         html += '<div id="bub">' + "".join(f'<div class="bb" id="bb{i}"><span class="n">{i + 1}</span><span class="tk">✓</span><em>{l}</em></div>'
@@ -185,6 +247,8 @@ if CMD == "page":
     for i, (w, s, e) in enumerate(ws):
         lw = w.lower(); w = fix.get(lw, w)
         if not w: continue
+        if chunk and re.match(r"^[.%-]", w):                    # ".com", "%", "-day": part of the word before
+            chunk[-1] = (chunk[-1][0] + w, chunk[-1][1], chunk[-1][2]); continue
         chunk.append((w, s, lw in P["gold"] or re.sub(r"[^a-z0-9]", "", lw) in P["gold"]))
         nxt = ws[i + 1][1] if i + 1 < len(ws) else e + 0.6
         if w[-1] in ",.?!" or len(chunk) >= 4 or nxt - e > 0.5 or i + 1 == len(ws):
@@ -199,6 +263,11 @@ if CMD == "page":
 @font-face {{ font-family:"AN"; src:url("assets/anton-latin-400-normal.woff2"); }}
 @font-face {{ font-family:"AM"; src:url("assets/NotoNaskhArabic-Bold.ttf"); }}
 @font-face {{ font-family:"KA"; src:url("assets/karla-latin-700-normal.woff2"); }}
+@font-face {{ font-family:"FR"; src:url("assets/fredoka-latin-700-normal.woff2"); }}
+#hook {{ position:absolute; left:50px; right:50px; top:150px; text-align:center; opacity:0; transform-origin:50% 50%; }}
+#hook .warn {{ font-size:110px; line-height:1; margin-bottom:6px; }}
+#hook .hk {{ font-family:FR; font-size:86px; line-height:1.05; color:#FFD23F; text-transform:uppercase; -webkit-text-stroke:3px #3a2a00;
+  text-shadow:0 7px 0 #b8860b, 0 14px 30px rgba(0,0,0,.45); }} #hook .hk b {{ font-size:140px; color:#FFE45C; }}
 * {{ margin:0; box-sizing:border-box; }} html, body {{ width:1080px; height:1920px; overflow:hidden; background:#000; }}
 #root {{ position:relative; width:1080px; height:1920px; overflow:hidden; }}
 #bg {{ position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }}
@@ -239,3 +308,17 @@ if CMD == "finish":                                     # two-pass loudnorm to -
        "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", V["id"] + ".mp4")
     r = subprocess.run(["ffmpeg", "-i", V["id"] + ".mp4", "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
     print(V["id"], round(dur(V["id"] + ".mp4"), 1), "s;", " ".join(re.findall(r"(I:\s+-?[\d.]+ LUFS|Peak:\s+-?[\d.]+ dBFS)", r[r.rindex("Summary"):])))
+
+if CMD == "check":
+    from faster_whisper import WhisperModel
+    m = WhisperModel("medium.en", device="cpu", compute_type="int8")
+    chunks = json.load(open("chunks.json")); t = 0.0
+    for i, (c, a, b) in enumerate(chunks[:-1]):
+        t += b - a
+        sh("ffmpeg", "-v", "error", "-y", "-ss", f"{max(0, t - 1.8):.2f}", "-t", "3.6", "-i", "cut.wav", "join.wav")
+        txt = " ".join(w.word.strip() for s in m.transcribe("join.wav", word_timestamps=True, initial_prompt="Um, uh, and, and the, I, I")[0] for w in s.words)
+        print(f"join {i + 1:2d} at {t:6.2f}: …{txt}…")
+    ws = [re.sub(r"[^a-z0-9']", "", w.lower()) for w, s, e in json.load(open("cutwords.json"))]
+    for n in (4, 3, 2):
+        for i in range(len(ws) - 2 * n + 1):
+            if ws[i:i + n] == ws[i + n:i + 2 * n] and ws[i]: print("REPEAT:", " ".join(ws[i:i + 2 * n]))
