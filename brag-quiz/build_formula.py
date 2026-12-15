@@ -2202,7 +2202,7 @@ def rule_quiz(vid, V, F, sub, rules, R, ask, words={}):
             t = hit + d + 0.5
         r = clip(c, V + "rule.mp3", t); c.inn("#tru", t + 0.3); c.inn("#trw", t + r * 0.55)
         t += r + 0.6; c.out_("#tch", t); return t + 0.4
-    change(vid, "QUIZ · ARABIC VERBS" if vid != "g11-two" else "QUIZ · ARABIC NOUNS", R, ask,
+    change(vid, "QUIZ · ARABIC NOUNS" if vid in ("g11-two", "g13-the", "g15-people") else "QUIZ · ARABIC VERBS", R, ask,
            hook=("MOST people learn Arabic for years before they notice this trick!".split(), {0: "loud", 5: "red", 10: "circle"},   # g6's hook, copied exactly
                  "brag-quiz/voice/g4-hook3/g4-v3a.mp3"),                                                                  # (owner, 7 Nov)
            vo={"q": [(V + "q1a.mp3", V + "q1b.mp3"), (V + "q2a.mp3", V + "q2b.mp3")], "end": "brag-quiz/voice/g4-vo/end2.mp3"},
@@ -2257,6 +2257,43 @@ def g12():                                                      # 17 Nov 2026 (#
          ("يَنامُ", "he sleeps", "he will sleep", ["سَيَنامُ", "نامَ", "سَتَنامُ"], 0, 'add <bdi lang="ar"><em>سَـ</em></bdi> = will')],
         "How many did you get? 0, 1 or 2? Comment below 👇 and send this to your Arabic study buddy",
         words={"أَفْهَمُ": V + "afhamu.mp3", "سَأَفْهَمُ": V + "saafhamu.mp3", "سَيَفْهَمُ": V + "sayafhamu.mp3", "سَنَلْعَبُ": V + "sanalabu.mp3"})
+
+W15 = "brag-quiz/voice/dec15/"
+ASK15 = "How many did you get? 0, 1 or 2? Comment below 👇 and send this to your Arabic study buddy"
+def g13():                                                      # 15 Dec 2026 (owner: "like the he eats she eats… other concepts"; TypeSafe's pick): 'the', الـ
+    V = W15 + "g13-"
+    rule_quiz("g13-the", V,
+        [("كِتاب", 'كِتاب', "a book", "", V + "t1"), ("الْكِتابُ", '<em>الْ</em>كِتابُ', "the book", "", V + "t2"),
+         ("الشَّمْسُ", '<em>ال</em>شَّمْسُ', "the sun", "ash-shams: the ل is silent", V + "t3")],
+        "before a letter like <bdi lang=\"ar\" dir=\"rtl\">ش</bdi> or <bdi lang=\"ar\" dir=\"rtl\">ر</bdi>, you don't say the <bdi lang=\"ar\" dir=\"rtl\">ل</bdi>",
+        ('the = <span class="ar" lang="ar"><em>الْـ</em></span>', 'before <span class="ar" lang="ar">ش ر ن</span>, no <span class="ar" lang="ar">ل</span>'),
+        [("بَيْت", "a house", "the house", ["بَيْتِي", "الْبَيْتُ", "بُيُوت"], 1, 'add <bdi lang="ar"><em>الْـ</em></bdi> = the'),
+         ("رَجُل", "a man", "the man", ["الرَّجُلُ", "رِجال", "رَجُلانِ"], 0, '<bdi lang="ar"><em>ال</em>رَّجُلُ</bdi>: ar-rajul')],
+        ASK15)
+
+def g14():                                                      # 15 Dec 2026: the past 'we', ـنا (every word is the app's own recording)
+    V = W15 + "g14-"
+    rule_quiz("g14-past-we", V,
+        [("كَتَبَ", 'كَتَبَ', "he wrote", "", V + "t1"), ("كَتَبْتُ", 'كَتَبْ<em>تُ</em>', "I wrote", "", V + "t2"),
+         ("كَتَبْنا", 'كَتَبْ<em>نا</em>', "we wrote", "", V + "t3")],
+        "the same <bdi lang=\"ar\" dir=\"rtl\">ـنا</bdi> as <bdi lang=\"ar\" dir=\"rtl\">رَبَّنا</bdi>, our Lord",
+        ('I = <span class="ar" lang="ar"><em>ـتُ</em></span>', 'we = <span class="ar" lang="ar"><em>ـنا</em></span>'),
+        [("ذَهَبَ", "he went", "we went", ["ذَهَبْتُ", "ذَهَبْنا", "ذَهَبُوا"], 1, 'add <bdi lang="ar"><em>ـنا</em></bdi> = we'),
+         ("سَمِعَ", "he heard", "we heard", ["سَمِعْنا", "سَمِعَتْ", "سَمِعْتُ"], 0, '<bdi lang="ar">سَمِعْ<em>نا</em> وَأَطَعْ<em>نا</em></bdi> (2:285)')],
+        ASK15)
+
+def g15():                                                      # 15 Dec 2026: plurals of people, ـونَ
+    V = W15 + "g15-"
+    rule_quiz("g15-people", V,
+        [("مُسْلِم", 'مُسْلِم', "a Muslim", "", V + "t1"), ("مُسْلِمُونَ", 'مُسْلِمُ<em>ونَ</em>', "Muslims", "", V + "t2"),
+         ("مُعَلِّمُونَ", 'مُعَلِّمُ<em>ونَ</em>', "teachers", "from مُعَلِّم", V + "t3")],
+        "a group of people: <bdi lang=\"ar\" dir=\"rtl\">ـونَ</bdi> on the end",
+        ('people = <span class="ar" lang="ar"><em>ـونَ</em></span>', 'Muslims, teachers, believers'),
+        [("مُهَنْدِس", "an engineer", "engineers", ["مُهَنْدِسُونَ", "مُهَنْدِسِي", "مُهَنْدِسَة"], 0, 'add <bdi lang="ar"><em>ـونَ</em></bdi>'),
+         ("مُؤْمِن", "a believer", "believers", ["مُؤْمِنانِ", "مُؤْمِنُونَ", "مُؤْمِنَة"], 1, '<bdi lang="ar">قَدْ أَفْلَحَ الْمُؤْمِنُونَ</bdi> (23:1)')],
+        ASK15,
+        words={"مُسْلِمُونَ": V + "muslimuna.mp3", "مُعَلِّمُونَ": V + "muallimuna.mp3", "مُهَنْدِسُونَ": V + "muhandisuna.mp3",
+               "مُؤْمِن": V + "mumin.mp3", "مُؤْمِنُونَ": V + "muminuna.mp3"})
 
 def l4():
     """The difficulty ladder #4, the weekly quiz (#355): five words from the salah, each harder: صَلاة prayer 90% → سُبْحانَ glory be to 70%
@@ -2333,7 +2370,7 @@ ALL = {"f1-sujood": f1, "f2-root": f2, "f3-she-eats": f3, "j1-jumuah": j1, "a1-a
        "w5-rabbana": w5, "w6-salam": w6, "w7-tahiyyat": w7, "g1-plural": g1, "g2-female": g2, "g3-past": g3, "r2-muhammad": r2,
        "r3-akbar": r3, "r4-insha": r4, "g4-past-i": g4, "g5-endings": g5, "g6-i-she": g6, "g7-we": g7, "g8-you": g8, "w8-subhana-azim": w8,
        "v1-go-quiz": v1q, "v2-write-quiz": v2q, "i4-she-quiz": i4q, "n1-jannah": n1, "m1-mashallah": m1, "m2-barik": m2, "l1-ladder": l1, "l3-quran": l3,
-       "n2-rahma": n2, "d1-din": d1, "f4-family": f4, "n3-ilm": n3, "n4-jannah": n4, "l2-jumuah": l2, "n5-salah": n5, "h1-algebra": h1, "h2-coffee": h2, "h3-lisan": h3, "h4-khutbah": h4, "u1-umrah": u1, "g9-past-you": g9, "g10-they": g10, "g11-two": g11, "g12-will": g12, "l4-salah": l4, "u2-masjid": u2}
+       "n2-rahma": n2, "d1-din": d1, "f4-family": f4, "n3-ilm": n3, "n4-jannah": n4, "l2-jumuah": l2, "n5-salah": n5, "h1-algebra": h1, "h2-coffee": h2, "h3-lisan": h3, "h4-khutbah": h4, "u1-umrah": u1, "g9-past-you": g9, "g10-they": g10, "g11-two": g11, "g12-will": g12, "g13-the": g13, "g14-past-we": g14, "g15-people": g15, "l4-salah": l4, "u2-masjid": u2}
 if __name__ == "__main__":
     ids = [a for a in sys.argv[1:] if not a.startswith("--")]
     T.LUFS.update({v: -16.0 for v in ALL})

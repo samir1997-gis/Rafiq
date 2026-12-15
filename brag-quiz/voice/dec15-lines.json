@@ -1,0 +1,234 @@
+[
+ {
+  "file": "g13-t1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "This means 'a book'..."
+ },
+ {
+  "file": "g13-t2",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "Put 'al' on the front, and it's 'THE book'..."
+ },
+ {
+  "file": "g13-t3",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "But listen to 'the sun': ash-shams. Before letters like sh, the L disappears and the sh doubles..."
+ },
+ {
+  "file": "g13-rule",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "That's the trick. 'Al' on the front means 'the'. Before letters like sh and r, you don't say the L. Now it's your turn."
+ },
+ {
+  "file": "g13-q1a",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "If this means 'a house'..."
+ },
+ {
+  "file": "g13-q1b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "what's 'the house'?"
+ },
+ {
+  "file": "g13-q2a",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "And if this means 'a man'..."
+ },
+ {
+  "file": "g13-q2b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "what's 'the man'?"
+ },
+ {
+  "file": "g14-t1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "This means 'he wrote'..."
+ },
+ {
+  "file": "g14-t2",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "Add 'tu' to the end, and it's 'I wrote'..."
+ },
+ {
+  "file": "g14-t3",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "Add 'naa' instead, and it's 'WE wrote'..."
+ },
+ {
+  "file": "g14-rule",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "That's the trick. 'Naa' on the end means 'we'. The same 'naa' as in 'Rabbanaa', our Lord. Now it's your turn."
+ },
+ {
+  "file": "g14-q1a",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "If this means 'he went'..."
+ },
+ {
+  "file": "g14-q1b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "what's 'we went'?"
+ },
+ {
+  "file": "g14-q2a",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "And if this means 'he heard'..."
+ },
+ {
+  "file": "g14-q2b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "what's 'we heard'?"
+ },
+ {
+  "file": "g15-t1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "This means 'a Muslim'..."
+ },
+ {
+  "file": "g15-t2",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "Add 'oona' to the end, and it's 'Muslims'..."
+ },
+ {
+  "file": "g15-t3",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "The same ending for other people: 'teachers'..."
+ },
+ {
+  "file": "g15-rule",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "That's the trick. 'Oona' on the end means a group of people. Now it's your turn."
+ },
+ {
+  "file": "g15-q1a",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "If this means 'an engineer'..."
+ },
+ {
+  "file": "g15-q1b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "what's 'engineers'?"
+ },
+ {
+  "file": "g15-q2a",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "And if this means 'a believer'..."
+ },
+ {
+  "file": "g15-q2b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "what's 'believers'?"
+ },
+ {
+  "file": "g15-muslimuna",
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "stability": 0.6,
+  "style": 0.1,
+  "speed": 0.9,
+  "text": "مُسْلِمُونَ"
+ },
+ {
+  "file": "g15-muallimuna",
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "stability": 0.6,
+  "style": 0.1,
+  "speed": 0.9,
+  "text": "مُعَلِّمُونَ"
+ },
+ {
+  "file": "g15-muhandisuna",
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "stability": 0.6,
+  "style": 0.1,
+  "speed": 0.9,
+  "text": "مُهَنْدِسُونَ"
+ },
+ {
+  "file": "g15-mumin",
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "stability": 0.6,
+  "style": 0.1,
+  "speed": 0.9,
+  "text": "مُؤْمِنْ"
+ },
+ {
+  "file": "g15-muminuna",
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "stability": 0.6,
+  "style": 0.1,
+  "speed": 0.9,
+  "text": "مُؤْمِنُونَ"
+ }
+]
