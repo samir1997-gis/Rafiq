@@ -46,7 +46,7 @@ def w10():
               ".w9row .en { font-weight:700; font-size:42px; color:var(--ink); max-width:440px; text-align:left; line-height:1.15; }"
               ".w9row .ar { font-family:var(--ar); font-weight:700; font-size:84px; line-height:1.5; direction:rtl; }"
               ".w9row .ar span { display:inline-block; }"
-              ".hq { position:absolute; left:80px; right:80px; top:1180px; padding:30px 40px; text-align:center; background:var(--card); border-radius:30px; "
+              ".hq { position:absolute; left:80px; right:80px; top:1330px; padding:30px 40px; text-align:center; background:var(--card); border-radius:30px; "
               "border:4px solid #E9B949; box-shadow:0 18px 40px -18px rgba(23,38,43,.4); font-size:44px; line-height:1.3; color:var(--ink); }"
               ".hq small { display:block; margin-top:10px; font-size:32px; color:var(--ink-soft); }"
               ".w9q { position:absolute; left:0; right:0; text-align:center; font-family:var(--ar); font-weight:700; font-size:220px; line-height:1.3; color:var(--ink); }"
@@ -69,7 +69,7 @@ def w10():
                    + " ".join(f'<span id="wr{k}a{j}">{w}</span>' for j, w in enumerate(ws)) + '</div></div>'
                    for k, (ws, _, en) in enumerate(ROWS))
     body.append(f'<div class="sec" id="wb"><div class="q2" style="top:300px">WORD BY WORD</div><div class="w9rows">{rows}</div>'
-                '<div class="hq" id="hq">“…it reaches <b>every righteous servant of Allah</b> in the heavens and the earth.”<small>The Prophet ﷺ · al-Bukhārī 831</small></div></div>')
+                '<div class="hq" id="hq">“…it reaches <b>every righteous servant of Allah</b> in the heavens and the earth.”<small>The Prophet, peace be upon him · al-Bukhārī 831</small></div></div>')
     c.css += ".hq small { font-family:var(--la), var(--ar); }"
     whip_in(c, "wb", t); t += 0.25
     for k, (ws, m, en) in enumerate(ROWS):
@@ -146,14 +146,14 @@ def l6():
     device, as on l5. The final boss الصّالِحِينَ is from the tashahhud (said in every salah)."""
     A = lambda w, sz=170: f'<span class="ar" lang="ar" style="font-size:{sz}px">{w}</span>'
     BF.ladder("l6-read", [
-        (90, "Easy one first. Can you read it?", A("باب"), "<b>bāb</b> · a door", "باب", "ans", ""),
-        (70, "Next one. What does it say?", A("قَلَم"), "<b>qalam</b> · a pen", "قَلَم", "ans", ""),
-        (45, "A bit longer. Read it out loud:", A("مَسْجِد"), "<b>masjid</b> · a mosque", "مَسْجِد", "ans", ""),
-        (20, "Harder. Can you read this one?", A("مَدْرَسَة"), "<b>madrasah</b> · a school", "مَدْرَسَة", "ans", "Got this far? Comment below 👇"),
-        (3, "The final boss 😈 You say it in every salah:", A("الصّالِحِينَ", 140), "<b>aṣ-ṣāliḥīn</b> · the righteous", "الصّالِحِينَ", "ans", ""),
+        (90, "Easy one first. Can you read it?", A("باب"), "<b>bāb · door</b>", "باب", "ans", ""),
+        (70, "Next one. What does it say?", A("قَلَم"), "<b>qalam · pen</b>", "قَلَم", "ans", ""),
+        (45, "A bit longer. Read it out loud:", A("مَسْجِد"), "<b>masjid · mosque</b>", "مَسْجِد", "ans", ""),
+        (20, "Harder. Can you read this one?", A("مَدْرَسَة"), "<b>madrasah · school</b>", "مَدْرَسَة", "ans", "Got this far? Comment below 👇"),
+        (3, "The final boss 😈 You say it in every salah:", A("الصّالِحِينَ", 140), "<b>aṣ-ṣāliḥīn · the righteous</b>", "الصّالِحِينَ", "ans", ""),
     ], "How far did you get? Comment your level 👇 and send this to someone learning to read Arabic",
         kicker="QUIZ · READ ARABIC",
-        hook=("FIVE Arabic words. The last one stops most beginners. How far can you read?".split(), {0: "loud", 5: "red", 11: "circle"}, V + "l6-h1.mp3"),
+        hook=("FIVE Arabic words. The last one stops most beginners. How far can you read?".split(), {0: "loud", 4: "red", 8: "circle"}, V + "l6-h1.mp3"),
         vo=[V + f"l6-q{k}.mp3" for k in range(1, 6)], end=V + "l6-end.mp3",
         bg=letters_bg(["باب", "قَلَم", "مَسْجِد", "ب", "ق", "م", "س", "ج", "د", "ر", "ص", "ح"], "WORDS", 5, red=("مَسْجِد",)))
 
