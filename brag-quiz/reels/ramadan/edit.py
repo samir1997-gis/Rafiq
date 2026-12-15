@@ -24,11 +24,12 @@ VIDEOS = {
    spans=[(0, 0.0, 12.65),      # (Ramadan is) less than 100 days away … making a difference in your life
           (0, 22.2, 33.0),      # but here's the thing, change doesn't happen overnight … six months in advance  (his 4th take; "now if you" trails off)
           (1, 0.9, 5.6),        # So if you want to have the best Ramadan … start preparing now.
-          (1, 24.0, 27.17, "hard"),   # And the best thing you can do that will have a significant impact  (4th take; his "not only on your—" runs on from "impact")
+          (1, 24.5, 27.17, "hard"),   # the best thing you can do that will have a significant impact  (4th take, from "the": his drawn-out "And…" made a 0.6 s pause; "not only on your—" runs on from "impact")
           (1, 28.5, 34.9),      # not only on your Ramadan but your entire life is learning the Arabic language. You only need to learn Arabic once.  (he restarts "not only on…" at 28.6)
           (1, 37.1, 39.2),      # And you carry it for the rest of your life.
           (1, 43.0, 76.0)],     # Now if learning the whole Arabic language is a big task … comment Ramadan down below and I will help you get started.  (2nd take)
-   fix={"rafeegh": "Rafiq", "sahabah": "ṣaḥābah", "salah": "salah", "salah.": "salah.", "surahs.": "sūrahs."}),
+   fix={"rafeegh": "Rafiq", "sahabah": "ṣaḥābah", "salah": "salah", "salah.": "salah.", "surahs.": "sūrahs."},
+   snap=[(0, 0.0, 40.0), (1, 0.0, 28.55)]),     # the first 30 s of the cut made snappy (owner: "everything after 30 seconds is fine")
  "r2": dict(id="ramadan-2", clips=["1tCZDFZVE2nnApk88KnK0Gx8OF_4vTdY7", "18Zn5sgYFOhoUrLSW8ov4HO6U3p3T27Wb"],   # DJI 0149, 0150
    spans=[(0, 6.2, 8.8),        # Ramadan is around the corner  (his 3rd take)
           (1, 0.0, 15.2),       # You've got about two months … Ramadan's already over.
@@ -103,6 +104,20 @@ if CMD == "cut":
             c0, c1 = round(max(0, s0 - min(0.08, (s0 - pre) / 2)), 3), round(s1 + min(0.20, (nxt - s1) / 2), 3)
             for h in hard:
                 if c0 < h < c1: c1 = h
+            # snappy (owner on Ramadan 1, 15 Dec: "a few pauses… cut it down, make it a bit more snappy… flowy"): inside V["snap"], a
+            # breath splits a pause into short gaps the rule above keeps; there anything under -36 dB (breath, room) for 0.18 s+ comes
+            # out, leaving 0.08 s after the word and 0.04 s before the next (a word's soft ending stays: it's over -36 for its first 0.08 s)
+            sn = [(a, b) for k, a, b in V.get("snap", []) if k == ci and a <= c0 < b]
+            if sn:
+                hi = np.where(e[int(c0 * 100):int(c1 * 100)] >= -36)[0]         # the piece's own edges: 0.04 s before its first word, 0.08 s after its last
+                if len(hi): c0, c1 = round(c0 + max(0, hi[0] / 100 - 0.04), 3), round(min(c1, c0 + hi[-1] / 100 + 0.08), 3)
+                lo = np.append(e[int(c0 * 100):int(c1 * 100)] < -36, False); k0 = None; cuts = []
+                for k, v in enumerate(lo):
+                    if v and k0 is None: k0 = k
+                    if not v and k0 is not None:
+                        if k - k0 >= 18 and k0 > 0 and k < len(lo) - 1: cuts.append((c0 + k0 / 100 + 0.08, c0 + k / 100 - 0.04))
+                        k0 = None
+                for a, b in cuts: chunks.append((ci, c0, round(a, 3))); c0 = round(b, 3)
             chunks.append((ci, c0, c1))
     json.dump(chunks, open("chunks.json", "w"))
     print(len(chunks), "pieces,", round(sum(b - a for _, a, b in chunks), 1), "s")
@@ -208,8 +223,10 @@ if CMD == "page":
     js = []; T = js.append
     # cards: in from below with a soft whoosh, out downwards with another (the owner: "when it comes in, and when it goes out, swoosh")
     html = ""; busy = []
+    P["cards"] = sorted(P["cards"], key=lambda c: at(c[0], c[1]))          # in the order they're said (the next-card rule below needs it)
     for i, (key, occ, d, inner) in enumerate(P["cards"]):
         t0 = at(key, occ) - 0.2; t1 = min(t0 + d, END - 0.2)
+        if i + 1 < len(P["cards"]): t1 = min(t1, at(*P["cards"][i + 1][:2]) - 0.2 - 0.45)   # gone before the next one comes in (Taunt: two stacked)
         html += f'<div class="card" id="cd{i}">{inner}</div>'
         T(f'tl.fromTo("#cd{i}", {{opacity:0, y:90, scale:0.96}}, {{opacity:1, y:0, scale:1, duration:0.55, ease:"power3.out"}}, {t0:.2f});'); snd("whoosh.wav", t0 - 0.05, 0.22)
         T(f'tl.to("#cd{i}", {{opacity:0, y:90, duration:0.4, ease:"power2.in"}}, {t1:.2f});'); snd("whoosh.wav", t1 - 0.05, 0.16)
@@ -304,7 +321,7 @@ if CMD == "finish":                                     # two-pass loudnorm to -
     J = subprocess.run(["ffmpeg", "-i", "raw.mp4", "-af", "loudnorm=I=-14:TP=-1:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
     m = json.loads(J[J.rindex("{"):J.rindex("}") + 1])
     sh("ffmpeg", "-v", "error", "-y", "-i", "raw.mp4", "-c:v", "copy", "-af",
-       f"loudnorm=I=-14:TP=-1:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,aresample=48000",
+       f"loudnorm=I=-14:TP=-1:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,alimiter=limit=0.84:level=false,aresample=48000",   # never over -1.5 dB (Arabic is for life peaked at +0.2)
        "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", V["id"] + ".mp4")
     r = subprocess.run(["ffmpeg", "-i", V["id"] + ".mp4", "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
     print(V["id"], round(dur(V["id"] + ".mp4"), 1), "s;", " ".join(re.findall(r"(I:\s+-?[\d.]+ LUFS|Peak:\s+-?[\d.]+ dBFS)", r[r.rindex("Summary"):])))
