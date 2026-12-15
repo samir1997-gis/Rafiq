@@ -47,7 +47,8 @@ def build():
     if os.path.exists(out): shutil.rmtree(out)
     os.makedirs(a)
     for f in ("karla-latin-700-normal.woff2",): shutil.copy(os.path.join(V6, "fonts", f), a)
-    for f in ("cinzel-latin-700-normal.woff2", "amiri-arabic-700-normal.woff2"): shutil.copy(os.path.join(ROOT, "brag-quiz/fonts", f), a)
+    for f in ("cinzel-latin-700-normal.woff2",): shutil.copy(os.path.join(ROOT, "brag-quiz/fonts", f), a)
+    shutil.copy(os.path.join(ROOT, "brag-quiz/reels/umrah-vlog/fonts/NotoNaskhArabic-Bold.ttf"), a)   # Amiri's web subset lifts the marks of مُؤَدِّب off the word
     shutil.copy(os.path.join(V6, "lib/gsap.min.js"), a)
     for f in ("shimmer.wav", "tick-lo.wav", "thump.wav", "whoosh.wav", "flip.wav", "impact.wav", "wind.wav"): shutil.copy(os.path.join(ROOT, "brag-quiz/sfx/soft", f), a)
     for f in ("click.wav", "swoosh.wav", "tap.wav"): shutil.copy(os.path.join(ROOT, "brag-quiz/sfx/ref", f), a)
@@ -146,6 +147,7 @@ def build():
     bo = L["b4"]
     T(f'tl.to("#op2", {{backgroundColor:"{GOLD}", scale:1.08, duration:0.3, ease:"back.out(1.4)"}}, {bo:.2f});')
     T(f'tl.to(["#op0", "#op1"], {{backgroundColor:"#f6dfa6", duration:0.3, ease:"power2.out"}}, {bo:.2f});')
+    T(f'tl.to("#aw", {{opacity:0, scale:0.7, duration:0.2, ease:"power2.in"}}, {bo - 0.12:.2f});')
     T(f'tl.fromTo("#both", {{opacity:0, scale:1.9}}, {{opacity:1, scale:1, duration:0.45, ease:"back.out(1.7)"}}, {bo:.2f});')
     T(f'tl.fromTo("#cam", {{x:-14}}, {{x:14, duration:0.05, yoyo:true, repeat:9, ease:"sine.inOut", immediateRender:false}}, {bo:.2f});')
     T(f'tl.set("#cam", {{x:0}}, {bo + 0.55:.2f});')
@@ -195,7 +197,7 @@ def build():
     sons = "".join(f'<g id="son{i}"><g transform="translate({x},1110) scale(0.6)"><path d="M-44 0 C -40 -80 -32 -126 0 -140 C 32 -126 40 -80 44 0 Z" fill="#2e170e"/><circle cx="0" cy="-160" r="26" fill="#2e170e"/></g></g>' for i, x in enumerate((430, 650)))
     css = f"""
 @font-face {{ font-family:"CZ"; src:url("assets/cinzel-latin-700-normal.woff2"); }}
-@font-face {{ font-family:"AM"; src:url("assets/amiri-arabic-700-normal.woff2"); }}
+@font-face {{ font-family:"AM"; src:url("assets/NotoNaskhArabic-Bold.ttf"); }}
 @font-face {{ font-family:"KA"; src:url("assets/karla-latin-700-normal.woff2"); }}
 * {{ margin:0; box-sizing:border-box; }} html, body {{ width:1080px; height:1920px; overflow:hidden; background:#000; }}
 #root {{ position:relative; width:1080px; height:1920px; overflow:hidden; background:linear-gradient(#1b1d3a 0%, #4a2f55 30%, #b4573a 55%, #f0a35e 68%, #f7c98b 74%); font-family:KA; color:{CREAM}; }}
@@ -242,11 +244,11 @@ svg.full {{ position:absolute; left:0; top:0; width:1080px; height:1920px; overf
 </div>
 <div class="sc" id="s2">
  <div class="t am" id="mw" style="top:200px;font-size:220px">مُؤَدِّب</div>
- <svg class="full" viewBox="0 0 1080 1920"><g id="jer" style="opacity:0"><g id="jerx"><g id="jery" transform="translate(540,1000)">
+ <svg class="full" viewBox="0 0 1080 1920"><g id="jer" style="opacity:0"><g id="jerx"><g transform="translate(540,1000)"><g id="jery">
   <path d="M60 -10 C 140 -10 220 -60 250 -130" fill="none" stroke="#5a341c" stroke-width="7" stroke-linecap="round"/><ellipse cx="250" cy="-134" rx="16" ry="10" fill="#2a120a"/>
   <ellipse cx="0" cy="-60" rx="80" ry="56" fill="#d8a06a"/><path d="M30 -20 C 70 0 80 10 60 20 L 20 20 Z" fill="#c08550"/>
   <circle cx="-74" cy="-104" r="40" fill="#d8a06a"/><ellipse cx="-70" cy="-170" rx="18" ry="46" fill="#d8a06a" transform="rotate(-12 -70 -170)"/>
-  <ellipse cx="-70" cy="-168" rx="9" ry="34" fill="#e9b79b" transform="rotate(-12 -70 -168)"/><path d="M-40 -20 L -50 14" stroke="#c08550" stroke-width="8" stroke-linecap="round"/></g></g></g></svg>
+  <ellipse cx="-70" cy="-168" rx="9" ry="34" fill="#e9b79b" transform="rotate(-12 -70 -168)"/><path d="M-40 -20 L -50 14" stroke="#c08550" stroke-width="8" stroke-linecap="round"/></g></g></g></g></svg>
  <div class="t" id="mlab" style="top:1060px"><span class="pill" style="font-size:44px">a desert mouse · the jerboa</span></div>
  <div class="t" id="pm" style="top:1210px"><span class="pill" style="font-size:52px">PAUL</span></div>
  <svg class="full" viewBox="0 0 1080 1920"><path id="pmarr" pathLength="1" d="M540 1300 L 540 1370 M 515 1345 L 540 1372 L 565 1345" fill="none" stroke="{GOLD}" stroke-width="8" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
