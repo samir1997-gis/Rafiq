@@ -106,16 +106,17 @@ if CMD == "cut":
                 if c0 < h < c1: c1 = h
             # snappy (owner on Ramadan 1, 15 Dec: "a few pauses… cut it down, make it a bit more snappy… flowy"): inside V["snap"], a
             # breath splits a pause into short gaps the rule above keeps; there anything under -36 dB (breath, room) for 0.18 s+ comes
-            # out, leaving 0.08 s after the word and 0.04 s before the next (a word's soft ending stays: it's over -36 for its first 0.08 s)
+            # out, leaving 0.08 s after the word and 0.04 s before the next (0.10 s kept after a word, 0.12 s before the next: soft starts and endings sit under -36)
             sn = [(a, b) for k, a, b in V.get("snap", []) if k == ci and a <= c0 < b]
             if sn:
                 hi = np.where(e[int(c0 * 100):int(c1 * 100)] >= -36)[0]         # the piece's own edges: 0.04 s before its first word, 0.08 s after its last
-                if len(hi): c0, c1 = round(c0 + max(0, hi[0] / 100 - 0.04), 3), round(min(c1, c0 + hi[-1] / 100 + 0.08), 3)
+                if len(hi): c0, c1 = round(c0 + max(0, hi[0] / 100 - 0.12), 3), round(min(c1, c0 + hi[-1] / 100 + 0.10), 3)   # 0.12 s lead-in:
+                                                                        # a soft start (the "pr" of preparing, "the") sits under -36 (0.04 clipped them)
                 lo = np.append(e[int(c0 * 100):int(c1 * 100)] < -36, False); k0 = None; cuts = []
                 for k, v in enumerate(lo):
                     if v and k0 is None: k0 = k
                     if not v and k0 is not None:
-                        if k - k0 >= 18 and k0 > 0 and k < len(lo) - 1: cuts.append((c0 + k0 / 100 + 0.08, c0 + k / 100 - 0.04))
+                        if k - k0 >= 24 and k0 > 0 and k < len(lo) - 1: cuts.append((c0 + k0 / 100 + 0.10, c0 + k / 100 - 0.12))
                         k0 = None
                 for a, b in cuts: chunks.append((ci, c0, round(a, 3))); c0 = round(b, 3)
             chunks.append((ci, c0, c1))
