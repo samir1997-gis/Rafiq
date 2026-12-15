@@ -1,0 +1,82 @@
+[
+{
+"file": "h1",
+"voice": "N2lVS1w4EtoT3dr4eOWO",
+"stability": 0.35,
+"style": 0.45,
+"speed": 1.08,
+"text": "Everyone calls Paul Muad'Dib... but in Arabic, it means something nobody expects."
+},
+{
+"file": "word",
+"voice": "Ywuz3KyW2N5pqKNpwcCL",
+"stability": 0.6,
+"style": 0.1,
+"speed": 0.9,
+"text": "مُؤَدِّب"
+},
+{
+"file": "b1",
+"voice": "N2lVS1w4EtoT3dr4eOWO",
+"stability": 0.35,
+"style": 0.45,
+"speed": 1.08,
+"text": "In Dune, the muad'dib is a little desert mouse... and Paul takes its name."
+},
+{
+"file": "b2",
+"voice": "N2lVS1w4EtoT3dr4eOWO",
+"stability": 0.35,
+"style": 0.45,
+"speed": 1.08,
+"text": "But in Arabic, a mu'addib is a teacher. The one who teaches you adab... how to carry yourself."
+},
+{
+"file": "b3",
+"voice": "N2lVS1w4EtoT3dr4eOWO",
+"stability": 0.35,
+"style": 0.45,
+"speed": 1.08,
+"text": "In Baghdad, the caliphs hired a mu'addib for their sons. Harun al-Rashid's princes were taught by the great scholar al-Kisa'i."
+},
+{
+"file": "b3b",
+"voice": "N2lVS1w4EtoT3dr4eOWO",
+"stability": 0.35,
+"style": 0.45,
+"speed": 1.08,
+"text": "And Frank Herbert knew. In the book, the Fremen call that mouse... the instructor of boys."
+},
+{
+"file": "t1",
+"voice": "N2lVS1w4EtoT3dr4eOWO",
+"stability": 0.35,
+"style": 0.45,
+"speed": 1.08,
+"text": "Your turn. Mu'addib comes from this word. Does it mean... manners, books, or both?"
+},
+{
+"file": "adab",
+"voice": "Ywuz3KyW2N5pqKNpwcCL",
+"stability": 0.6,
+"style": 0.1,
+"speed": 0.9,
+"text": "أَدَب"
+},
+{
+"file": "b4",
+"voice": "N2lVS1w4EtoT3dr4eOWO",
+"stability": 0.35,
+"style": 0.45,
+"speed": 1.08,
+"text": "BOTH! Adab is good manners... and it's literature too. Books were meant to teach you how to live."
+},
+{
+"file": "end",
+"voice": "N2lVS1w4EtoT3dr4eOWO",
+"stability": 0.35,
+"style": 0.45,
+"speed": 1.08,
+"text": "So which Dune word next... Usul, or Shai-Hulud? Tell me in the comments!"
+}
+]
