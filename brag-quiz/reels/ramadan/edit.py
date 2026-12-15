@@ -204,7 +204,9 @@ if CMD == "page":
     P = PAGE[sys.argv[1]]
     ws = json.load(open("cutwords.json")); END = round(dur("cut.mp4"), 2)
     def at(key, occ=1):
-        hits = [s for w, s, e in ws if re.sub(r"[^a-z0-9]", "", w.lower()) == key]
+        NUM = {"one": "1", "two": "2", "three": "3", "six": "6", "seven": "7", "ten": "10", "twenty": "20", "hundred": "100"}   # the transcriber
+        alt = {key, NUM.get(key, key), {v: k for k, v in NUM.items()}.get(key, key)}                                      # writes either
+        hits = [s for w, s, e in ws if re.sub(r"[^a-z0-9]", "", w.lower()) in alt]
         assert len(hits) >= occ, (key, occ, len(hits)); return hits[occ - 1]
     out = "v"; a = os.path.join(out, "assets")
     if os.path.exists(out): shutil.rmtree(out)
