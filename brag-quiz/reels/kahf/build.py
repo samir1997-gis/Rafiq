@@ -23,8 +23,12 @@ INK, CREAM, GOLD, TEAL, DEEP, RED = "#17262B", "#F6EBD3", "#F2C46B", "#2E7263", 
 dur = lambda f: float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]))
 mp3 = lambda n: os.path.join(VO, n + ".mp3")
 words = lambda n: json.load(open(os.path.join(VO, n + ".words.json")))
+# SHORT=1 (owner, 15 Dec: "a shorter video… don't cut out the key bits"): no 18:7 recitation (Callum still gives its meaning and the
+# verse shows), no رَشَدًا quiz, tighter gaps. The hook, both hadith, "scholars explain", the three doors, the dua of 18:10 and the ask stay.
+SHORT = os.environ.get("SHORT") == "1"
 ORDER = [("h1", 0.3), ("b1", 0.45), ("b2", 0.5), ("d1", 0.6), ("d2", 0.5), ("r7", 0.35), ("d2b", 0.4), ("d3", 0.6), ("r10", 0.35),
          ("d3b", 0.4), ("t1", 0.6), ("b4", 3.7), ("end", 0.7)]                                      # b4 waits for the 3-2-1
+if SHORT: ORDER = [(n, round(g * 0.7, 2)) for n, g in ORDER if n not in ("r7", "t1", "b4")]
 RECITED = ("r7", "r10")
 def spoken(n):
     x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", mp3(n), "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True).stdout, np.int16) / 32768
@@ -45,7 +49,7 @@ R10 = [(clean(w), max(0.05, s[2] / 1000 - 12.3)) for w, s in zip("رَبَّنَ
 R10[0] = (R10[0][0], 0.3)                                   # the published start of rabbanā includes the pause before it
 
 def build():
-    out = os.path.join(HERE, "out", "v"); a = os.path.join(out, "assets")
+    out = os.path.join(HERE, "out", "v-short" if SHORT else "v"); a = os.path.join(out, "assets")
     if os.path.exists(out): shutil.rmtree(out)
     os.makedirs(a)
     shutil.copy(os.path.join(V6, "fonts", "karla-latin-700-normal.woff2"), a)
@@ -117,39 +121,43 @@ def build():
     T(f'tl.fromTo(".crop", {{scaleY:0}}, {{scaleY:1, duration:0.45, stagger:0.07, ease:"back.out(1.4)", transformOrigin:"50% 100%"}}, {at("d2", "crops") - 0.05:.2f});'); snd("tap.wav", at("d2", "crops"), 0.3)
     T(f'tl.fromTo(".coin", {{opacity:0, y:-120}}, {{opacity:1, y:0, duration:0.4, stagger:0.08, ease:"bounce.out"}}, {at("d2", "treasure") - 0.05:.2f});')
     for k in range(4): snd("tick-lo.wav", at("d2", "treasure") + 0.25 + k * 0.08, 0.2)
-    T(f'tl.to("#t2t", {{opacity:0, y:-30, duration:0.3, ease:"power2.in"}}, {L["r7"] - 0.3:.2f});')
-    IN("#a7", L["r7"] - 0.2, 40); light("w7", R7, L["r7"])
+    a7 = L["r7"] if "r7" in L else at("d2b", "made") - 0.2                      # short cut: the verse shows as Callum gives its meaning
+    T(f'tl.to("#t2t", {{opacity:0, y:-30, duration:0.3, ease:"power2.in"}}, {a7 - 0.3:.2f});')
+    IN("#a7", a7 - 0.2, 40)
+    if "r7" in L: light("w7", R7, L["r7"])
+    else: T(f'tl.to("#a7 span", {{color:"{GOLD}", duration:0.5, stagger:0.08, ease:"power2.out"}}, {a7:.2f});')
     IN("#a7e", at("d2b", "adornment") - 0.2, 20)
     du = at("d2b", "dust")
     T(f'tl.to("#garden", {{opacity:0, y:40, filter:"blur(6px)", duration:0.8, ease:"power2.in"}}, {du - 0.1:.2f});')
     T(f'tl.fromTo("#dust i", {{opacity:0.9, x:0, y:0}}, {{opacity:0, x:(i) => (i % 2 ? 1 : -1) * (60 + i * 22), y:(i) => -60 - (i * 37) % 160, duration:1.2, ease:"power2.out"}}, {du:.2f});')
     snd("wind.wav", du - 0.2, 0.35, 1.6)
     # 6 · Three: what to do; the cave; the dua of 18:10
-    S6 = L["d3"] - 0.1; scene("#s6", S6, L["t1"] - 0.45)
+    S6 = L["d3"] - 0.1; scene("#s6", S6, (L["t1"] if "t1" in L else L["end"]) - 0.45)
     POP("#n3", L["d3"], 0.7); snd("tick-lo.wav", L["d3"], 0.4)
     IN("#t3t", at("d3", "what") - 0.1, 20)
-    IN("#cave", at("d3", "cave") - 0.3, 40); snd("thump.wav", at("d3", "cave"), 0.25)
+    IN("#cave", at("d3", "young") - 0.5, 40); snd("thump.wav", at("d3", "young") - 0.3, 0.25)   # the cave first, then the youths walk in
     T(f'tl.fromTo(".yth", {{opacity:0, x:-260}}, {{opacity:1, x:0, duration:1.4, stagger:0.25, ease:"power2.out"}}, {at("d3", "young") - 0.2:.2f});')
     T(f'tl.to(".yth", {{opacity:0, scale:0.6, duration:0.8, ease:"power2.in", transformOrigin:"50% 100%"}}, {at("d3", "dua") - 0.4:.2f});')
     T(f'tl.fromTo("#caveglow", {{opacity:0}}, {{opacity:0.8, duration:0.8, ease:"power2.out"}}, {at("d3", "dua") - 0.2:.2f});'); snd("shimmer.wav", at("d3", "dua"), 0.3, 1.2)
     T(f'tl.to("#t3t", {{opacity:0, y:-30, duration:0.3, ease:"power2.in"}}, {L["r10"] - 0.3:.2f});')
     IN("#a10", L["r10"] - 0.2, 40); light("w10", R10, L["r10"])
     IN("#a10e", L["d3b"] - 0.05, 20)
-    # 7 · your turn: رَشَدًا · mercy / guidance / the cave? 3-2-1 · GUIDANCE
-    S7 = L["t1"] - 0.1; scene("#s7", S7, L["end"] - 0.45)
-    IN("#yt", L["t1"], 20)
-    POP("#rw", at("t1", "rashada") - 0.05, 0.7); snd("tick-lo.wav", at("t1", "rashada"), 0.4)
-    for i, key in enumerate(("mercy", "guidance", "cave")):
-        tk = at("t1", key); POP(f"#op{i}", tk - 0.05, 0.8); snd("tap.wav", tk, 0.3)
-    c0 = round(L["t1"] + spoken("t1") + 0.3, 2)
-    for k, nm in enumerate(("3", "2", "1")):
-        T(f'tl.set("#cd", {{textContent:"{nm}", opacity:1}}, {c0 + k:.2f});'); T(f'tl.fromTo("#cd", {{scale:1.4}}, {{scale:1, duration:0.35, ease:"power3.out"}}, {c0 + k:.2f});')
-        snd("click.wav", c0 + k, 0.45)
-    T(f'tl.to("#cd", {{opacity:0, duration:0.2, ease:"power2.in"}}, {L["b4"] - 0.1:.2f});')
-    gd = L["b4"]
-    T(f'tl.to("#op1", {{backgroundColor:"{GOLD}", scale:1.08, duration:0.3, ease:"back.out(1.4)"}}, {gd:.2f});')
-    T(f'tl.to(["#op0", "#op2"], {{opacity:0.3, duration:0.3, ease:"power2.in"}}, {gd:.2f});'); snd("shimmer.wav", gd, 0.4, 1.2)
-    IN("#way", at("b4", "right") - 0.1, 20)
+    # 7 · your turn: رَشَدًا · mercy / guidance / the cave? 3-2-1 · GUIDANCE   (not in the short cut)
+    if "t1" in L:
+        S7 = L["t1"] - 0.1; scene("#s7", S7, L["end"] - 0.45)
+        IN("#yt", L["t1"], 20)
+        POP("#rw", at("t1", "rashada") - 0.05, 0.7); snd("tick-lo.wav", at("t1", "rashada"), 0.4)
+        for i, key in enumerate(("mercy", "guidance", "cave")):
+            tk = at("t1", key); POP(f"#op{i}", tk - 0.05, 0.8); snd("tap.wav", tk, 0.3)
+        c0 = round(L["t1"] + spoken("t1") + 0.3, 2)
+        for k, nm in enumerate(("3", "2", "1")):
+            T(f'tl.set("#cd", {{textContent:"{nm}", opacity:1}}, {c0 + k:.2f});'); T(f'tl.fromTo("#cd", {{scale:1.4}}, {{scale:1, duration:0.35, ease:"power3.out"}}, {c0 + k:.2f});')
+            snd("click.wav", c0 + k, 0.45)
+        T(f'tl.to("#cd", {{opacity:0, duration:0.2, ease:"power2.in"}}, {L["b4"] - 0.1:.2f});')
+        gd = L["b4"]
+        T(f'tl.to("#op1", {{backgroundColor:"{GOLD}", scale:1.08, duration:0.3, ease:"back.out(1.4)"}}, {gd:.2f});')
+        T(f'tl.to(["#op0", "#op2"], {{opacity:0.3, duration:0.3, ease:"power2.in"}}, {gd:.2f});'); snd("shimmer.wav", gd, 0.4, 1.2)
+        IN("#way", at("b4", "right") - 0.1, 20)
     # 8 · the ask: Friday, the ten markers, comment "done"
     S8 = L["end"] - 0.1; scene("#s8", S8, None)
     POP("#fri", at("end", "friday") - 0.1, 0.7); snd("flip.wav", at("end", "friday"), 0.35)
