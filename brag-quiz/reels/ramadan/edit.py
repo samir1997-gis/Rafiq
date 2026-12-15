@@ -177,7 +177,7 @@ PAGE = {
    title=None,
    cards=[("quran", 1, 5.5, Y122),
           ("reward", 1, 6.0, EN("“Whoever takes a path to seek knowledge, Allah will make easy for him a path to Paradise.”") + REF("Ṣaḥīḥ Muslim 2699")),
-          ("once,", 1, 4.0, '<div class="pillc">learn it once · use it for life</div>'),
+          ("once", 1, 4.0, '<div class="pillc">learn it once · use it for life</div>'),
           ("click", 1, 5.0, '<div class="pillc">link in bio · Rafiq · free week ✅</div>')],
    gold={"harder", "arabic", "fact", "barrier,", "opportunity", "reward", "advantage", "once,", "life,", "taraweeh", "understand", "closer", "deen.", "invest", "religion."},
    fix=FIXR),
