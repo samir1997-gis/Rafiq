@@ -312,11 +312,16 @@ if CMD == "page":
             T(f'tl.to("#bb{i} em", {{color:"{GOLD}", duration:0.3, ease:"power2.out"}}, {tt:.2f});')
             snd("tick-lo.wav", tt + 0.1, 0.4)
         T(f'tl.to("#bub", {{opacity:0, y:-30, duration:0.4, ease:"power2.in"}}, {at("click") - 0.6:.2f});')
-    if P.get("drift"):                   # the reference's loop: in to 105% over 2 s, hold 3, back out over 2.2, hold 1, on his face
-        t = 0.3
-        while t + 7.2 < END:
-            T(f'tl.to("#bg", {{scale:1.05, duration:2, ease:"sine.inOut"}}, {t:.2f});'); T(f'tl.to("#bg", {{scale:1, duration:2.2, ease:"sine.inOut"}}, {t + 5:.2f});')
-            t += 8.2
+    if P.get("drift"):                   # the reference reel measured frame by frame (17 Dec): not the slow 2 s drift its caption says, but ~10%
+        # moves in under a second, held a few seconds; ours at 105% over 2 s was there (measured) but the owner could barely see it. So: on a
+        # sentence's first word, at least 3.5 s since the last move, in to 110% or back out, 0.9 s eased, on his face
+        T('gsap.set("#bg", {transformOrigin:"50% 36%"});')
+        last, inn = -9, False
+        for i, (w, s0, e0) in enumerate(ws):
+            brk = i == 0 or ws[i - 1][0][-1] in ".?!," or s0 - ws[i - 1][2] > 0.3       # a sentence, a comma or a pause; never more than 5.5 s still
+            if ((brk and s0 - last >= 3.5) or s0 - last >= 5.5) and s0 < END - 2:
+                inn = not inn; last = s0
+                T(f'tl.to("#bg", {{scale:{1.1 if inn else 1}, duration:0.9, ease:"power2.inOut"}}, {max(0.4, s0 - 0.15):.2f});')
     def svg(kind, x, y, size, rot=0, did=""):
         paths = "".join(f'<path d="{d}"/><path class="echo" d="{d}"/>' for d in DOODLE[kind])
         return (f'<svg class="dd{" " + did if did else ""}" viewBox="0 0 200 200" style="left:{x - size / 2:.0f}px;top:{y - size / 2:.0f}px;width:{size}px;height:{size}px;'
