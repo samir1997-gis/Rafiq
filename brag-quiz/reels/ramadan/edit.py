@@ -44,7 +44,7 @@ VIDEOS = {
           (0, 87.6, 97.3),      # Listen guys, sign up to rafiq-arabic.com … start learning the words that you say in your salah.
           (0, 98.9, 104.1),     # you can track your progress, you get a salah map … that you've learned.  ("You can track it," out)
           (0, 109.2, 114.9)],   # Sign up to rafiq-arabic.com or click the link in my bio and download the app.  ("over 60%" sentence out: the app's count is 56%)
-   fix={}),
+   fix={}, crop=(1557, 2768, 0, 109)),   # 90% of the 1728 x 3072 source from its left edge: his head (774 px in) in the middle
  "taunt": dict(id="taunt", clips=["151LMZmI4XllczBYDImm_W-8WbveilEvh"],                                        # DJI 0155, folder "Taunt"
    spans=[(0, 0.5, 34.0),       # How are you telling me that you are Muslim? … 7-day free trial.
           (0, 36.6, 39.6)],     # What are you waiting for?  ("We are now on the App Store" out until the app is live)
@@ -125,7 +125,7 @@ if CMD == "cut":
     # one piece at a time (ten 4K chains in one filter graph ran out of memory), each frame-accurate, then joined; the clean-up runs on
     # the joined sound so the noise filter hears the room continuously
     for i, (c, a, b) in enumerate(chunks):
-        sh("ffmpeg", "-v", "error", "-y", "-ss", f"{a}", "-i", f"c{c}.mp4", "-t", f"{b - a:.3f}", "-vf", f"fps=30,{GRADE}",
+        sh("ffmpeg", "-v", "error", "-y", "-ss", f"{a}", "-i", f"c{c}.mp4", "-t", f"{b - a:.3f}", "-vf", f"fps=30,{'crop=%d:%d:%d:%d,' % V['crop'] if V.get('crop') else ''}{GRADE}",
            "-af", f"afade=t=in:d=0.02,afade=t=out:st={b - a - 0.03:.3f}:d=0.03", "-ar", "48000", "-ac", "1",
            "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "pcm_s16le", f"p{i:02d}.mov")
     open("parts.txt", "w").write("".join(f"file 'p{i:02d}.mov'\n" for i in range(len(chunks))))
