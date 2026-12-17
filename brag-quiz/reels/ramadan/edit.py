@@ -182,7 +182,20 @@ PAGE = {
           ("map", 1, 4.5, '<div class="pillc">🗺️ your salah map: every word you’ve learnt</div>'),
           ("sign", 2, 5.0, '<div class="pillc">rafiq-arabic.com · link in bio</div>')],
    gold={"ramadan", "chest", "prepare", "advance", "six", "months", "time", "khushoo,", "arabic", "everything", "conversation", "lord", "allah", "connected", "map"},
-   fix=FIXR),
+   fix=FIXR,
+   # owner, 17 Dec 2026 (a reference reel, "MrBeast zooms in every 3 to 5 seconds"): the slow zoom loop, glowing hand-drawn doodles on the
+   # words they mean, the frame darker with the background blurred and the light on him (the spot step)
+   spot=True, drift=True,
+   doodles=[("chest", 1, "heart", 720, 1180, 190, 2.4),          # (word, which time, shape, centre x, centre y, size, seconds)
+            ("yourself", 1, "think", 790, 300, 300, 2.6),
+            ("why", 1, "qs", 0, 0, 0, 1.8),
+            ("change", 1, "spark", 0, 0, 0, 1.6),
+            ("time", 1, "clock", 830, 560, 220, 1.8),
+            ("unlocks", 1, "lock", 830, 560, 220, 2.2),
+            ("connected", 1, "heart", 830, 600, 200, 2.2),
+            ("understanding", 1, "bulb", 500, 250, 240, 2.4),
+            ("huge", 1, "burst", 520, 650, 980, 1.4),
+            ("progress", 1, "chart", 820, 560, 240, 1.8)]),
  "taunt": dict(
    title=None,
    cards=[("arabic", 1, 6.0, Y122),
@@ -199,6 +212,42 @@ PAGE = {
    fix=FIXR),
 }
 
+if CMD == "spot":                    # him cut out of every frame (rembg), the room behind blurred and darker, a soft light on him → spot.mp4
+    from concurrent.futures import ProcessPoolExecutor
+    os.makedirs("spot/frames", exist_ok=True); os.makedirs("spot/mask", exist_ok=True)
+    if not os.listdir("spot/frames"): sh("ffmpeg", "-v", "error", "-y", "-i", "cut.mp4", "-vf", "scale=540:960", "-q:v", "3", "spot/frames/%05d.jpg")
+    def run(part):
+        from rembg import remove, new_session
+        from PIL import Image
+        s = new_session("u2net_human_seg")
+        for f in sorted(os.listdir("spot/frames"))[part::3]:
+            out = "spot/mask/" + f.replace(".jpg", ".png")
+            if not os.path.exists(out): remove(Image.open("spot/frames/" + f), session=s, only_mask=True).save(out)
+    with ProcessPoolExecutor(3) as ex: list(ex.map(run, range(3)))
+    from PIL import Image                # the light: full on his face and chest, falling to 62% at the corners
+    yy, xx = np.mgrid[0:1920, 0:1080]; r = np.sqrt(((xx - 520) / 620) ** 2 + ((yy - 820) / 900) ** 2)
+    Image.fromarray((255 * (0.62 + 0.38 * np.clip(1.25 - r, 0, 1) ** 1.4 / 1.25 ** 1.4)).astype(np.uint8)).convert("RGB").save("spot/light.png")
+    sh("ffmpeg", "-v", "error", "-y", "-i", "cut.mp4", "-framerate", "30", "-i", "spot/mask/%05d.png", "-loop", "1", "-framerate", "30", "-i", "spot/light.png",
+       "-filter_complex", "[0:v]format=gbrp,split=2[a][fg];[a]gblur=sigma=14,colorchannelmixer=rr=0.62:gg=0.62:bb=0.66[bg];"   # in RGB: a multiply in YUV turned him green
+       "[1:v]scale=1080:1920,format=gray,tmix=frames=3,gblur=sigma=3,format=gbrp[m];[bg][fg][m]maskedmerge[c];[2:v]format=gbrp[l];"
+       "[c][l]blend=all_mode=multiply:shortest=1,format=yuv420p[v]",
+       "-map", "[v]", "-map", "0:a", "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-r", "30", "-c:a", "copy", "-shortest", "spot.mp4")
+    print("spot.mp4", round(dur("spot.mp4"), 2), "s")
+
+# the doodles (owner's reference reel, 17 Dec 2026): glowing yellow lines drawn on as he says the word, a little sway, then gone
+DOODLE = {
+ "heart": ['M100 170 C40 122 8 84 38 46 C62 18 94 32 100 60 C106 32 138 18 162 46 C192 84 160 122 100 170 Z'],
+ "think": ['M70 120 C40 122 36 84 66 82 C64 50 108 44 120 68 C134 42 178 54 168 86 C194 92 188 128 156 126 C150 146 96 148 90 126 C84 130 74 128 70 120 Z',
+           'M54 160 a9 9 0 1 0 0.1 0', 'M30 186 a5 5 0 1 0 0.1 0', 'M92 100 h2', 'M118 100 h2', 'M144 100 h2'],
+ "q": ['M62 66 C60 26 140 22 140 62 C140 92 100 96 100 126', 'M100 162 a5 5 0 1 0 0.1 0'],
+ "star": ['M100 18 Q108 92 182 100 Q108 108 100 182 Q92 108 18 100 Q92 92 100 18 Z'],
+ "clock": ['M100 22 a78 78 0 1 0 0.1 0', 'M100 100 L100 52', 'M100 100 L132 116', 'M100 30 v8', 'M170 100 h-8', 'M100 170 v-8', 'M30 100 h8'],
+ "lock": ['M48 96 H152 V178 H48 Z', 'M100 124 V148', 'M70 96 V66 C70 30 130 30 130 66 V96'],
+ "bulb": ['M100 34 C62 34 46 72 66 100 C78 118 80 126 80 140 H120 C120 126 122 118 134 100 C154 72 138 34 100 34 Z', 'M84 156 H116', 'M88 170 H112',
+          'M100 6 V18', 'M34 34 L44 44', 'M166 34 L156 44', 'M16 92 H30', 'M184 92 H170'],
+ "chart": ['M20 172 L68 124 L104 144 L172 62', 'M138 60 H174 V96'],
+}
+
 if CMD == "page":
     import shutil
     P = PAGE[sys.argv[1]]
@@ -212,7 +261,7 @@ if CMD == "page":
     if os.path.exists(out): shutil.rmtree(out)
     os.makedirs(a)
     # a keyframe every second for the renderer (it seeks the footage frame by frame: sparse keyframes freeze it)
-    sh("ffmpeg", "-v", "error", "-y", "-i", "cut.mp4", "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-r", "30", "-g", "30", "-keyint_min", "30",
+    sh("ffmpeg", "-v", "error", "-y", "-i", "spot.mp4" if P.get("spot") else "cut.mp4", "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-r", "30", "-g", "30", "-keyint_min", "30",
        "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", os.path.join(a, "cut.mp4"))
     for f in ("cinzel-latin-700-normal.woff2", "anton-latin-400-normal.woff2", "fredoka-latin-700-normal.woff2"): shutil.copy(os.path.join(ROOT, "brag-quiz/fonts", f), a)
     shutil.copy(os.path.join(V6, "fonts", "karla-latin-700-normal.woff2"), a)
@@ -220,6 +269,7 @@ if CMD == "page":
     shutil.copy(os.path.join(V6, "lib/gsap.min.js"), a)
     for f in ("whoosh.wav", "tick-lo.wav"): shutil.copy(os.path.join(ROOT, "brag-quiz/sfx/soft", f), a)
     for f in ("tap.wav",): shutil.copy(os.path.join(ROOT, "brag-quiz/sfx/ref", f), a)
+    for f in ("scratch.wav", "shimmer.wav", "tick.wav"): shutil.copy(os.path.join(ROOT, "brag-quiz/sfx/soft", f), a)
     au = [f'<audio id="voice" src="assets/cut.mp4" data-start="0" data-duration="{END}" data-volume="1" data-track-index="1"></audio>']
     def snd(name, t0, vol):
         d = dur(os.path.join(a, name)); au.append(f'<audio id="s{len(au)}" src="assets/{name}" data-start="{max(0, t0):.3f}" data-duration="{d:.3f}" data-volume="{vol}" data-track-index="{3 + len(au)}"></audio>')
@@ -262,6 +312,37 @@ if CMD == "page":
             T(f'tl.to("#bb{i} em", {{color:"{GOLD}", duration:0.3, ease:"power2.out"}}, {tt:.2f});')
             snd("tick-lo.wav", tt + 0.1, 0.4)
         T(f'tl.to("#bub", {{opacity:0, y:-30, duration:0.4, ease:"power2.in"}}, {at("click") - 0.6:.2f});')
+    if P.get("drift"):                   # the reference's loop: in to 105% over 2 s, hold 3, back out over 2.2, hold 1, on his face
+        t = 0.3
+        while t + 7.2 < END:
+            T(f'tl.to("#bg", {{scale:1.05, duration:2, ease:"sine.inOut"}}, {t:.2f});'); T(f'tl.to("#bg", {{scale:1, duration:2.2, ease:"sine.inOut"}}, {t + 5:.2f});')
+            t += 8.2
+    def svg(kind, x, y, size, rot=0, did=""):
+        paths = "".join(f'<path d="{d}"/><path class="echo" d="{d}"/>' for d in DOODLE[kind])
+        return (f'<svg class="dd{" " + did if did else ""}" viewBox="0 0 200 200" style="left:{x - size / 2:.0f}px;top:{y - size / 2:.0f}px;width:{size}px;height:{size}px;'
+                f'transform:rotate({rot}deg)">{paths}</svg>')
+    for i, (key, occ, kind, x, y, size, hold) in enumerate(P.get("doodles", [])):
+        t0 = at(key, occ) - 0.05; g = f"dg{i}"
+        if kind == "qs": parts = [("q", 180, 500, 220, -16), ("q", 890, 400, 240, 12), ("q", 900, 800, 160, 22)]
+        elif kind == "spark": parts = [("star", 220, 470, 120, 0), ("star", 850, 380, 150, 10), ("star", 870, 820, 90, -8)]
+        elif kind == "burst": parts = None
+        else: parts = [(kind, x, y, size, 6 if x > 540 else -6)]
+        if parts: html += f'<div class="dg" id="{g}">' + "".join(svg(k, px, py, ps, pr) for k, px, py, ps, pr in parts) + "</div>"
+        else:                            # lines bursting out around his head
+            import math
+            ds = " ".join(f"M{100 + 80 * math.cos(math.radians(a)):.1f} {100 + 80 * math.sin(math.radians(a)):.1f} L{100 + 97 * math.cos(math.radians(a)):.1f} {100 + 97 * math.sin(math.radians(a)):.1f}"
+                          for a in range(0, 360, 30))
+            DOODLE["burst"] = [ds]; html += f'<div class="dg" id="{g}">{svg("burst", x, y, size)}</div>'
+        T(f'tl.set("#{g}", {{opacity:1}}, {t0:.2f});')
+        T(f'tl.fromTo("#{g} path", {{strokeDashoffset:(i, el) => el.__len}}, {{strokeDashoffset:0, duration:0.5, stagger:0.04, ease:"power2.out"}}, {t0:.2f});')
+        T(f'tl.fromTo("#{g} svg", {{scale:0.7}}, {{scale:1, duration:0.5, stagger:0.12, ease:"back.out(2)"}}, {t0:.2f});')
+        T(f'tl.to("#{g} svg", {{y:-8, duration:{hold / 2:.2f}, yoyo:true, repeat:1, ease:"sine.inOut"}}, {t0 + 0.5:.2f});')
+        if kind == "heart": T(f'tl.to("#{g} svg", {{scale:1.12, duration:0.25, yoyo:true, repeat:3, ease:"sine.inOut"}}, {t0 + 0.55:.2f});')
+        if kind == "clock": T(f'tl.to("#{g} path:nth-child(n+3):nth-child(-n+6)", {{rotation:360, svgOrigin:"100 100", duration:{hold:.2f}, ease:"power1.inOut"}}, {t0 + 0.4:.2f});')
+        if kind == "lock": T(f'tl.to("#{g} path:nth-child(5), #{g} path:nth-child(6)", {{y:-22, rotation:-18, svgOrigin:"130 96", duration:0.45, ease:"back.out(2)"}}, {t0 + 0.6:.2f});')
+        T(f'tl.to("#{g}", {{opacity:0, scale:0.9, duration:0.3, ease:"power2.in"}}, {t0 + 0.5 + hold:.2f});')
+        snd("scratch.wav", t0, 0.18); snd("shimmer.wav", t0 + 0.1, 0.12) if kind in ("spark", "bulb", "lock", "burst") else None
+        if kind == "clock": snd("tick.wav", t0 + 0.5, 0.25)
     # captions: up to four words a line, each rising in on its word, key words in gold; the line slides away as the next comes in
     fix = P["fix"]; caps = ""; k = 0; chunk = []
     for i, (w, s, e) in enumerate(ws):
@@ -276,7 +357,7 @@ if CMD == "page":
             T(f'tl.set("#cp{k}", {{opacity:1}}, {chunk[0][1] - 0.03:.2f});')
             for j, (x, s0, g) in enumerate(chunk):
                 T(f'tl.fromTo("#cp{k}w{j}", {{opacity:0, y:22, scale:{0.8 if g else 1}}}, {{opacity:1, y:0, scale:1, duration:0.22, ease:"{"back.out(2)" if g else "power3.out"}"}}, {s0:.2f});')
-            T(f'tl.to("#cp{k}", {{opacity:0, y:-16, duration:0.15, ease:"power2.in"}}, {min(nxt, e + 0.6) - 0.12:.2f});')
+            T(f'tl.to("#cp{k}", {{opacity:0, y:-16, duration:0.12, ease:"power2.in"}}, {min(nxt - 0.16, e + 0.48):.2f});')
             k += 1; chunk = []
     css = f"""
 @font-face {{ font-family:"CZ"; src:url("assets/cinzel-latin-700-normal.woff2"); }}
@@ -304,6 +385,10 @@ if CMD == "page":
 #bub {{ position:absolute; left:0; right:0; top:170px; display:flex; justify-content:center; gap:46px; }}
 .bb {{ position:relative; width:150px; height:150px; border-radius:50%; background:rgba(246,238,219,.95); border:6px solid {TEAL}; display:grid; place-items:center; opacity:0; box-shadow:0 16px 34px rgba(0,0,0,.35); }}
 .bb .n {{ font-family:CZ; font-size:76px; color:{TEAL}; }} .bb .tk {{ position:absolute; font-family:KA; font-size:84px; color:{CREAM}; opacity:0; }}
+.dg {{ position:absolute; inset:0; opacity:0; pointer-events:none; }}
+.dd {{ position:absolute; overflow:visible; filter:drop-shadow(0 0 5px #FFD21F) drop-shadow(0 0 16px rgba(255,184,0,.8)); }}
+.dd path {{ fill:none; stroke:#FFE45C; stroke-width:8; stroke-linecap:round; stroke-linejoin:round; }}
+.dd path.echo {{ stroke-width:3; opacity:.75; transform:translate(4px,3px) rotate(1.5deg); }}
 .bb em {{ position:absolute; top:164px; left:-40px; right:-40px; text-align:center; font-style:normal; font-family:KA; font-size:30px; color:#fff; text-shadow:0 2px 10px rgba(0,0,0,.6); }}
 """
     open(os.path.join(out, "index.html"), "w").write(f"""<!doctype html>
@@ -314,6 +399,7 @@ if CMD == "page":
 {html}{caps}
 {chr(10).join(au)}
 </div><script>
+document.querySelectorAll(".dd path").forEach(p => {{ const L = p.getTotalLength() + 2; p.__len = L; p.style.strokeDasharray = L; p.style.strokeDashoffset = L; }});
 const tl = gsap.timeline({{ paused: true }});
 {chr(10).join(js)}
 window.__timelines = window.__timelines || {{}}; window.__timelines["main"] = tl;</script></body></html>
