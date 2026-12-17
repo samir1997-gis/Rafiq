@@ -2174,7 +2174,7 @@ def u1():
     total = round(t + end + 0.9, 2); finish(total)
     c.write("\n".join("      " + b for b in body), total)
 
-def rule_quiz(vid, V, F, sub, rules, R, ask, words={}):
+def rule_quiz(vid, V, F, sub, rules, R, ask, words={}, hook=None, bg=None):
     """g6–g8's shape for the week of 10 Nov (#355): the owner's hook (g4-v3a, copied exactly), a teach table of three rows
     (F: arabic, html with the change in <em>, english, small line, voice clip; a None clip is the app's word alone), a line under
     the table (sub), the rule in two lines (rules), then two quiz rounds (R, change()'s rounds). words: {arabic: Rafiq mp3}."""
@@ -2203,8 +2203,8 @@ def rule_quiz(vid, V, F, sub, rules, R, ask, words={}):
         r = clip(c, V + "rule.mp3", t); c.inn("#tru", t + 0.3); c.inn("#trw", t + r * 0.55)
         t += r + 0.6; c.out_("#tch", t); return t + 0.4
     change(vid, "QUIZ · ARABIC NOUNS" if vid in ("g11-two", "g13-the", "g15-people") else "QUIZ · ARABIC VERBS", R, ask,
-           hook=("MOST people learn Arabic for years before they notice this trick!".split(), {0: "loud", 5: "red", 10: "circle"},   # g6's hook, copied exactly
-                 "brag-quiz/voice/g4-hook3/g4-v3a.mp3"),                                                                  # (owner, 7 Nov)
+           hook=hook or ("MOST people learn Arabic for years before they notice this trick!".split(), {0: "loud", 5: "red", 10: "circle"},   # g6's hook, copied exactly
+                 "brag-quiz/voice/g4-hook3/g4-v3a.mp3"), bg=bg,                                                                  # (owner, 7 Nov); or a new hook (#402)
            vo={"q": [(V + "q1a.mp3", V + "q1b.mp3"), (V + "q2a.mp3", V + "q2b.mp3")], "end": "brag-quiz/voice/g4-vo/end2.mp3"},
            teach=teach, words=words)
 
