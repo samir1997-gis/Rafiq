@@ -421,7 +421,8 @@ async function goIn(wait){
 /* The app's way back from Google / Apple: com.rafiqarabic.app://login, with the session in the link
    (#access_token…, or ?code=… for the PKCE flow). Close the browser sheet, keep the session, go in. */
 const APP_BACK = 'com.rafiqarabic.app://login';
-if (NATIVE) plugin('App').addListener('appUrlOpen', async ({ url }) => {
+// The confirm-email link from a sign-up in the app comes back the same way, so it opens the app, not the website.
+async function appBack(url){
   if (!url || !url.startsWith(APP_BACK)) return;
   plugin('Browser').close().catch(() => {});
   const q = new URLSearchParams((url.split('?')[1] || '').split('#')[0]), h = new URLSearchParams(url.split('#')[1] || '');
@@ -431,7 +432,16 @@ if (NATIVE) plugin('App').addListener('appUrlOpen', async ({ url }) => {
   else if (!error) error = 'no session';
   if (error) showMsg('That didn’t work. Please try again, or sign in with your email.');
   else goIn(0);
-});
+}
+if (NATIVE) {
+  plugin('App').addListener('appUrlOpen', ({ url }) => appBack(url));
+  const fwd = new URLSearchParams(location.search).get('back');    // passed on by another page (auth.js)
+  if (fwd) appBack(fwd);
+  else plugin('App').getLaunchUrl().then(r => {                    // the link opened the app from closed
+    const u = r && r.url; let seen = null; try { seen = sessionStorage.getItem('rafiq_launch_url'); } catch (_) {}
+    if (u && u !== seen) { try { sessionStorage.setItem('rafiq_launch_url', u); } catch (_) {} appBack(u); }
+  }).catch(() => {});
+}
 
 function setMode(m, keepMsg){
   mode = m;
@@ -555,7 +565,7 @@ window.addEventListener('focus', () => { if (!sent.hidden) tryContinue(true); })
 resendBtn.addEventListener('click', async () => {
   if (!pending || cooldown > 0) return;
   resendBtn.disabled = true;
-  const { error } = await sb.auth.resend({ type: 'signup', email: pending.email, options: { emailRedirectTo: pageUrl('login.html') } });
+  const { error } = await sb.auth.resend({ type: 'signup', email: pending.email, options: { emailRedirectTo: NATIVE ? APP_BACK : pageUrl('login.html') } });
   if (error) { sentStatus(friendly(error), 'err'); resendBtn.disabled = false; return; }
   sentStatus('Sent again. Use the newest email.'); startCooldown(60);
 });
@@ -695,7 +705,7 @@ form.addEventListener('submit', async (e)=>{
       tap('create');
       const { data, error } = await sb.auth.signUp({
         email, password: pw,
-        options: { data: { name: name || null, source: firstSource() }, emailRedirectTo: pageUrl('login.html') }
+        options: { data: { name: name || null, source: firstSource() }, emailRedirectTo: NATIVE ? APP_BACK : pageUrl('login.html') }
       });
       if(error){ showMsg(friendly(error)); done(); shake(); return; }
       // If email confirmation is OFF, a session exists now → go straight in.

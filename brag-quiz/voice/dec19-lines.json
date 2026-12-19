@@ -1,0 +1,335 @@
+[
+ {
+  "file": "w10-h1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[shouting] EVERY! [normal] time you sit in salah, you send peace to every righteous servant of Allah, in the heavens and the earth."
+ },
+ {
+  "file": "w10-l1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "You say this line every time you sit in salah, right after peace on the Prophet."
+ },
+ {
+  "file": "w10-m1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "Peace"
+ },
+ {
+  "file": "w10-m2",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "be upon us"
+ },
+ {
+  "file": "w10-m3",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "and upon the servants of Allah"
+ },
+ {
+  "file": "w10-m4",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "the righteous ones."
+ },
+ {
+  "file": "w10-rule",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "The Prophet, peace be upon him, said: when you say it, it reaches every righteous servant of Allah, in the heavens and the earth."
+ },
+ {
+  "file": "w10-q1a",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "Your turn. What does this mean?"
+ },
+ {
+  "file": "w10-q1b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "Upon us, upon you all, or upon them?"
+ },
+ {
+  "file": "w10-end",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "Which line comes straight after it? Comment it below, and send this to someone you pray with."
+ },
+ {
+  "file": "g16-t1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "This means 'I went'..."
+ },
+ {
+  "file": "g16-t2",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "Put 'ma' in front, and it's 'I DIDN'T go'..."
+ },
+ {
+  "file": "g16-t3",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "It works for anyone: 'we didn't go'..."
+ },
+ {
+  "file": "g16-rule",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "That's the trick. 'Ma' in front of the past means 'didn't'. The verb stays exactly the same. Now it's your turn."
+ },
+ {
+  "file": "g16-q1a",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "If this means 'he drank'..."
+ },
+ {
+  "file": "g16-q1b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "what's 'he didn't drink'?"
+ },
+ {
+  "file": "g16-q2a",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "And if this means 'I wrote'..."
+ },
+ {
+  "file": "g16-q2b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "what's 'I didn't write'?"
+ },
+ {
+  "file": "g16-ma-dhahabtu",
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "stability": 0.6,
+  "style": 0.1,
+  "speed": 0.9,
+  "text": "ما ذَهَبْتُ"
+ },
+ {
+  "file": "g16-ma-dhahabna",
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "stability": 0.6,
+  "style": 0.1,
+  "speed": 0.9,
+  "text": "ما ذَهَبْنا"
+ },
+ {
+  "file": "g16-ma-shariba",
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "stability": 0.6,
+  "style": 0.1,
+  "speed": 0.9,
+  "text": "ما شَرِبَ"
+ },
+ {
+  "file": "g16-ma-katabtu",
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "stability": 0.6,
+  "style": 0.1,
+  "speed": 0.9,
+  "text": "ما كَتَبْتُ"
+ },
+ {
+  "file": "g17-h1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[shouting] ONE! [normal] tiny word turns anything into a question in Arabic. Most learners never notice it."
+ },
+ {
+  "file": "g17-t1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "This means 'you know'..."
+ },
+ {
+  "file": "g17-t2",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "Put 'hal' in front, and it's 'DO you know?'..."
+ },
+ {
+  "file": "g17-t3",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "It works for the past too: 'did we go?'..."
+ },
+ {
+  "file": "g17-rule",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "That's the trick. 'Hal' in front makes it a question. Nothing else changes. Now it's your turn."
+ },
+ {
+  "file": "g17-q1a",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "If this means 'he drinks'..."
+ },
+ {
+  "file": "g17-q1b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "what's 'does he drink?'"
+ },
+ {
+  "file": "g17-q2a",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "And if this means 'you wrote'..."
+ },
+ {
+  "file": "g17-q2b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "what's 'did you write?'"
+ },
+ {
+  "file": "g17-hal-tarifu",
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "stability": 0.6,
+  "style": 0.1,
+  "speed": 0.9,
+  "text": "هَلْ تَعْرِفُ؟"
+ },
+ {
+  "file": "g17-hal-dhahabna",
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "stability": 0.6,
+  "style": 0.1,
+  "speed": 0.9,
+  "text": "هَلْ ذَهَبْنا؟"
+ },
+ {
+  "file": "g17-hal-yashrabu",
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "stability": 0.6,
+  "style": 0.1,
+  "speed": 0.9,
+  "text": "هَلْ يَشْرَبُ؟"
+ },
+ {
+  "file": "g17-hal-katabta",
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "stability": 0.6,
+  "style": 0.1,
+  "speed": 0.9,
+  "text": "هَلْ كَتَبْتَ؟"
+ },
+ {
+  "file": "l6-h1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[shouting] FIVE! [normal] Arabic words. The last one stops most beginners. How far can you read?"
+ },
+ {
+  "file": "l6-q1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "Easy one first. Can you read this word?"
+ },
+ {
+  "file": "l6-q2",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "Next one. What does it say?"
+ },
+ {
+  "file": "l6-q3",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "A bit longer. Read it out loud."
+ },
+ {
+  "file": "l6-q4",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "Harder. Can you read this one?"
+ },
+ {
+  "file": "l6-q5",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "The final boss. You say it in every salah. Read it!"
+ },
+ {
+  "file": "l6-end",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.05,
+  "text": "How far did you get? Comment your level below, and send this to someone learning to read Arabic."
+ }
+]

@@ -265,3 +265,14 @@ async function cloudMarkPractiseDone(dateISO){
     { onConflict: 'user_id' });
   if (error) console.warn('mark practise done failed', error.message);
 }
+
+/* In the app, a sign-in link (the confirm-email link, Google / Apple) can arrive while any page is open:
+   pass it to the sign-in page, which finishes signing in (login.html, appBack). */
+(function(){
+  const C = window.Capacitor;
+  if (!(C && C.isNativePlatform && C.isNativePlatform()) || /login\.html/.test(location.pathname)) return;
+  const App = (C.Plugins && C.Plugins.App) || C.registerPlugin('App');
+  App.addListener('appUrlOpen', ({ url }) => {
+    if (url && url.startsWith('com.rafiqarabic.app://login')) location.href = 'login.html?back=' + encodeURIComponent(url);
+  });
+})();

@@ -40,7 +40,7 @@ def main():
         c, p = page_for(b, errors, viewport={"width": 390, "height": 844}, has_touch=True)
         p.goto(BASE + "index.html"); p.wait_for_timeout(600)
         ok.append(("phone: no sideways scroll", p.evaluate("document.documentElement.scrollWidth") <= 390))
-        cta = p.locator(".hero .cta .btn")
+        cta = p.locator(".hero .cta .btn:visible")   # the App Store button shows only on iPhone
         ok.append(("one button at the top, to Create account", cta.count() == 1 and cta.get_attribute("href") == "login.html?mode=signup"))
         nc = p.evaluate("(() => { const r = document.querySelector('.nocard').getBoundingClientRect(); return [r.bottom, document.querySelector('.nocard').textContent]; })()")
         ok.append(("'no card' right under it, on the first screen of a short in-app browser (bottom %dpx)" % nc[0], nc[0] < 664 and "no card" in nc[1]))

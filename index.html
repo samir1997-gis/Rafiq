@@ -347,7 +347,11 @@ footer.land{border-top:1px solid var(--rule);padding:26px;text-align:center;colo
   </div>
   <div class="cta">
     <a class="btn" href="login.html?mode=signup">Start your free week</a>
+    <style>#iosApp[hidden]{display:none}</style>
+    <a class="btn ghost" id="iosApp" href="https://apps.apple.com/app/rafiq-arabic/id6843005265" hidden>Get the iPhone app</a>
   </div>
+  <script>/* the App Store button, only on iPhone and iPad */
+    if(/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1)) document.getElementById('iosApp').hidden=false;</script>
   <p class="nocard">7 days free · no card · nothing is charged when it ends</p>
 </header>
 <section class="section taster" id="taster" aria-label="Try it: your first Arabic words">
@@ -542,7 +546,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <!-- already signed in? go straight to Home -->
 <script src="taster.js?v=3" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="auth.js?v=12"></script>
+<script src="auth.js?v=13"></script>
 <script src="plan.js?v=20261104store"></script>
 <script>
 (async ()=>{
