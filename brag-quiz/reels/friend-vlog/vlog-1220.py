@@ -20,7 +20,7 @@ SPANS = [
                   (11.9, "الحَمْدُ لِلّهِ عَلى نِعْمَةِ", "Alhamdulillah for the blessing"), (14.32, "الصَّدِيقِ الطَّيِّبِ", "of a good friend.")]),
 ]
 HOOK = "SIMPLE ARABIC YOU CAN USE {\\c&H0000D4FF&}TONIGHT"
-HOOK2 = "MY EVENING, IN ARABIC"
+HOOK2 = "MY EVENING, IN UNDER 20 SECONDS"
 END = "HOW MUCH DID YOU UNDERSTAND? COMMENT BELOW"
 # framed 1.25× in from the top: the phone in his hand at the bottom of the shot is out
 CROP = "crop=iw*0.8:ih*0.8:iw*0.04:0"
