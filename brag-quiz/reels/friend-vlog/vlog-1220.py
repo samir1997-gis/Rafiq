@@ -24,9 +24,11 @@ HOOK2 = "MY EVENING, IN UNDER 20 SECONDS"
 END = "HOW MUCH DID YOU UNDERSTAND? COMMENT BELOW"
 # framed 1.25× in from the top: the phone in his hand at the bottom of the shot is out
 CROP = "crop=iw*0.8:ih*0.8:iw*0.04:0"
-GRADE = ("eq=brightness=0.035:gamma=1.10:contrast=1.06:saturation=1.12,"
+# night footage: grain cleaned first (hqdn3d), the shadows lifted less, only a touch of sharpening on the light (none on colour):
+# the first grade lifted and sharpened the dusk grain into blotches on his face (owner, 20 Dec)
+GRADE = ("hqdn3d=5:4:8:6,eq=brightness=0.02:gamma=1.07:contrast=1.05:saturation=1.10,"
          "curves=r='0/0 0.3/0.31 0.7/0.73 1/0.98':g='0/0.01 0.3/0.3 0.7/0.7 1/0.97':b='0/0.04 0.3/0.31 0.7/0.68 1/0.94',"
-         "vibrance=intensity=0.15,unsharp=5:5:0.35,vignette=PI/6")
+         "vibrance=intensity=0.12,unsharp=5:5:0.15:5:5:0,vignette=PI/6")
 
 ts = lambda t: f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
 ass = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", "WrapStyle: 0", "",
