@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The evening vlog, his own cut (Drive: RAW/vlog/1220.mp4), captioned and graded exactly as vlog.py. The evening vlog in Arabic (owner, 20 Dec 2026: "edit it similar to the Madinah vlog. colour grade, interesting hook on screen, captions
+"""The evening vlog, his own cut (Drive: RAW/vlog/1220.mp4; run on fix-sadiq-1220.py output), captioned and graded exactly as vlog.py. The evening vlog in Arabic (owner, 20 Dec 2026: "edit it similar to the Madinah vlog. colour grade, interesting hook on screen, captions
 in both Arabic and English, English more prominent"). Drive: RAW/DJI_20261220195949_0168_D.MP4.
 He tells his evening in simple Arabic, thinking between words. As in the Madinah vlog: his takes in order, his own sound, no sfx or zooms;
 one clean take of each line, cut while he looks at the camera (his repeats, false starts and phone checks are out). Captions:
