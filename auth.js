@@ -77,6 +77,17 @@ function staleSession(session){
   return !!(at && new Date(at) < new Date(SIGN_IN_AGAIN_BEFORE));
 }
 
+/* Where someone with no session goes. In the app, a phone that has never had anyone signed in starts with the first
+   lesson as a guest, and the account comes at the end to keep it (onboarding.html?guest=1); once that lesson is done it's
+   Create account, and once anyone has signed in on this phone it's the sign-in page. The website is unchanged. */
+function firstStop(){
+  const C = window.Capacitor, app = !!(C && C.isNativePlatform && C.isNativePlatform());
+  let seen = true, lesson = false;
+  try { seen = !!localStorage.getItem('rafiq_signed_in'); lesson = localStorage.getItem('rafiq_guest_lesson') === '1'; } catch(_) {}
+  if (!app || seen) return 'login.html';
+  return lesson ? 'login.html?mode=signup' : 'onboarding.html?guest=1';
+}
+
 /* Guard a page: if nobody is logged in, bounce to the login page.
    Also enforces the idle timeout. Call near the top of a protected page. */
 async function requireLogin(){
@@ -84,7 +95,7 @@ async function requireLogin(){
   try {
     const { data } = await sb.auth.getSession();
     if (!data || !data.session) {
-      window.location.href = 'login.html';
+      window.location.href = firstStop();
       return null;
     }
     if (staleSession(data.session)) {
@@ -101,6 +112,7 @@ async function requireLogin(){
       return null;
     }
     markActive();                             // fresh activity: reset the idle clock
+    try { localStorage.setItem('rafiq_signed_in', '1'); } catch(_) {}   // this device has had an account (firstStop)
     saveSource(data.session.user);
     // the Rafiq team's own devices aren't counted in the visits (the beacon in each page checks this, #191)
     if ((data.session.user.app_metadata || {}).admin === true) { try { localStorage.setItem('rafiq_team', '1'); } catch(_) {} }
