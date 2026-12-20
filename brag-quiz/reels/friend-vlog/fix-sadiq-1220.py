@@ -12,11 +12,12 @@ KEEP_TO = 14.56      # end of his ṣ
 Q_FROM = 15.00       # his own q (closure, then the release into "aṭ-ṭayyib"), kept from here on
 TAKE = (3.85, 4.12)  # "-adī" in his صديقي (first line)
 STRETCH = 0.75       # slowed a little (pitch and voice kept) towards the length of his "-ādi"; the q closure is held for the rest
+CLOSURE = (15.01, 15.09)   # his q closure, near silence, before the release at 15.11
 XF = 0.008
 T = tempfile.mkdtemp()
 
 def wav(path, ss=None, t=None, af=None):
-    cmd = ["ffmpeg", "-v", "error", "-y"] + (["-ss", str(ss)] if ss is not None else []) + ["-i", path] + (["-t", str(t)] if t else [])
+    cmd = ["ffmpeg", "-v", "error", "-y"] + (["-ss", str(ss)] if ss is not None else []) + (["-t", str(t)] if t else []) + ["-i", path]   # -t on the input: the stretch makes it longer
     cmd += (["-af", af] if af else []) + ["-vn", "-ac", "2", "-ar", "44100", "-c:a", "pcm_s16le", f"{T}/x.wav"]
     subprocess.run(cmd, check=True)
     w = wave.open(f"{T}/x.wav"); return np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, 2).astype(np.float32)
@@ -29,12 +30,15 @@ n = len(piece)
 ramp = np.linspace(0, 1, x)[:, None]
 piece[:x] = full[a - x:a] * (1 - ramp) + piece[:x] * ramp            # out of his ṣ
 end = a - x + n                                                        # where "-adī" ends
-hold = full[q:q + (q - end + x)].copy() if q > end else full[q:q]     # his q closure (near silence), stretched to fill to Q_FROM
+assert end < q, "the stretched -adī runs past his q"
 out = full.copy()
 out[a - x:end] = piece
-if len(hold):
-    hold[:x] = piece[-x:] * (1 - ramp) + hold[:x] * ramp
-    out[end - x:q] = hold[:q - end + x]
+# from there to his q: the hush of his own q closure (CLOSURE, before the release), repeated as needed, never the release itself
+c = full[int(CLOSURE[0] * sr):int(CLOSURE[1] * sr)]
+fill = np.concatenate([c] * (int((q - end) / len(c)) + 2))[:q - end + 2 * x].copy()
+fill[:x] = piece[-x:] * (1 - ramp) + fill[:x] * ramp
+fill[-x:] = fill[-x:] * (1 - ramp) + full[q:q + x] * ramp
+out[end - x:q + x] = fill
 w = wave.open(f"{T}/fixed.wav", "wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr)
 w.writeframes(np.clip(out, -32768, 32767).astype(np.int16).tobytes()); w.close()
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", SRC, "-i", f"{T}/fixed.wav", "-map", "0:v:0", "-map", "1:a:0",
