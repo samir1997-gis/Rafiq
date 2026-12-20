@@ -41,7 +41,7 @@ def main():
         p.goto(BASE + "index.html"); p.wait_for_timeout(600)
         ok.append(("phone: no sideways scroll", p.evaluate("document.documentElement.scrollWidth") <= 390))
         cta = p.locator(".hero .cta .btn:visible")   # the App Store button shows only on iPhone
-        ok.append(("one button at the top, to Create account", cta.count() == 1 and cta.get_attribute("href") == "login.html?mode=signup"))
+        ok.append(("one button at the top, to the first lesson (account at the end)", cta.count() == 1 and cta.get_attribute("href") == "onboarding.html?guest=1"))
         nc = p.evaluate("(() => { const r = document.querySelector('.nocard').getBoundingClientRect(); return [r.bottom, document.querySelector('.nocard').textContent]; })()")
         ok.append(("'no card' right under it, on the first screen of a short in-app browser (bottom %dpx)" % nc[0], nc[0] < 664 and "no card" in nc[1]))
         # the bar that keeps the button in reach (#210)
@@ -54,11 +54,11 @@ def main():
         at("#taster .tst-card"); taster_off = not on()
         at("#pricing .freeweek"); pricing_off = not on()
         ok.append(("phone: no bar at the top; after scrolling past the button it's there, at the bottom, to Create account (%s)" % bar,
-                   top_off and mid_on and abs(bar[1] - bar[2]) < 2 and go == "login.html?mode=signup"))
+                   top_off and mid_on and abs(bar[1] - bar[2]) < 2 and go == "onboarding.html?guest=1"))
         ok.append(("…and it steps aside over the taster and the pricing box", taster_off and pricing_off))
         p.evaluate("scrollTo(0,0)")
         ok.append(("the pricing starts with the free week, no card", "no card" in p.inner_text("#pricing .freeweek")
-                   and p.get_attribute("#pricing .freeweek a", "href") == "login.html?mode=signup"))
+                   and p.get_attribute("#pricing .freeweek a", "href") == "onboarding.html?guest=1"))
         hidden = p.evaluate("[...document.querySelectorAll('.reveal')].filter(e => getComputedStyle(e).opacity === '0').length")
         ok.append(("phone: sections further down wait to fade in (%d)" % hidden, hidden > 5))
         cols = p.evaluate("getComputedStyle(document.querySelector('.tiles')).gridTemplateColumns.split(' ').length")

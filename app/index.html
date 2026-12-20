@@ -10,7 +10,7 @@
 (function(){
   var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var q = location.search || '?utm_source=app-link';
-  var to = IOS ? 'https://apps.apple.com/app/rafiq-arabic/id6843005265' : '/' + q;
+  var to = IOS ? 'https://apps.apple.com/app/rafiq-arabic/id6843005265' : '/onboarding.html?guest=1&' + q.slice(1);   // others: straight into the first lesson, account at the end
   setTimeout(function(){ location.replace(to); }, 150);   // a moment for the visit to be counted
 })();
 </script>
@@ -18,4 +18,4 @@
 a{display:inline-block;margin:8px;padding:12px 22px;border-radius:999px;background:#2E7263;color:#F1ECE0;text-decoration:none;font-weight:600}
 @media (prefers-color-scheme:dark){body{background:#1B1815;color:#F1ECE0}}</style>
 </head><body><div><p>Opening Rafiq…</p>
-<a href="https://apps.apple.com/app/rafiq-arabic/id6843005265">Get the iPhone app</a><a href="/">Start on the website</a></div></body></html>
+<a href="https://apps.apple.com/app/rafiq-arabic/id6843005265">Get the iPhone app</a><a href="/onboarding.html?guest=1">Start your first lesson</a></div></body></html>
