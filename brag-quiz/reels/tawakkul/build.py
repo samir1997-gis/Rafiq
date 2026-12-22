@@ -10,7 +10,7 @@ import json, os, re, subprocess, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE))); OUT = os.path.join(HERE, "out"); STOP = os.environ.get("VERSION") == "stop"; VO = os.path.join(ROOT, "brag-quiz/voice/tawakkul")
 if STOP: OUT = os.path.join(OUT, "stop"); os.makedirs(OUT, exist_ok=True)                    # version B: the "STOP" hook, a feeling in every line
-VOICE = lambda n: os.path.join(VO + ("-stop" if STOP and n not in ("w1", "w2", "a") else ""), n)
+VOICE = lambda n: os.path.join(VO + ("-stop" if STOP and n not in ("w1", "w2", "a", "or") else ""), n)
 SR = 48000; CREAM, GOLD, INK, TEAL, RED = "#FFF6E2", "#F4C04E", "#14232A", "#2E7263", "#E5482F"
 def load(f, tempo=1.0):
     af = ["-af", f"atempo={tempo}"] if tempo != 1 else []
@@ -21,8 +21,8 @@ def lufs(x):
 # line: (gap before it, tempo)
 ORDER = [("h1b", .04, 1.14), ("h2", .06, 1.16), ("w1", .14, 1), ("c1", .08, 1.12), ("w2", .20, 1), ("c2", .08, 1.12), ("q2", .20, 1.14), ("a", .18, 1.06), ("c3x", .14, 1.05),
          ("e1", .30, 1.12), ("w1", .10, 1.08), ("or", .05, 1.1), ("w2", .05, 1.08), ("e2", .12, 1.12)]
-def tight(x, keep=.13):                                                    # pauses inside a line cut down to `keep`; returns the sound and where each cut fell
-    q = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, "same")) < 10 ** (-40 / 20); out, cuts, i, n = [], [], 0, len(x)
+def tight(x, keep=.10 if STOP else .13):                                                    # pauses inside a line cut down to `keep`; returns the sound and where each cut fell
+    q = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, "same")) < 10 ** ((-33 if STOP else -40) / 20); out, cuts, i, n = [], [], 0, len(x)
     ed = np.flatnonzero(np.diff(np.r_[0, q.astype(int), 0]))
     for a, b in zip(ed[::2], ed[1::2]):
         if a > 0 and b < n and b - a > (keep + .04) * SR: h = int(keep * SR / 2); out.append(x[i:a + h]); cuts.append((a + h, b - h)); i = b - h
@@ -30,9 +30,10 @@ def tight(x, keep=.13):                                                    # pau
     for o in out[:-1]: o[-f:] *= np.linspace(1, 0, f)
     for o in out[1:]: o[:f] *= np.linspace(0, 1, f)
     return np.concatenate(out), cuts
+if STOP: ORDER = [(n, g, {"h1b": 1.16, "h2": 1.22, "c1": 1.14, "c2": 1.22, "q2": 1.18, "e1": 1.18, "e2": 1.2}.get(n, k)) for n, g, k in ORDER]   # gentler on the acted lines
 LINES, L, W, t = [], {}, {}, 0.0
 for i, (n, gap, tempo) in enumerate(ORDER):
-    src = {"c3x": os.environ.get("C3", "c3c")}.get(n, n); x = load(VOICE(src) + ".mp3", tempo)
+    src = {"c3x": "c3c", "q2": os.environ.get("Q2", "q2b") if STOP else "q2"}.get(n, n); x = load(VOICE(src) + ".mp3", tempo)
     e = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, "same")); on = np.where(e > 10 ** (-42 / 20))[0]; a, b = max(0, on[0] - int(.02 * SR)), min(len(x), on[-1] + int(.07 * SR))
     x, cuts = tight(x[a:b].copy()); f = int(.012 * SR); rm = lambda s: max(0, s - sum((min(v, s * SR) - u) / SR for u, v in cuts if s * SR > u)); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); x *= 10 ** ((-17 - lufs(x)) / 20)      # every line, Callum's or Rafiq's, at one level
     t += gap; k = n if n not in L else n + "_2"; L[k] = round(float(t), 3); W[k] = [(w, float(rm(max(0, s / tempo - a / SR))), float(rm(en / tempo - a / SR))) for w, s, en in json.load(open(VOICE(src) + ".words.json"))]
@@ -111,7 +112,7 @@ h = lambda i, w: f'<span class="w" id="hk{i}" style="opacity:.86">{w}</span>'
 HOOK = f""" <div class="t rd" id="never" style="top:205px;font-size:350px;line-height:1;text-shadow:0 10px 0 #5e140a,0 24px 60px rgba(0,0,0,.7)">STOP</div>
  <div class="t" style="top:560px;font-size:108px">{h(0,'having')} {h(1,'“tawakkul”')}</div>
  <div class="t" id="hkA" style="top:715px;font-size:84px"><span class="w hid" id="hk2">You left your camel</span><br><span class="w g hid" id="hk3" style="font-size:116px">untied</span></div>
- <div class="t" style="top:715px;font-size:84px"><span class="w hid" id="hk4">That’s</span> <span class="w rd hid" id="hk5" style="font-size:170px">NOT</span><br><span class="w hid" id="hk6" style="font-size:104px">tawakkul</span></div>""" if STOP else f""" <div class="t rd" id="never" style="top:225px;font-size:290px;line-height:1;text-shadow:0 10px 0 #5e140a,0 24px 60px rgba(0,0,0,.7)">NEVER</div>
+ <div class="t" style="top:715px;font-size:84px"><span class="w hid" id="hk4">That’s</span> <span class="w rd hid" id="hk5" style="font-size:136px">NOT</span> <span class="w hid" id="hk6">tawakkul</span></div>""" if STOP else f""" <div class="t rd" id="never" style="top:225px;font-size:290px;line-height:1;text-shadow:0 10px 0 #5e140a,0 24px 60px rgba(0,0,0,.7)">NEVER</div>
  <div class="t" style="top:545px;font-size:104px">{h(0,'leave')} {h(1,'your')} {h(2,'camel')}<br>{h(3,'UNTIED')}</div><div class="t" style="top:795px;font-size:82px">and {h(4,'call')} {h(5,'it')} {h(6,'tawakkul')}</div>
  <svg class="fx" viewBox="0 0 1080 1920"><path id="circ" pathLength="1" d="M 590 842 C 600 780 930 770 962 838 C 985 910 620 925 582 858 C 570 815 700 778 860 786" fill="none" stroke="{GOLD}" stroke-width="9" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/></svg>"""
 body = f"""<canvas id="gl" width="1080" height="1920"></canvas><div class="fx" id="vig"></div><div class="fx" id="sunf" style="opacity:0;background:radial-gradient(circle at 60% 55%,#fff1c9,#ffb14a 45%,transparent 80%)"></div>
