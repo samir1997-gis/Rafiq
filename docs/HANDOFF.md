@@ -1,7 +1,65 @@
-# Handoff (4 Dec 2026)
+# Handoff (22 Dec 2026)
 
 Read this first in a new session. It carries what was decided in chat and what's still owed; everything else is in the repo
-(`CLAUDE.md`, `brag-quiz/IDEAS.md`, `brag-quiz/BROLL.md`, `docs/full-audit.md`, the issues).
+(`CLAUDE.md`, `brag-quiz/FORMATS.md`, `brag-quiz/IDEAS.md`, `docs/full-audit.md`, the issues). The 4 Dec notes further down still hold.
+
+## Session of 13–22 Dec: where things stand
+**Owed to the owner right now**
+1. **Metricool has lost Instagram and TikTok** (only YouTube is still linked on brand 7343307), so no post stats can be read. Owner reconnects at
+   https://app.metricool.com/brands/connections?blogId=7343307; then confirm with getBrandSettings and pull the friend vlog / tea reel stats
+   (IGRE23 views, IGRE30 skip rate, IGRE24 average watch, IGRE27 retention, IGRE21 shares).
+2. **The friend vlog and tea reel flopped (posted ~21 Dec).** Diagnosis given without data: no spoken English hook (the first sound is Arabic, so
+   UK viewers swipe), a dark first frame, a hook that doesn't name who it's for ("Muslims learning Arabic"), and two near-identical posts
+   competing. Offered and waiting on a yes: a new Edit 2 with a Callum voiceover hook at the start ("If you've been learning Arabic for the
+   Qur'an but can't say one sentence about your day, watch this"), opening on the bright café shot. Or the owner records the line himself.
+3. **App 1.0.2 (build 12)**: guest-first start (first lesson before the account) is in it; the owner tests on TestFlight, then submits for review.
+4. **Kanban**: this session's video work (friend vlog, tea clip, Drive tidy) has no issues yet. Make them and close them; open one for
+   "Re-edit friend vlog with a spoken hook" (priority next).
+5. Offered, not confirmed: the "iPhone app" sign-up tag and first-open counter; Meta Conversions API; the App Store campaign token (needs the
+   provider token); Rafiq's animated half for "Rafiq asks" (`brag-quiz/scripts/rafiq-asks.md`); the 7-day reels; the rating prompt and a keyword update.
+
+**Videos: the current files** (Drive "Rafiq videos", repo `brag-quiz/out/friend-vlog/`; scripts in `brag-quiz/reels/friend-vlog/`)
+- `FINAL friend vlog - edit 2 (with tea).mp4` (25 s): his own cut (Drive RAW/vlog/1220.mp4) with the café tea clip after "شربنا الشاي وصلّينا
+  المغرب". `vlog-tea.py edit2 TEA FIXED WORK`. Repo: `friend-vlog-edit2.mp4` (+ `-hevc` for sending in chat).
+- `FINAL friend vlog - 1220 (no tea).mp4` (16 s): `vlog-1220.py FIXED WORK`. Repo: `friend-vlog-1220.mp4`.
+- `FINAL tea clip.mp4` (9 s): `vlog-tea.py tea TEA WORK`; source is the owner's upload DJI_20261220185415_0163_D.MP4 (it was a chat upload,
+  not on Drive: ask for it again if needed). Repo: `tea.mp4`.
+- FIXED = `fix-sadiq-1220.py RAW/vlog/1220.mp4 fixed.mov`: he said الصّادِق; the audio now says الصَّدِيق, made from his own صديقي in line one
+  (the "-adī" slowed to fit, his own q closure held, so the lips stay in sync).
+- `friend-vlog.mp4` (repo only) is an older re-cut of RAW/DJI_..._0168 and is superseded.
+- Captions (TypeSafe): Edit 2 "Try it yourself: say your evening in 3 Arabic sentences in the comments 👇 I'll reply to every one."; 1220
+  "Alhamdulillah for good friends 🤍 Tag the friend you'd pray Maghrib with…"; tea "Simple Arabic you can use today ☕ Send this to your tea friend…".
+
+**How the owner wants edits (learned the hard way this session, keep it)**
+- **Watch the footage before cutting**, not just the transcript. Whole-file transcription merges repeats: transcribe each speech run on
+  its own (faster-whisper, numpy array input, `large-v3` beats `medium` on his Arabic; `medium` hallucinates "اشتركوا في القناة" on silence).
+  Check frames every 0.1–0.25 s at each cut: **never a glance at his phone, never a line said twice, no false starts**. Cut on the first and
+  last word while his eyes are on the camera. If the phone is in shot, crop it out (the friend vlogs use `crop=iw*0.8:ih*0.8:iw*0.04:0`).
+- When he says "no need to cut, I did it myself", only caption and grade. **Check his Arabic**: caption the correct form, and tell him
+  which words he said slightly wrong (للزيارة → لِزِيارَةِ; الصادق → الصَّدِيق).
+- **The grade must make footage look better.** Low-light clips: denoise first (`hqdn3d=5:4:8:6`), lift shadows gently, no colour sharpening.
+  The old dusk grade (gamma 1.10 + unsharp 0.35) turned the grain into blotches. Phone copies: 10-bit HEVC (`-pix_fmt yuv420p10le -crf 18`).
+- Keep a hook line true ("MY EVENING, IN UNDER 20 SECONDS" became "UNDER 30" once the tea went in); don't drop the line, change the number.
+- **One file per version, clearly named.** `tools/drive-upload.py` now trashes an older upload with the same name; name finals so the owner
+  can tell them apart.
+- Every video still follows "The standard for EVERY video" in FORMATS.md: the spoken English hook was missing from the friend vlogs, and that's
+  the likely reason they flopped.
+
+**Other work this session (all on wip; the website parts released to main with the owner's OK)**
+- Guest-first start: website (index.html, taster.js, /app smart link) and app (auth.js `firstStop()`, onboarding.html?guest=1).
+- rafiq-arabic.com/app smart link and the iOS-only App Store button. App 1.0.1 (build 11) and 1.0.2 (build 12).
+- App Store launch email to 72 accounts; offer codes RAFIQ10/COMPLETE10 share a limit of 10 (store webhook emails the owner).
+- Instagram audit (`brag-quiz/AUDIT-2026-12.md`): the audience is drifting to India/Tanzania; the owner wants Muslims in the UK, Europe,
+  US, Canada, Australia. Meta ads: country set to Australia, Canada, UK, US.
+- Scripts: `brag-quiz/scripts/tawakkul.md`, `brag-quiz/scripts/rafiq-asks.md`; FORMATS.md rule "hook → lock-in → body → rehook → body → CTA".
+
+**Setup notes from this session**
+- faster-whisper: pass a numpy array, not a filename; `cpu_threads=2`. ffmpeg on 4K gets killed for memory: cut each span to its own file,
+  concat, then grade in one pass with `-threads 2`.
+- Python playwright pinned to 1.63.0 to match the installed Chromium.
+- Codemagic: start TestFlight builds by API (`POST https://api.codemagic.io/builds`, appId 6aec9e13a0a8ad679f23fc1c, workflowId ios-release, branch wip).
+
+# Earlier notes (4 Dec 2026)
 
 ## Setup
 - Start sessions with **samir1997-gis/Rafiq** as the source (the repo was transferred there early on; sessions started under the old
