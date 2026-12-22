@@ -1,0 +1,14 @@
+# Tawakkul reel, 22 Dec 2026: does holding the answers back keep people? The first script's order (answers early) against the rewrite (scripts/tawakkul-samir.md).
+# Run: TYPE_SAFE_KEY=... python3 tools/typesafe-exp/tawakkul_order.py
+exec(open("tools/typesafe-exp/tawakkul_hook2.py").read().split("H = {")[0])
+CTX = "The full script of a 45-second talking Reel by a young British Muslim who teaches Arabic. "
+H = {"early": "What you think is tawakkul could be ruining your life. I'll show you why. But first, what does the word mean? Three letters: waw, kaf, lam. To hand something over to someone you trust. You already say it: hasbunallahu wa ni'mal wakil. But a man once asked the Prophet about his camel. Should I tie her and trust Allah, or leave her loose and trust Allah? He said: tie her, and trust. So doing nothing and saying 'Allah will sort it out' is not tawakkul. That's tawaakul. You apply, you revise, then you leave the result to Allah. That is tawakkul. A lot of us have tawaakul, because we never tied the camel. What's the camel you haven't tied?",
+     "held": "What you think is tawakkul could be ruining your life. There's another word that sounds almost exactly the same, and I think it's the one a lot of us actually have. A man comes to the Prophet with his camel. He asks: do I tie her and trust Allah, or leave her loose and trust Allah? What would you say? Because look at the word. Waw, kaf, lam: to hand your affairs over to someone. Like hasbunallahu wa ni'mal wakil. So you hand it over and leave the camel loose, right? No. He said: tie her, and trust. So what do you call it when you don't tie her? Tawaakul. One stretched sound. No revision, no applications, just 'Allah will sort it out'. Tawakkul is when you tie the camel first, and then leave the result to Allah. So what's the camel you haven't tied?"}
+WHO = {"uk22": "a 22-year-old British Muslim scrolling Instagram", "uk34": "a 34-year-old British Muslim learning Arabic", "revert": "a 28-year-old revert in the UK"}
+Q = {k: {"type": "score", "instructions": f"`ctx` `h` Viewer: `who`. {q}", "criteria": c} for k, q, c in (
+    ("finish", "How likely are they to watch to the very end?", ["Very unlikely", "Unlikely", "Likely", "Very likely"]),
+    ("curious", "Halfway through, how much do they still want an answer they haven't been given?", ["Not at all", "A little", "Quite a lot", "Very much"]),
+    ("clear", "By the end, how clearly do they understand the difference between the two words?", ["Not at all", "Vaguely", "Clearly", "Very clearly"]))}
+jobs = [(k, w, n) for k in H for w in WHO for n in range(2)]
+with ThreadPoolExecutor(12) as ex: res = list(ex.map(lambda j: (j, ask({"ctx": CTX, "h": H[j[0]], "who": WHO[j[1]]}, Q)["answers"]), jobs))
+for k in H: print(k, {q: round(sum(a[q]["score"] for (kk, w, n), a in res if kk == k) / 6, 2) for q in Q})

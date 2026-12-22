@@ -22,6 +22,8 @@ Applies to every video and every script, animated or filmed: quizzes, word stori
    Never a general reminder ("don't have regret"), never a hook reused within a month. Test 3-6 with TypeSafe.
 2. **Lock-in (2-5 s):** one line saying what they get if they stay ("By the end you'll know…", "Stay for the second one…").
 3. **Body 1:** the one idea, shown, not only said (the Arabic on screen, word by word).
+   **Ask, don't answer yet (owner, 22 Dec 2026).** Put a question in their head early and answer it later in the video, not straight away.
+   Keep at least one question open until the last third, open a new one (the rehook) before or as you close one, and never let the hook give away the payoff.
 4. **Rehook (~10-15 s):** one line that restarts curiosity ("But the Prophet ﷺ answered it in two words…").
 5. **Body 2:** the payoff. (A third body block only if the video is long; aim for 20-35 s.)
 6. **CTA that fits the video:**
