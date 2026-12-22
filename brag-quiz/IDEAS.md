@@ -10,6 +10,7 @@ Posts are for reach and engagement first; follows bring people to the site over 
 **Why the week of 15 Dec flopped (Metricool, 19 Dec 2026): the first 3 seconds, the length, and the schedule.**
 - Skip rate (swiped away in the first 3 s) jumped from 40-65% (Oct-Nov) to **80-89%**; average watch fell from 8-15 s to **3-4 s**;
   views fell from 2,000-11,000 to 370-1,500.
+- **Made 22 Dec 2026 (#403):** `h12-tawakkul`, tawakkul vs tawākul, tie your camel, in 3D (`reels/tawakkul/`). Two hooks to compare as trial reels: `-never` (35 s, TypeSafe 7.48 of 9) and `-stop` (40 s, acted voice, 6.36); a third with Samir on camera is scripted (`scripts/tawakkul-samir.md`), not filmed.
 - **Too long:** the new reels run 58-68 s (g14, g15, muaddib) and 125 s (kahf). The quizzes that worked were about 24 s (g4-past-i).
   **Rule: 20-35 s. One idea. If it needs more, it's two videos.**
 - **The same hook twice:** g14 and g15 both open on "MOST people learn Arabic for years", which isn't about either video. Followers
