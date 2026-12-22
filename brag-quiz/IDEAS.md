@@ -10,7 +10,6 @@ Posts are for reach and engagement first; follows bring people to the site over 
 **Why the week of 15 Dec flopped (Metricool, 19 Dec 2026): the first 3 seconds, the length, and the schedule.**
 - Skip rate (swiped away in the first 3 s) jumped from 40-65% (Oct-Nov) to **80-89%**; average watch fell from 8-15 s to **3-4 s**;
   views fell from 2,000-11,000 to 370-1,500.
-- **Made 22 Dec 2026 (#403):** `h12-tawakkul`, tawakkul vs tawākul, tie your camel, in 3D (`reels/tawakkul/`). Two hooks to compare as trial reels: `-never` (35 s, TypeSafe 7.48 of 9) and `-stop` (40 s, acted voice, 6.36); a third with Samir on camera is scripted (`scripts/tawakkul-samir.md`), not filmed.
 - **Too long:** the new reels run 58-68 s (g14, g15, muaddib) and 125 s (kahf). The quizzes that worked were about 24 s (g4-past-i).
   **Rule: 20-35 s. One idea. If it needs more, it's two videos.**
 - **The same hook twice:** g14 and g15 both open on "MOST people learn Arabic for years", which isn't about either video. Followers
@@ -21,6 +20,8 @@ Posts are for reach and engagement first; follows bring people to the site over 
   **Rule: one reel a day at 10:00, no gaps over two days.**
 - Still working: practical salah (the opening du'a: 11,000 and 7,400; "the first deed": 5,100), the owner on camera abroad (Umrah
   vlog 3,800, Madinah phrases 3,400), Bilal / aḥad (3,300). Make more of these.
+
+**Made 22 Dec 2026 (#403):** `h12-tawakkul`, tawakkul vs tawākul, tie your camel, in 3D (`reels/tawakkul/`). Two hooks to compare as trial reels: `-never` (35 s, TypeSafe 7.48 of 9) and `-stop` (40 s, acted voice, 6.36); a third with Samir on camera is scripted (`scripts/tawakkul-samir.md`), not filmed.
 
 **What the numbers say (the audit, #383, Instagram 10 Oct to 16 Nov 2026, about 80 reels):**
 - A typical reel gets 1,500 to 2,500 views. "Learn this now" content travels furthest: the alphabet pronunciation reel (29 Oct)
