@@ -1,0 +1,142 @@
+[
+ {
+  "file": "h1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[shouting] NEVER confuse tawakkul with THIS word!"
+ },
+ {
+  "file": "h2",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[low, tense] One KEEPS your camel. [sharp] One LOSES it."
+ },
+ {
+  "file": "q",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[worried] Do I TIE my camel... or just trust Allah? [intrigued] A man asked the Prophet, peace be upon him, EXACTLY that."
+ },
+ {
+  "file": "wr",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[confident] If you really trust Allah, you let GO of the rope... [unsure] right?"
+ },
+ {
+  "file": "no",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[shouting] NO! [firmly] He said..."
+ },
+ {
+  "file": "tie",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[firm, certain] Tie it. [warm, awed] AND trust."
+ },
+ {
+  "file": "c1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[encouraging] Revise. Apply. Do YOUR part. [soft, relieved] THEN leave the result to Allah."
+ },
+ {
+  "file": "gp",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[curious, leaning in] So what do you call it... when you DROP the rope, and call it trust?"
+ },
+ {
+  "file": "c2",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[serious] One stretched sound... [quiet, sad] and the camel's gone."
+ },
+ {
+  "file": "e",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[challenging] So this week... was your camel TIED? Or loose? [friendly] One word, in the comments."
+ },
+ {
+  "file": "h1b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[shouting] NEVER confuse tawakkul with THIS word!"
+ },
+ {
+  "file": "h2b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[low, tense] One KEEPS your camel. [sharp] One LOSES it."
+ },
+ {
+  "file": "qb",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[worried] Do I TIE my camel... or just trust Allah? [intrigued] A man asked the Prophet, peace be upon him, EXACTLY that."
+ },
+ {
+  "file": "wrb",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[confident] If you really trust Allah, you let GO of the rope... [unsure] right?"
+ },
+ {
+  "file": "nob",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[shouting] NO! [firmly] He said..."
+ },
+ {
+  "file": "tieb",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[firm, certain] Tie it. [warm, awed] AND trust."
+ },
+ {
+  "file": "c1b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[encouraging] Revise. Apply. Do YOUR part. [soft, relieved] THEN leave the result to Allah."
+ },
+ {
+  "file": "gpb",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[curious, leaning in] So what do you call it... when you DROP the rope, and call it trust?"
+ },
+ {
+  "file": "c2b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[serious] One stretched sound... [quiet, sad] and the camel's gone."
+ },
+ {
+  "file": "eb",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[challenging] So this week... was your camel TIED? Or loose? [friendly] One word, in the comments."
+ }
+]
