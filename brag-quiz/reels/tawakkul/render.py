@@ -4,7 +4,7 @@
 import os, subprocess, sys, time
 from concurrent.futures import ProcessPoolExecutor
 from playwright.sync_api import sync_playwright
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "stop" if os.environ.get("VERSION") == "stop" else ""); FPS = 30
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", os.environ.get("VERSION", "")); FPS = 30
 def page(p):
     b = p.chromium.launch(executable_path="/opt/pw-browsers/chromium" if os.path.exists("/opt/pw-browsers/chromium") else None, args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--allow-file-access-from-files"])
     pg = b.new_page(viewport={"width": 1080, "height": 1920}); pg.on("pageerror", lambda e: print("PAGE ERROR", e, flush=True)); pg.goto("file://" + os.path.join(OUT, "index.html")); pg.evaluate("document.fonts.ready.then(()=>frame(0))"); pg.wait_for_timeout(400); return b, pg

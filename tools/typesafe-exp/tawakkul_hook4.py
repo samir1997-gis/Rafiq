@@ -11,6 +11,7 @@ H = {"never": "NEVER say you have tawakkul until you've heard this!", "stop": "S
      "think": "What YOU think is tawakkul might be something else completely.",
      "stop_think": "STOP! What you call tawakkul might be something else completely.",
      "stop_wait": "STOP calling it tawakkul! It might be the word that sounds just like it.",
+     "stop_taw": "STOP having tawaakul! I did NOT say tawakkul.",
      "never_old": "NEVER leave your camel untied and call it tawakkul.", "stop_old": "STOP having tawakkul! You left your camel untied. That's NOT tawakkul!"}
 exec(run)
 o = open("tools/typesafe-exp/tawakkul_order.py").read(); a, b = o.index("H = {"), o.index("WHO = {")
