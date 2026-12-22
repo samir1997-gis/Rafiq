@@ -1,0 +1,119 @@
+[
+ {
+  "file": "a-h1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[shouting] NEVER say you have tawakkul [normal] until you've heard this!"
+ },
+ {
+  "file": "a-h2",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.1,
+  "text": "There's another word that sounds almost the same. And it might be the one you've got."
+ },
+ {
+  "file": "a-wr",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.1,
+  "text": "Trusting Allah means you leave it loose... right?"
+ },
+ {
+  "file": "a-no",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[firmly] No! He said..."
+ },
+ {
+  "file": "a-gp",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.1,
+  "text": "So what do you call it... when you DON'T tie it?"
+ },
+ {
+  "file": "a-c2",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.1,
+  "text": "One stretched sound. You do nothing, and call it trust."
+ },
+ {
+  "file": "a-e",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.1,
+  "text": "So, which one was your week? Comment below. And send this to the friend who never ties the camel."
+ },
+ {
+  "file": "b-h1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[frustrated] [shouting] STOP! [exasperated] That might NOT be tawakkul!"
+ },
+ {
+  "file": "b-h1b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[angry] [shouting] STOP! That might NOT be tawakkul!"
+ },
+ {
+  "file": "b-h2",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[exasperated] There's another word that sounds almost the SAME. [serious] And it might be the one YOU'VE got."
+ },
+ {
+  "file": "b-wr",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[confidently] Trusting اللّٰه means you leave it loose... [unsure] right?"
+ },
+ {
+  "file": "b-wrb",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[confidently] Trusting Allah means you leave it loose... [unsure] right?"
+ },
+ {
+  "file": "b-no",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[shouting] NO! [firmly] He said..."
+ },
+ {
+  "file": "b-gp",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[curious, leaning in] So what do you call it... when you DON'T tie it?"
+ },
+ {
+  "file": "b-c2",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[sarcastic] One stretched sound. You do nothing... and call it trust."
+ },
+ {
+  "file": "b-e",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[challenging] So which one was YOUR week? [friendly] Comment below. [playful, laughing] And send this to the friend who NEVER ties the camel!"
+ }
+]
