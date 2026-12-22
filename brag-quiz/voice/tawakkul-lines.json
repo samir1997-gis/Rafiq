@@ -83,5 +83,52 @@
   "style": 0.45,
   "speed": 1.08,
   "text": "So which one was your week? Comment تَوَكُّل, or تَواكُل. And send this to the friend who never ties the camel."
+ },
+ {
+  "file": "q2",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.1,
+  "text": "But a man asked the Prophet, peace be upon him... Should I tie my camel? Or leave it loose, and trust Allah?"
+ },
+ {
+  "file": "c3b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.1,
+  "text": "Tie it... AND trust."
+ },
+ {
+  "file": "c3c",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "Tie it... [shouting] AND trust!"
+ },
+ {
+  "file": "or",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.1,
+  "text": "Or..."
+ },
+ {
+  "file": "e1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.1,
+  "text": "So... which one was your week?"
+ },
+ {
+  "file": "e2",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.1,
+  "text": "Comment below. And send this to the friend who never ties the camel."
  }
 ]
