@@ -172,12 +172,12 @@ function look(p, q, fov) { cam.position.copy(p); cam.fov = fov; cam.updateProjec
 const col = (a, b, k) => new THREE.Color(a).lerp(new THREE.Color(b), k);
 
 function update(t) {
-  const shot = t < TM.lock ? "hook" : t < TM.tk ? "lock" : t < TM.tl ? "plant" : t < TM.q ? "idle" : t < TM.ans ? "ask" : t < TM.sun0 ? "tie" : "sun";
+  let shot = "hook"; for (const [n, s] of TM.shots) if (t >= s) shot = n;                          // the order of the scenes comes from build.py
   const farm = shot === "plant" || shot === "idle", cx = farm ? FARM : 0;
-  const day = shot === "sun" ? io(TM.sun0, 1.5, t) : shot === "plant" ? .0 : 0;
+  const day = shot === "sun" ? io(TM.sun0, 1.5, t) : shot === "plant" || shot === "end" ? 1 : 0, night = shot === "lock" || shot === "gap";
   // light
   skyU.uDay.value = day; skyU.uT.value = t; skyU.uSun.value.set(.10, mix(-.05, .125, io(TM.sun0, 3.2, t)), -1).normalize(); skyU.uMoonR.value = shot === "hook" ? .125 : .07;
-  const md = shot === "hook" ? V(-.06, .10, -1) : shot === "lock" ? V(-.13, .27, -1) : farm ? V(.17, .30, -1) : V(-.16, .33, -1); skyU.uMoon.value.copy(md).normalize();
+  const md = shot === "hook" ? V(-.06, .10, -1) : night ? V(-.13, .27, -1) : farm ? V(.17, .30, -1) : V(-.16, .33, -1); skyU.uMoon.value.copy(md).normalize();
   const warm = shot === "plant" ? ss(TM.trust - .2, TM.trust + .9, t) : 0, dead = shot === "idle" ? 1 : 0;
   hemi.color.copy(col(0x6fa3a8, 0xffc890, day)); hemi.groundColor.copy(col(0x3a2a1c, 0x8a5a30, day)); hemi.intensity = mix(mix(.95, 1.25, dead), 1.35, day);
   key.color.copy(col(0xcfe9e2, 0xffb060, Math.max(day, warm * .5))); key.intensity = mix(2.7 - dead * .5, 3.6, day);
@@ -186,10 +186,10 @@ function update(t) {
   S.fog.color.copy(col(0x17363c, 0xb5683a, day)); S.fog.density = mix(.0125, .011, day);
   // the lantern swings on the post
   const fl = 1 + .10 * Math.sin(t * 17) * Math.sin(t * 7.3) + .05 * Math.sin(t * 31), lx = PX + .16, ly = ground(PX, PZ) + .98;
-  lantern.position.set(lx + .02 * Math.sin(t * 1.8), ly, PZ + .10); lantern.rotation.z = .1 * Math.sin(t * 1.8); lamp.position.copy(lantern.position).add(V(.10, .05, .42)); lamp.intensity = (shot === "tie" ? 3.6 : 6) * fl * (1 - .75 * day) * (farm ? 0 : 1); if (farm) { lamp.position.set(FARM + 1.5, 1.5, 2.4); lamp.intensity = dead ? 2.6 : 6; }
+  lantern.position.set(lx + .02 * Math.sin(t * 1.8), ly, PZ + .10); lantern.rotation.z = .1 * Math.sin(t * 1.8); lamp.position.copy(lantern.position).add(V(.10, .05, .42)); lamp.intensity = (shot === "tie" ? 3.6 : 6) * fl * (1 - .75 * day) * (farm ? 0 : 1); if (farm) { lamp.position.set(FARM + 1.5, 1.5, 2.4); lamp.intensity = dead ? 2.6 : 6 * (1 - .8 * day); }
   halo.position.copy(lantern.position).add(V(0, 0, .1)); halo.material.opacity = farm ? 0 : .55 * fl * (1 - .7 * day);
   // who is on set
-  man.visible = shot === "ask" || shot === "sun"; farmer.visible = shot === "plant" && t >= TM.trust; kneeler.visible = shot === "plant" && t < TM.trust; sleeper.visible = shot === "idle";
+  man.visible = shot === "ask" || shot === "wander" || shot === "sun" || shot === "end"; farmer.visible = shot === "plant" && t >= TM.trust; kneeler.visible = shot === "plant" && t < TM.trust; sleeper.visible = shot === "idle";
   backrock.visible = false; palm.visible = shot === "plant"; mound.visible = farm; camel.visible = shot !== "lock" || true; loops.visible = !farm; rope.visible = !farm; seedGlow.material.opacity = 0;
   camel.rotation.y = 0; camel.scale.setScalar(1);
 
@@ -198,23 +198,23 @@ function update(t) {
     setRope(rope, drag(1, t, 2.6)); loops.visible = false; const k = io(0, TM.lock, t);
     const tx = x + mix(.42, .55, k); look(V(tx - .5 + .35 * k, mix(.70, .85, k), mix(9.6, 8.7, k)), V(tx, mix(2.62, 2.5, k), -1.2), 38);
   } else post.visible = lantern.visible = !farm;
-  if (shot === "lock") {                                                                         // the bare post; the camel far off
-    const u = t - TM.lock, x = -4.6 - .5 * u; camel.position.set(x * .35 - .2, ground(x * .35, -13), -13 - u * .4); camel.rotation.y = 2.4; walk(t * 3.4, 1);
+  if (night) {                                                                         // the bare post; the camel far off
+    const u = t - TM[shot], x = -4.6 - .5 * u; camel.position.set(x * .35 - .2, ground(x * .35, -13), -13 - u * .4); camel.rotation.y = 2.4; walk(t * 3.4, 1);
     setRope(loops, knot(.8)); const y = ground(PX - .5, PZ + .3) + .03, o = [V(PX - .11, ground(PX, PZ) + .80, PZ + .05), V(PX - .32, .38, PZ + .32), V(PX - .42, y, PZ + .42)]; for (let i = 1; i < 9; i++) { const xx = PX - .42 - .17 * i, zz = PZ + .45 + .22 * Math.sin(i * .9); o.push(V(xx, ground(xx, zz) + .03, zz)); } setRope(rope, o);
-    const k = eo(TM.lock, 4.5, t); look(V(mix(2.5, 1.2, k), .75, mix(4.4, 4.9, k)), V(mix(.75, .6, k), 1.12, 0), 38);
+    const k = eo(TM[shot], 4.5, t); if (shot === "gap") look(V(mix(-2.1, -1.2, k), .62, mix(4.6, 4.0, k)), V(mix(.1, .25, k), 1.30, 0), 38); else look(V(mix(2.5, 1.2, k), .75, mix(4.4, 4.9, k)), V(mix(.75, .6, k), 1.12, 0), 38);
   }
   if (shot === "plant") {                                                                        // you do your part … then you trust
     const gr = back(TM.trust + .6, 1.1, t) * cl((t - TM.trust - .6) * 5), sprout = .16 * eo(TM.part + .45, .7, t); palm.scale.setScalar(Math.max(.001, sprout + gr * 1.02)); fronds.forEach((f, i) => { f.rotation.z = .05 * Math.sin(t * 2.2 + i) + (1 - cl(gr)) * .5; });
     kneeler.position.set(PLX - .82, ground(PLX - .82, PLZ), PLZ - .06); const w = Math.sin((t - TM.tk) * 7) * .5 + .5; kneeler.arms.forEach((a, i) => { a.rotation.z = -.32 + .24 * (i ? w : 1 - w); a.rotation.y = (i ? -1 : 1) * .22; }); kneeler.rotation.z = .02 * Math.sin((t - TM.tk) * 7);
     farmer.position.set(PLX - 1.12, ground(PLX - 1.15, PLZ - .3), PLZ - .3); farmer.rotation.y = -.42; const up = eo(TM.trust, .8, t); farmer.arms.forEach((a, i) => { a.rotation.z = mix(.1, 1.12, up); a.rotation.y = (i ? 1 : -1) * mix(.1, .02, up); });
     seedGlow.position.set(PLX, ground(PLX, PLZ) + .3, PLZ + .1); seedGlow.material.opacity = .6 * Math.exp(-4 * Math.abs(t - TM.part - .55)) + .45 * warm * (1 - .5 * cl(gr)) ; seedGlow.scale.setScalar(1.2 + warm);
-    const k = io(TM.tk, TM.tl - TM.tk, t), k2 = io(TM.trust - .15, 1.3, t); look(V(FARM + mix(.75, -.45, k), mix(.72, .85, k2), mix(4.5, 6.3, k2)), V(FARM + mix(-.22, -.38, k2), mix(1.28, 1.86, k2), .2), 38);
+    const k = io(TM.tk, TM.gap - TM.tk, t), k2 = io(TM.trust - .15, 1.3, t); look(V(FARM + mix(.75, -.45, k), mix(.72, .85, k2), mix(4.5, 6.3, k2)), V(FARM + mix(-.22, -.38, k2), mix(1.28, 1.86, k2), .2), 38);
   }
   if (shot === "idle") {                                                                         // nothing done, nothing grows
     sleeper.position.set(FARM - .78, ground(FARM - .78, .25) - .01, .25); sleeper.rotation.y = Math.PI - .22; sleeper.scale.set(1.18, 1.18 * (1 + .012 * Math.sin(t * 2.2)), 1.18); backrock.visible = true;
-    const k = io(TM.tl, TM.q - TM.tl, t); look(V(FARM + mix(-.9, -.1, k), .95, mix(6.8, 6.2, k)), V(FARM - .60, 1.72, .2), 38);
+    const k = io(TM.tl, TM.end - TM.tl, t); look(V(FARM + mix(-.9, -.1, k), .95, mix(6.8, 6.2, k)), V(FARM - .60, 1.72, .2), 38);
   }
-  if (shot === "ask" || shot === "tie" || shot === "sun") {
+  if (["ask", "wander", "tie", "sun", "end"].includes(shot)) {
     camel.position.set(-1.55, ground(-1.2, -.35), -.45); walk(.6 + Math.sin(t * .8) * .12, .22); camBody.rotation.y = .03 * Math.sin(t * .9); camel.updateMatrixWorld(true);
     man.position.set(2.15, ground(2.15, .1), .05); man.rotation.y = Math.PI + .35;
   }
@@ -222,22 +222,27 @@ function update(t) {
   if (shot === "ask") {
     const g = eo(TM.q, .6, t), talk = .12 * Math.sin(t * 4.2); man.arms[0].rotation.set(0, .2, .15 + .5 * g + talk); man.arms[1].rotation.set(0, -.3, .35 * g - talk);
     setRope(rope, hang(muzzle(), man.arms[1].localToWorld(V(.36, -.46, 0)), .75)); loops.visible = false; man.updateMatrixWorld(true);
-    const k = io(TM.q, TM.ans - TM.q, t); look(V(mix(1.5, .5, k), mix(1.1, .9, k), mix(9.2, 10.6, k)), V(mix(.70, .50, k), mix(2.0, 2.35, k), 0), 38);
+    const k = io(TM.q, TM.wander - TM.q, t); look(V(mix(1.5, .5, k), mix(1.1, .9, k), mix(9.2, 10.6, k)), V(mix(.70, .50, k), mix(2.0, 2.35, k), 0), 38);
+  }
+  if (shot === "wander") {                                                                       // the wrong answer: he lets go, and it walks off past us
+    const u = t - TM.wander, x = -1.3 + .62 * u, k = eo(TM.wander, 3.2, t); camel.position.set(x, ground(x, .55), .55); camBody.rotation.y = 0; walk(1.1 + u * 4, 1); camel.updateMatrixWorld(true); setRope(rope, drag(1, t, 2.0)); loops.visible = false;
+    man.position.set(-1.35, ground(-1.35, -1.5), -1.5); man.rotation.y = -.25; const sh = eo(TM.wander, .5, t); man.arms.forEach((a, i) => a.rotation.set(0, (i ? 1 : -1) * .75 * sh, .55 * sh + .05 * Math.sin(t * 3)));
+    look(V(mix(.1, .75, k), .95, mix(8.4, 9.4, k)), V(mix(.1, .55, k), mix(2.05, 2.2, k), 0), 38);
   }
   if (shot === "tie") {                                                                          // the rope goes round the post and pulls tight
     const p = io(TM.ans + .1, .9, t), tg = back(TM.tight - .12, .4, t); setRope(loops, knot(cl(.35 + .35 * p + .3 * tg, 0, 1.03)), .021); setRope(rope, hang(muzzle(), knot(1)[0], mix(.55, .03, cl(tg, 0, 1)) + .02 * Math.exp(-6 * Math.max(0, t - TM.tight)) * Math.sin(t * 60)), .021);
     man.position.x = 1.95; man.arms.forEach((a, i) => a.rotation.set(0, (i ? -1 : 1) * .1, .55 - .3 * tg));
     const k = eo(TM.ans, 2.6, t); look(V(mix(2.35, 1.75, k), mix(1.35, 1.25, k), mix(3.5, 4.0, k)), V(PX - .22, mix(1.52, 1.80, k), .1), 38);
   }
-  if (shot === "sun") {
+  if (shot === "sun" || shot === "end") {
     setRope(loops, knot(1), .021); setRope(rope, hang(muzzle(), knot(1)[0], .05), .021); man.position.set(2.25, ground(2.25, .1), .05); man.rotation.y = Math.PI * .60; const up = eo(TM.sun0, .9, t); man.arms.forEach((a, i) => a.rotation.set(0, (i ? 1 : -1) * .06, mix(.3, 1.12, up)));
-    const k = eo(TM.sun0, 3.4, t), dr = (t - TM.sun0) * .02; look(V(mix(1.0, .55, k) - dr, mix(1.0, .85, k), mix(6.6, 10.9, k)), V(mix(.75, .45, k), mix(1.7, 2.5, k), 0), 38);
+    const k = eo(TM.sun0, 3.4, t), dr = (t - (shot === "end" ? TM.end : TM.sun0)) * .02; look(V(mix(1.0, .55, k) - dr, mix(1.0, .85, k), mix(6.6, 10.9, k)), V(mix(.75, .45, k), mix(1.7, 2.5, k), 0), 38);
   }
   // the slams shake the camera
   for (const [s, a] of TM.shakes) if (t >= s && t < s + .5) { const e = a * Math.exp(-8 * (t - s)); cam.position.x += e * Math.sin((t - s) * 95); cam.position.y += e * Math.cos((t - s) * 78); }
   // dust and rain
   const dp = dustG.attributes.position; for (let i = 0; i < DN; i++) { const x = cam.position.x - 4.5 + ((H(i, 1) * 9 + t * (.15 + .25 * H(i, 4))) % 9), y = .05 + 4.6 * H(i, 2) + .12 * Math.sin(t * .8 + i), z = -4 + 9 * H(i, 3); dp.setXYZ(i, x, y, z); } dp.needsUpdate = true; dust.material.opacity = farm && t > TM.trust && shot === "plant" ? .2 : mix(.45, .5, day);
-  const rn = shot === "plant" ? ss(TM.trust + .2, TM.trust + .7, t) * (1 - ss(TM.tl - .5, TM.tl, t)) : 0; rain.visible = rn > 0; rain.material.opacity = .42 * rn;
+  const rn = shot === "plant" ? ss(TM.trust + .2, TM.trust + .7, t) * (1 - ss(TM.gap - .5, TM.gap, t)) : 0; rain.visible = rn > 0; rain.material.opacity = .42 * rn;
   if (rn) { const rp = rainG.attributes.position; for (let i = 0; i < RN; i++) { const x = FARM - 4 + 8 * H(i, 1), z = -4 + 8.5 * H(i, 3), y = 6 - ((H(i, 2) * 6 + t * (6.5 + 2 * H(i, 4))) % 6), l = .16 + .1 * H(i, 5); rp.setXYZ(i * 2, x, y, z); rp.setXYZ(i * 2 + 1, x + .015, y + l, z); } rp.needsUpdate = true; }
   R.render(S, cam);
 }

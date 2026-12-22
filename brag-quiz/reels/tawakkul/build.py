@@ -10,7 +10,7 @@ import json, os, re, subprocess, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE))); OUT = os.path.join(HERE, "out"); STOP = os.environ.get("VERSION") == "stop"; VO = os.path.join(ROOT, "brag-quiz/voice/tawakkul")
 if STOP: OUT = os.path.join(OUT, "stop"); os.makedirs(OUT, exist_ok=True)                    # version B: the "STOP" hook, a feeling in every line
-VOICE = lambda n: os.path.join(VO + ("-stop" if STOP and n not in ("w1", "w2", "a", "or") else ""), n)
+VOICE = lambda n: os.path.join(ROOT, "brag-quiz/voice/tawakkul-v2", n)
 SR = 48000; CREAM, GOLD, INK, TEAL, RED = "#FFF6E2", "#F4C04E", "#14232A", "#2E7263", "#E5482F"
 def load(f, tempo=1.0):
     af = ["-af", f"atempo={tempo}"] if tempo != 1 else []
@@ -18,9 +18,12 @@ def load(f, tempo=1.0):
 def lufs(x):
     r = subprocess.run(["ffmpeg", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", "ebur128", "-f", "null", "-"], input=np.concatenate([x] * 4).tobytes(), capture_output=True).stderr.decode()
     return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1])
-# line: (gap before it, tempo)
-ORDER = [("h1b", .04, 1.14), ("h2", .06, 1.16), ("w1", .14, 1), ("c1", .08, 1.12), ("w2", .20, 1), ("c2", .08, 1.12), ("q2", .20, 1.14), ("a", .18, 1.06), ("c3x", .14, 1.05),
-         ("e1", .30, 1.12), ("w1", .10, 1.08), ("or", .05, 1.1), ("w2", .05, 1.08), ("e2", .12, 1.12)]
+# line: (gap before it, tempo A, tempo B). The questions open early and close late (FORMATS.md, "Ask, don't answer yet")
+ORDER = [("h1", .04, 1.1, 1.08), ("h2", .06, 1.1, 1.16), ("q", .16, 1.12, 1.18), ("wr", .16, 1.1, 1.12), ("no", .20, 1.05, 1.05), ("a", .06, 1.06, 1.06), ("c3x", .12, 1.05, 1.05),
+         ("w1", .22, 1, 1), ("c1", .08, 1.12, 1.14), ("gp", .24, 1.08, 1.12), ("w2", .34, 1, 1), ("c2", .08, 1.1, 1.18), ("e", .28, 1.1, 1.18)]
+ORDER = [(n, g, b if STOP else a) for n, g, a, b in ORDER]
+AV = {"h1": "a-h1n", "h2": "a-h2n", "q": "../tawakkul/q2", "wr": "a-wr", "no": "a-no", "a": "../tawakkul/a", "c3x": "../tawakkul/c3c", "w1": "../tawakkul/w1", "c1": "../tawakkul/c1", "gp": "a-gp", "w2": "../tawakkul/w2", "c2": "a-c2", "e": "a-e"}
+BV = {**AV, "h1": "b-h1", "h2": "b-h2", "q": "../tawakkul-stop/q2b", "wr": os.environ.get("WR", "b-wr"), "no": "b-no", "c3x": "../tawakkul-stop/c3c", "c1": "../tawakkul-stop/c1", "gp": "b-gp", "c2": "b-c2", "e": "b-e"}
 def tight(x, keep=.10 if STOP else .13):                                                    # pauses inside a line cut down to `keep`; returns the sound and where each cut fell
     q = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, "same")) < 10 ** ((-33 if STOP else -40) / 20); out, cuts, i, n = [], [], 0, len(x)
     ed = np.flatnonzero(np.diff(np.r_[0, q.astype(int), 0]))
@@ -30,10 +33,9 @@ def tight(x, keep=.10 if STOP else .13):                                        
     for o in out[:-1]: o[-f:] *= np.linspace(1, 0, f)
     for o in out[1:]: o[:f] *= np.linspace(0, 1, f)
     return np.concatenate(out), cuts
-if STOP: ORDER = [(n, g, {"h1b": 1.16, "h2": 1.22, "c1": 1.14, "c2": 1.22, "q2": 1.18, "e1": 1.18, "e2": 1.2}.get(n, k)) for n, g, k in ORDER]   # gentler on the acted lines
 LINES, L, W, t = [], {}, {}, 0.0
 for i, (n, gap, tempo) in enumerate(ORDER):
-    src = {"c3x": "c3c", "q2": os.environ.get("Q2", "q2b") if STOP else "q2"}.get(n, n); x = load(VOICE(src) + ".mp3", tempo)
+    src = (BV if STOP else AV)[n]; x = load(VOICE(src) + ".mp3", tempo)
     e = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, "same")); on = np.where(e > 10 ** (-42 / 20))[0]; a, b = max(0, on[0] - int(.02 * SR)), min(len(x), on[-1] + int(.07 * SR))
     x, cuts = tight(x[a:b].copy()); f = int(.012 * SR); rm = lambda s: max(0, s - sum((min(v, s * SR) - u) / SR for u, v in cuts if s * SR > u)); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); x *= 10 ** ((-17 - lufs(x)) / 20)      # every line, Callum's or Rafiq's, at one level
     t += gap; k = n if n not in L else n + "_2"; L[k] = round(float(t), 3); W[k] = [(w, float(rm(max(0, s / tempo - a / SR))), float(rm(en / tempo - a / SR))) for w, s, en in json.load(open(VOICE(src) + ".words.json"))]
@@ -42,8 +44,10 @@ END = round(t + .85, 2)
 def at(k, key, nth=0):
     h = [s for w, s, e in W[k] if key in re.sub(r"[^a-z']", "", w.lower())]; assert h, (k, key, W[k]); return round(L[k] + h[nth], 3)
 AW = [s for w, s, e in W["a"]]; T_TRUST = L["a"] + AW[1]
-TM = dict(lock=L["h2"] - .06, tk=L["w1"] - .08, part=at("c1", "part"), trust=at("c1", "then") - .05, tl=L["w2"] - .10, q=L["q2"] - .10, ans=L["a"] - .10, tight=at("c3x", "tie") + .16, sun0=at("c3x", "and") - .04)
-NEV = .06; TM["shakes"] = [[NEV + .05, .16], [TM["tight"], .05], [TM["sun0"] + .04, .09]]; CUTS = [TM[k] for k in ("lock", "tk", "tl", "q", "ans")]
+TM = dict(lock=L["h2"] - .06, q=L["q"] - .10, wander=L["wr"] - .10, tie=L["a"] - .10, tight=at("c3x", "tie") + .16, sun0=at("c3x", "and") - .04, tk=L["w1"] - .10, part=at("c1", "part"), trust=at("c1", "then") - .05,
+          gap=L["gp"] - .12, tl=L["w2"] - .10, end=L["e"] - .14); TM["ans"] = TM["tie"]
+TM["shots"] = [["hook", 0], ["lock", TM["lock"]], ["ask", TM["q"]], ["wander", TM["wander"]], ["tie", TM["tie"]], ["sun", TM["sun0"]], ["plant", TM["tk"]], ["gap", TM["gap"]], ["idle", TM["tl"]], ["end", TM["end"]]]
+NEV = .06; NO = at("no", "no"); TM["shakes"] = [[NEV + .05, .16], [NO + .03, .10], [TM["tight"], .05], [TM["sun0"] + .04, .09]]; CUTS = [TM[k] for k in ("lock", "q", "wander", "tie", "tk", "gap", "tl", "end")]
 
 js, snds = [], []; T = js.append
 def snd(f, t0, v, d=None): snds.append((os.path.join(ROOT, "brag-quiz/sfx", f), max(0, t0), v, d))
@@ -63,41 +67,40 @@ for i in range(3): T(f'tl.fromTo("#ring{i}",{{opacity:.9,scale:.15}},{{opacity:0
 rng = np.random.default_rng(5)
 for i in range(26):
     a, r = rng.uniform(0, 6.28), rng.uniform(260, 640); T(f'tl.fromTo("#sp{i}",{{opacity:1,x:0,y:0,scale:1}},{{opacity:0,x:{r * np.cos(a):.0f},y:{r * .7 * np.sin(a):.0f},scale:.2,duration:{rng.uniform(.5, .95):.2f},ease:"power3.out",immediateRender:false}},{NEV + .12:.3f});')
-if not STOP:
-    hk = [("leave", "leave"), ("your", "your"), ("camel", "camel"), ("untied", "untied"), ("call", "call"), ("it", "it"), ("tawakkul", "taw")]
-    for i, (idn, key) in enumerate(hk):
-        s = at("h1b", key); T(f'tl.fromTo("#hk{i}",{{y:0,scale:1}},{{y:-10,scale:1.09,duration:.14,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false}},{s:.3f});tl.to("#hk{i}",{{opacity:1,duration:.12,ease:"power2.out"}},{s:.3f});')
-    u = at("h1b", "untied"); T(f'tl.to("#hk3",{{color:"{GOLD}",duration:.15,ease:"power2.out"}},{u:.3f});'); snd("ref/short-swoosh.wav", u, .45); DRAW("#circ", at("h1b", "taw") + .05, .45); snd("soft/scratch.wav", at("h1b", "taw") + .05, .35)
-else:
-    for i, key in enumerate(("having", "taw")): T(f'tl.fromTo("#hk{i}",{{y:0,scale:1}},{{y:-10,scale:1.09,duration:.14,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false}},{at("h1b", key):.3f});tl.to("#hk{i}",{{opacity:1,duration:.12,ease:"power2.out"}},{at("h1b", key):.3f});')
-    IN("#hk2", at("h1b", "you") - .05, 30, .35); T(f'tl.fromTo("#hk3",{{opacity:0,scale:1.5}},{{opacity:1,scale:1,duration:.3,ease:"back.out(1.5)"}},{at("h1b", "untied") - .05:.3f});'); snd("ref/short-swoosh.wav", at("h1b", "untied"), .45)
-    n = at("h1b", "not"); T(f'tl.to("#hkA",{{opacity:0,y:-40,duration:.18,ease:"power2.in"}},{at("h1b", "that") - .20:.3f});'); IN("#hk4", at("h1b", "that") - .02, 30, .3)
-    T(f'tl.fromTo("#hk5",{{opacity:0,scale:1.7}},{{opacity:1,scale:1,duration:.28,ease:"back.out(1.5)"}},{n - .04:.3f});'); snd("soft/impact.wav", n, .5, 1.2); IN("#hk6", at("h1b", "taw", -1) - .03, 24, .3); TM["shakes"].append([n, .07])
+for i, key in enumerate(("that", "might", "not", "be", "taw") if STOP else ("confuse", "taw", "with", "this", "word")):
+    h = at("h1", key); T(f'tl.fromTo("#hk{i}",{{y:0,scale:1}},{{y:-10,scale:1.1,duration:.14,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false}},{h:.3f});tl.to("#hk{i}",{{opacity:1,duration:.12,ease:"power2.out"}},{h:.3f});')
+    if key in ("not", "this"): T(f'tl.fromTo("#hk{i}",{{color:"{CREAM}"}},{{color:"{GOLD}",duration:.12,ease:"power2.out",immediateRender:false}},{h:.3f});'); snd("soft/thump.wav", h, .5); DRAW("#circ", h + .08, .45); snd("soft/scratch.wav", h + .1, .35)
 OUTS("#s1", TM["lock"] - .20, -90)
-# 2 the lock-in
-IN("#lk1", at("h2", "arabic") - .03); IN("#lk2", at("h2", "different") - .06); T(f'tl.fromTo("#lk2",{{scale:1.35}},{{scale:1,duration:.4,ease:"back.out(1.5)"}},{at("h2", "different") - .06:.3f});'); snd("soft/thump.wav", at("h2", "different"), .5); IN("#lk3", at("h2", "word") - .04)
-b = at("h2", "by"); T(f'tl.to("#lkA",{{opacity:0,y:-50,duration:.25,ease:"power2.in"}},{b - .22:.3f});'); SIDE("#cdA", b, -420); SIDE("#cdB", at("h2", "end"), 420)
-IN("#lk5", at("h2", "end") + .1); IN("#lk4", at("h2", "which") - .08); PULSE("#cdA", at("h2", "which"), 1.08); PULSE("#cdB", at("h2", "one"), 1.08); OUTS("#s2", TM["tk"] - .20, -70)
-# 3 tawakkul
-POP("#tw", L["w1"] - .04, .5); snd("soft/shimmer.wav", L["w1"], .30, 1.3); IN("#twl", L["w1"] + .15, 24); PULSE("#kk", L["w1"] + .42, 1.35); PULSE("#kk", L["w1"] + .66, 1.35); snd("soft/tick.wav", L["w1"] + .42, .5); snd("soft/tick.wav", L["w1"] + .62, .5)
-SIDE("#p1", at("c1", "do") - .04, -460); SIDE("#p2", at("c1", "trust") - .06, 460); snd("soft/shimmer.wav", TM["trust"] + .55, .4, 1.4); OUTS("#s3", TM["tl"] - .20, -70)
-# 4 tawākul: the same word, one sound stretched
-POP("#tl", L["w2"] - .04, .5); IN("#tll", L["w2"] + .15, 24); snd("soft/thump.wav", L["w2"], .5)
-st = at("c2", "stretch"); T(f'tl.fromTo("#aa",{{scaleX:1}},{{scaleX:2.7,duration:.55,ease:"power2.inOut",immediateRender:false}},{st:.3f});tl.to("#aa",{{scaleX:1.35,duration:.4,ease:"back.out(1.5)"}},{st + .75:.3f});')
-T(f'tl.fromTo("#tll .r",{{x:0}},{{x:104,duration:.55,ease:"power2.inOut",immediateRender:false}},{st:.3f});tl.to("#tll .r",{{x:22,duration:.4,ease:"back.out(1.5)"}},{st + .75:.3f});tl.fromTo("#tll .l",{{x:0}},{{x:-104,duration:.55,ease:"power2.inOut",immediateRender:false}},{st:.3f});tl.to("#tll .l",{{x:-22,duration:.4,ease:"back.out(1.5)"}},{st + .75:.3f});'); snd("ref/swoosh-low.wav", st, .4); IN("#str", st - .03, 20, .3); OUTS("#str", at("c2", "do") - .26, -30)
-T(f'tl.fromTo("#alif",{{scaleY:1}},{{scaleY:1.28,duration:.4,ease:"power2.inOut",yoyo:true,repeat:1,immediateRender:false}},{st:.3f});')
-SIDE("#n1", at("c2", "do") - .06, -460); SIDE("#n2", at("c2", "call") - .06, 460); T(f'tl.to("#s4",{{opacity:0,y:-70,duration:.24,ease:"power2.in"}},{TM["q"] - .20:.3f});')
-# 5 the question
-IN("#q0", at("q2", "man") - .1, 30); SIDE("#q1", at("q2", "should") - .05, -460); SIDE("#q2", at("q2", "leave") - .1, 460); IN("#src", at("q2", "should") + .3, 16); OUTS("#s5", TM["ans"] - .20, -70)
-# 6 the answer: tie it … AND trust
+# 2 the lock-in: two words, one hidden
+SO, B2 = at("h2", "sounds"), at("h2", "and")
+SIDE("#cdA", TM["lock"] + .10, -420); SIDE("#cdB", SO, 420); IN("#lk5", SO + .12); IN("#lk4", B2 + .02); PULSE("#cdB", at("h2", "one"), 1.12); snd("soft/thump.wav", at("h2", "one"), .45); OUTS("#s2", TM["q"] - .22, -70)
+# 3 the question, left hanging
+IN("#q0", at("q", "man") - .1, 30); SIDE("#q1", at("q", "should") - .05, -460); SIDE("#q2", at("q", "leave") - .1, 460); OUTS("#s5", TM["wander"] - .22, -70)
+# 4 the first rehook: the wrong answer everyone gives … NO
+IN("#w1t", L["wr"], 30); IN("#w2t", at("wr", "leave") - .08, 30); r = at("wr", "right"); POP("#w3t", r - .05, .5); snd("ref/tap.wav", r, .4); OUTS("#wrA", NO - .20, -50, .18)
+T(f'tl.fromTo("#no",{{opacity:0,scale:2.1}},{{opacity:1,scale:1,duration:.22,ease:"power3.in"}},{NO - .14:.3f});'); snd("crash.wav", NO, .40, 1.2); snd("soft/impact.wav", NO + .02, .5, 1.4); OUTS("#s8", TM["tie"] - .16, -60, .18)
+T(f'tl.fromTo("#flash",{{opacity:0}},{{opacity:.45,duration:.04,ease:"power2.out",immediateRender:false}},{NO + .06:.3f});tl.to("#flash",{{opacity:0,duration:.3,ease:"power2.out"}},{NO + .11:.3f});')
+# 5 his ﷺ answer: tie it … AND trust, and the sun comes up
 POP("#a1", L["a"] - .04, .6); snd("soft/thump.wav", L["a"], .5); POP("#a2", T_TRUST - .04, .6); snd("soft/shimmer.wav", T_TRUST, .3, 1.2)
 IN("#a1e", at("c3x", "tie") - .05, 24); snd("soft/creak.wav", TM["tight"] - .25, .5, .6); snd("soft/impact.wav", TM["tight"], .4, 1.2)
 T(f'tl.fromTo("#a2e",{{opacity:0,scale:1.5}},{{opacity:1,scale:1,duration:.32,ease:"back.out(1.5)"}},{at("c3x", "and") - .02:.3f});'); snd("soft/shimmer.wav", TM["sun0"], .7, 2.4); snd("soft/impact.wav", TM["sun0"], .45, 1.6); IN("#a2t", at("c3x", "trust") - .04, 18)
-T(f'tl.fromTo("#sunf",{{opacity:0}},{{opacity:.6,duration:.16,ease:"power2.out"}},{TM["sun0"] - .06:.3f});tl.to("#sunf",{{opacity:0,duration:.9,ease:"power2.out"}},{TM["sun0"] + .10:.3f});'); IN("#src2", T_TRUST + .2, 16); OUTS("#s6", L["e1"] - .30, -70)
-# 7 the ask
-IN("#e1", L["e1"] - .02, 30); SIDE("#v1", L["w1_2"] - .05, -420); SIDE("#v2", L["w2_2"] - .05, 420); IN("#or", L["or"] - .03, 0)
-c = at("e2", "comment"); POP("#cm", c - .05, .7); T(f'tl.fromTo("#hand",{{y:0}},{{y:20,duration:.3,ease:"power1.inOut",yoyo:true,repeat:5,immediateRender:false}},{c + .1:.3f});'); snd("soft/tick-lo.wav", c, .5)
-sn = at("e2", "send"); OUTS("#ask", sn - .30, -60); IN("#snd", sn - .04, 30); snd("ref/short-swoosh.wav", sn, .3); PULSE("#snd b", at("e2", "never"), 1.08)
+T(f'tl.fromTo("#sunf",{{opacity:0}},{{opacity:.6,duration:.16,ease:"power2.out"}},{TM["sun0"] - .06:.3f});tl.to("#sunf",{{opacity:0,duration:.9,ease:"power2.out"}},{TM["sun0"] + .10:.3f});'); IN("#src2", T_TRUST + .2, 16); OUTS("#s6", TM["tk"] - .22, -70)
+# 6 so that is tawakkul
+POP("#tw", L["w1"] - .04, .5); snd("soft/shimmer.wav", L["w1"], .30, 1.3); IN("#twl", L["w1"] + .15, 24); PULSE("#kk", L["w1"] + .42, 1.35); PULSE("#kk", L["w1"] + .66, 1.35); snd("soft/tick.wav", L["w1"] + .42, .5); snd("soft/tick.wav", L["w1"] + .62, .5)
+SIDE("#p1", at("c1", "do") - .04, -460); SIDE("#p2", at("c1", "trust") - .06, 460); snd("soft/shimmer.wav", TM["trust"] + .55, .4, 1.4); OUTS("#s3", TM["gap"] - .22, -70)
+# 7 the second rehook: then what is the other word?
+IN("#g1", L["gp"], 30); IN("#g2", at("gp", "don") - .30, 30); POP("#g3", at("gp", "call") + .1, .5); snd("soft/thump.wav", at("gp", "call") + .1, .5)
+T(f'tl.fromTo("#g3 .q",{{rotation:-9}},{{rotation:9,duration:.09,ease:"sine.inOut",yoyo:true,repeat:{max(5, int((TM["tl"] - at("gp", "don")) / .09) - 2)},immediateRender:false}},{at("gp", "don"):.3f});'); snd("soft/rumble.wav", at("gp", "don"), .35, max(.6, TM["tl"] - at("gp", "don"))); OUTS("#s9", TM["tl"] - .18, -60, .18)
+# 8 tawākul: one sound stretched
+POP("#tl", L["w2"] - .04, .5); IN("#tll", L["w2"] + .15, 24); snd("soft/impact.wav", L["w2"], .5, 1.4)
+st = at("c2", "stretch"); T(f'tl.fromTo("#aa",{{scaleX:1}},{{scaleX:2.7,duration:.55,ease:"power2.inOut",immediateRender:false}},{st:.3f});tl.to("#aa",{{scaleX:1.35,duration:.4,ease:"back.out(1.5)"}},{st + .75:.3f});')
+T(f'tl.fromTo("#tll .r",{{x:0}},{{x:104,duration:.55,ease:"power2.inOut",immediateRender:false}},{st:.3f});tl.to("#tll .r",{{x:22,duration:.4,ease:"back.out(1.5)"}},{st + .75:.3f});tl.fromTo("#tll .l",{{x:0}},{{x:-104,duration:.55,ease:"power2.inOut",immediateRender:false}},{st:.3f});tl.to("#tll .l",{{x:-22,duration:.4,ease:"back.out(1.5)"}},{st + .75:.3f});'); snd("ref/swoosh-low.wav", st, .4)
+T(f'tl.fromTo("#alif",{{scaleY:1}},{{scaleY:1.28,duration:.4,ease:"power2.inOut",yoyo:true,repeat:1,immediateRender:false}},{st:.3f});'); IN("#str", at("c2", "one") - .03, 20, .3); OUTS("#str", at("c2", "do") - .26, -30)
+SIDE("#n1", at("c2", "do") - .06, -460); SIDE("#n2", at("c2", "call") - .06, 460); OUTS("#s4", TM["end"] - .20, -70)
+# 9 the ask
+wk = at("e", "your"); IN("#e1", L["e"] - .02, 30); SIDE("#v1", at("e", "which"), -420); SIDE("#v2", wk, 420); IN("#or", wk + .15, 0)
+c = at("e", "comment"); POP("#cm", c - .05, .7); T(f'tl.fromTo("#hand",{{y:0}},{{y:20,duration:.3,ease:"power1.inOut",yoyo:true,repeat:5,immediateRender:false}},{c + .1:.3f});'); snd("soft/tick-lo.wav", c, .5)
+sn = at("e", "send"); OUTS("#ask", sn - .30, -60); IN("#snd", sn - .04, 30); snd("ref/short-swoosh.wav", sn, .3); PULSE("#snd b", at("e", "never"), 1.08)
 
 F = lambda p: "file://" + os.path.join(ROOT, p)
 css = f"""@font-face{{font-family:FR;src:url("{F('brag-quiz/fonts/fredoka-latin-700-normal.woff2')}")}}@font-face{{font-family:AR;src:url("{F('brag-quiz/reels/umrah-vlog/fonts/NotoNaskhArabic-Bold.ttf')}")}}
@@ -109,23 +112,23 @@ css = f"""@font-face{{font-family:FR;src:url("{F('brag-quiz/fonts/fredoka-latin-
 .ring{{position:absolute;left:190px;top:40px;width:700px;height:700px;border-radius:50%;border:12px solid {GOLD};opacity:0}}.sp{{position:absolute;left:534px;top:390px;width:16px;height:16px;border-radius:50%;background:#ffe2a0;box-shadow:0 0 22px 6px #ffb347;opacity:0}}
 #logo{{position:absolute;top:84px;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;direction:ltr}}#logo div{{position:relative;width:58px;height:58px;border-radius:16px;background:{CREAM};color:{INK};font:38px/50px AR;text-align:center}}#logo em{{position:absolute;right:9px;top:8px;width:9px;height:9px;border-radius:50%;background:#B4322A}}#logo b{{font:44px/58px AR;text-shadow:0 2px 12px rgba(0,0,0,.6)}}"""
 h = lambda i, w: f'<span class="w" id="hk{i}" style="opacity:.86">{w}</span>'
-HOOK = f""" <div class="t rd" id="never" style="top:205px;font-size:350px;line-height:1;text-shadow:0 10px 0 #5e140a,0 24px 60px rgba(0,0,0,.7)">STOP</div>
- <div class="t" style="top:560px;font-size:108px">{h(0,'having')} {h(1,'“tawakkul”')}</div>
- <div class="t" id="hkA" style="top:715px;font-size:84px"><span class="w hid" id="hk2">You left your camel</span><br><span class="w g hid" id="hk3" style="font-size:116px">untied</span></div>
- <div class="t" style="top:715px;font-size:84px"><span class="w hid" id="hk4">That’s</span> <span class="w rd hid" id="hk5" style="font-size:136px">NOT</span> <span class="w hid" id="hk6">tawakkul</span></div>""" if STOP else f""" <div class="t rd" id="never" style="top:225px;font-size:290px;line-height:1;text-shadow:0 10px 0 #5e140a,0 24px 60px rgba(0,0,0,.7)">NEVER</div>
- <div class="t" style="top:545px;font-size:104px">{h(0,'leave')} {h(1,'your')} {h(2,'camel')}<br>{h(3,'UNTIED')}</div><div class="t" style="top:795px;font-size:82px">and {h(4,'call')} {h(5,'it')} {h(6,'tawakkul')}</div>
- <svg class="fx" viewBox="0 0 1080 1920"><path id="circ" pathLength="1" d="M 590 842 C 600 780 930 770 962 838 C 985 910 620 925 582 858 C 570 815 700 778 860 786" fill="none" stroke="{GOLD}" stroke-width="9" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/></svg>"""
+BIG = lambda w, z, y: f'<div class="t rd" id="never" style="top:{y}px;font-size:{z}px;line-height:1;text-shadow:0 10px 0 #5e140a,0 24px 60px rgba(0,0,0,.7)">{w}</div>'
+CIRC = lambda d: f'<svg class="fx" viewBox="0 0 1080 1920"><path id="circ" pathLength="1" d="{d}" fill="none" stroke="{GOLD}" stroke-width="9" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/></svg>'
+HOOK = (BIG("STOP!", 330, 205) + f'<div class="t" style="top:560px;font-size:112px">{h(0,"That")} {h(1,"might")}<br>{h(2,"NOT")} {h(3,"be")}</div><div class="t" style="top:815px;font-size:112px">{h(4,"tawakkul")}</div>' + CIRC("M 355 745 C 365 680 600 670 625 738 C 640 812 372 822 345 758 C 335 715 440 682 560 690")) if STOP else (
+        BIG("NEVER", 290, 225) + f'<div class="t" style="top:545px;font-size:112px">{h(0,"confuse")}<br>{h(1,"tawakkul")}</div><div class="t" style="top:805px;font-size:96px">{h(2,"with")} {h(3,"THIS")} {h(4,"word")}</div>' + CIRC("M 448 855 C 455 795 655 785 678 850 C 692 918 465 928 438 866 C 428 825 520 795 620 802"))
 body = f"""<canvas id="gl" width="1080" height="1920"></canvas><div class="fx" id="vig"></div><div class="fx" id="sunf" style="opacity:0;background:radial-gradient(circle at 60% 55%,#fff1c9,#ffb14a 45%,transparent 80%)"></div>
 <div id="logo"><div>ر<em></em></div><b>رَفِيق</b></div>
 <div class="sc" id="s1">{''.join(f'<div class="ring" id="ring{i}"></div>' for i in range(3))}{''.join(f'<div class="sp" id="sp{i}"></div>' for i in range(26))}
 {HOOK}</div>
-<div class="sc" id="s2"><div id="lkA" class="sc"><div class="t hid" id="lk1" style="top:240px;font-size:92px">Arabic has a</div><div class="t g hid" id="lk2" style="top:345px;font-size:178px">different</div><div class="t hid" id="lk3" style="top:545px;font-size:92px">word for that</div></div>
- <div class="card hid" id="cdA" style="left:60px;top:260px"><div class="ar">تَوَكُّل</div><i>tawakkul</i></div><div class="card hid" id="cdB" style="left:560px;top:260px;background:linear-gradient(160deg,#a8331f,#6e1d12);color:{CREAM}"><div style="font-size:190px;line-height:205px">?</div><i>its twin</i></div><div class="t hid" id="lk4" style="top:745px;font-size:92px">which one <span class="g">you’ve</span> got</div><div class="t hid" id="lk5" style="top:645px;font-size:70px">By the end, you’ll know</div></div>
+<div class="sc" id="s2"><div class="card hid" id="cdA" style="left:60px;top:260px"><div class="ar">تَوَكُّل</div><i>tawakkul</i></div><div class="card hid" id="cdB" style="left:560px;top:260px;background:linear-gradient(160deg,#a8331f,#6e1d12);color:{CREAM}"><div style="font-size:190px;line-height:205px">?</div><i>? ? ?</i></div>
+ <div class="t hid" id="lk5" style="top:640px;font-size:70px">sounds almost the same</div><div class="t hid" id="lk4" style="top:745px;font-size:84px">might be the one <span class="g">you’ve</span> got</div></div>
+<div class="sc" id="s8"><div id="wrA" class="sc"><div class="t hid" id="w1t" style="top:235px;font-size:92px">Trusting Allah means</div><div class="t hid" id="w2t" style="top:350px;font-size:120px">you <span class="g">leave it loose</span></div><div class="t hid" id="w3t" style="top:520px;font-size:130px">right?</div></div><div class="t rd hid" id="no" style="top:225px;font-size:400px;line-height:1;text-shadow:0 12px 0 #5e140a,0 24px 60px rgba(0,0,0,.7)">NO!</div></div>
+<div class="sc" id="s9"><div class="t hid" id="g1" style="top:235px;font-size:88px">What do you call it</div><div class="t hid" id="g2" style="top:340px;font-size:104px">when you <span class="rd">DON’T</span> tie it?</div><div class="t hid" id="g3" style="top:500px"><span class="w q rd" style="font-size:330px;line-height:1;text-shadow:0 10px 0 #5e140a,0 24px 60px rgba(0,0,0,.7)">?</span></div></div>
 <div class="sc" id="s3"><div class="t ar hid" id="tw" style="top:150px;font-size:250px;line-height:1.55">تَوَ<span class="g">كُّ</span>ل</div><div class="t hid" id="twl" style="top:530px;font-size:92px">tawa<span class="g w" id="kk">kk</span>ul</div>
  <div class="t hid" id="p1" style="top:665px"><span class="pill pc">1 · Do your part</span></div><div class="t hid" id="p2" style="top:790px"><span class="pill pt">2 · Trust Allah with the result</span></div></div>
 <div class="sc" id="s4"><div class="t hid" id="tl" style="top:150px"><div class="ar" style="font-size:250px;line-height:1.55">تَو<span class="rd w" id="alif" style="transform-origin:50% 72%">ا</span>كُل</div></div><div class="t hid" id="tll" style="top:530px;font-size:92px"><span class="w l">taw</span><span class="w rd" id="aa">aa</span><span class="w r">kul</span></div>
- <div class="t hid" id="str" style="top:670px;font-size:64px">stretch one sound…</div><div class="t hid" id="n1" style="top:665px"><span class="pill pc">✕ Do nothing</span></div><div class="t hid" id="n2" style="top:790px"><span class="pill pr">✕ Call it “trust”</span></div></div>
-<div class="sc" id="s5"><div class="t hid" id="q0" style="top:215px;font-size:76px">A man asked<br><span class="g">the Prophet</span> <span style="font-family:AR">ﷺ</span></div><div class="t hid" id="q1" style="top:450px"><span class="pill pc" style="font-size:66px">Should I tie my camel?</span></div><div class="t hid" id="q2" style="top:590px"><span class="pill pt" style="font-size:62px">Or leave it, and trust Allah?</span></div><div class="t hid" id="src" style="top:735px;font-size:38px;opacity:0">al-Tirmidhi 2517</div></div>
+ <div class="t hid" id="str" style="top:670px;font-size:64px">one stretched sound</div><div class="t hid" id="n1" style="top:665px"><span class="pill pc">✕ Do nothing</span></div><div class="t hid" id="n2" style="top:790px"><span class="pill pr">✕ Call it “trust”</span></div></div>
+<div class="sc" id="s5"><div class="t hid" id="q0" style="top:215px;font-size:76px">A man asked<br><span class="g">the Prophet</span> <span style="font-family:AR">ﷺ</span></div><div class="t hid" id="q1" style="top:450px"><span class="pill pc" style="font-size:66px">Should I tie my camel?</span></div><div class="t hid" id="q2" style="top:590px"><span class="pill pt" style="font-size:62px">Or leave it, and trust Allah?</span></div></div>
 <div class="sc" id="s6"><div class="t ar" style="top:170px;font-size:168px;line-height:1.6"><span class="w hid" id="a1">اِعْقِلْها</span> <span class="w g hid" id="a2">وَتَوَكَّلْ</span></div><div class="t" style="top:470px;font-size:120px"><span class="w hid" id="a1e">Tie it.</span> <span class="w g hid" id="a2e" style="font-size:150px">AND</span> <span class="w hid" id="a2t">trust.</span></div><div class="t hid" id="src2" style="top:650px;font-size:40px">The Prophet <span style="font-family:AR">ﷺ</span> · al-Tirmidhi 2517</div></div>
 <div class="sc" id="s7"><div class="sc" id="ask"><div class="t hid" id="e1" style="top:190px;font-size:104px">Which one was<br><span class="g">your week?</span></div><div class="card hid" id="v1" style="left:60px;top:455px"><div class="ar">تَوَ<span style="color:{TEAL}">كُّ</span>ل</div><i>tawakkul</i></div><div class="card hid" id="v2" style="left:560px;top:455px"><div class="ar">تَو<span style="color:#B4322A">ا</span>كُل</div><i>tawaakul</i></div>
  <div class="t hid" id="or" style="top:590px;left:490px;right:490px;font-size:46px;height:100px;line-height:96px;border-radius:50%;background:{INK};text-shadow:none">or</div></div><div class="t hid" id="cm" style="top:835px"><span class="pill pt" style="font-size:68px">Comment below <span class="w" id="hand">👇</span></span></div><div class="t hid" id="snd" style="top:300px;font-size:84px">Send this to<br>the friend who<br><b class="g w" style="font-size:112px;margin-top:14px">never ties<br>the camel 🐪</b></div></div>
