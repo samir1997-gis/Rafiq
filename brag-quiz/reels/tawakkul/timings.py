@@ -3,7 +3,8 @@
 import glob, json, subprocess, os
 import numpy as np
 from faster_whisper import WhisperModel
-D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../voice/tawakkul"); m = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=4)
+import sys
+D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../voice", sys.argv[1] if len(sys.argv) > 1 else "tawakkul"); m = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=4)
 for f in sorted(glob.glob(D + "/*.mp3")):
     if os.path.exists(f[:-4] + ".words.json"): continue
     x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True).stdout, np.int16).astype(np.float32) / 32768

@@ -8,7 +8,9 @@ only ever words on screen.
 """
 import json, os, re, subprocess, sys
 import numpy as np
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE))); OUT = os.path.join(HERE, "out"); VO = os.path.join(ROOT, "brag-quiz/voice/tawakkul")
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE))); OUT = os.path.join(HERE, "out"); STOP = os.environ.get("VERSION") == "stop"; VO = os.path.join(ROOT, "brag-quiz/voice/tawakkul")
+if STOP: OUT = os.path.join(OUT, "stop"); os.makedirs(OUT, exist_ok=True)                    # version B: the "STOP" hook, a feeling in every line
+VOICE = lambda n: os.path.join(VO + ("-stop" if STOP and n not in ("w1", "w2", "a") else ""), n)
 SR = 48000; CREAM, GOLD, INK, TEAL, RED = "#FFF6E2", "#F4C04E", "#14232A", "#2E7263", "#E5482F"
 def load(f, tempo=1.0):
     af = ["-af", f"atempo={tempo}"] if tempo != 1 else []
@@ -30,10 +32,10 @@ def tight(x, keep=.13):                                                    # pau
     return np.concatenate(out), cuts
 LINES, L, W, t = [], {}, {}, 0.0
 for i, (n, gap, tempo) in enumerate(ORDER):
-    src = {"c3x": os.environ.get("C3", "c3c")}.get(n, n); x = load(os.path.join(VO, src + ".mp3"), tempo)
+    src = {"c3x": os.environ.get("C3", "c3c")}.get(n, n); x = load(VOICE(src) + ".mp3", tempo)
     e = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, "same")); on = np.where(e > 10 ** (-42 / 20))[0]; a, b = max(0, on[0] - int(.02 * SR)), min(len(x), on[-1] + int(.07 * SR))
     x, cuts = tight(x[a:b].copy()); f = int(.012 * SR); rm = lambda s: max(0, s - sum((min(v, s * SR) - u) / SR for u, v in cuts if s * SR > u)); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); x *= 10 ** ((-17 - lufs(x)) / 20)      # every line, Callum's or Rafiq's, at one level
-    t += gap; k = n if n not in L else n + "_2"; L[k] = round(float(t), 3); W[k] = [(w, float(rm(max(0, s / tempo - a / SR))), float(rm(en / tempo - a / SR))) for w, s, en in json.load(open(os.path.join(VO, src + ".words.json")))]
+    t += gap; k = n if n not in L else n + "_2"; L[k] = round(float(t), 3); W[k] = [(w, float(rm(max(0, s / tempo - a / SR))), float(rm(en / tempo - a / SR))) for w, s, en in json.load(open(VOICE(src) + ".words.json"))]
     LINES.append((x, t)); t += len(x) / SR
 END = round(t + .85, 2)
 def at(k, key, nth=0):
@@ -60,10 +62,16 @@ for i in range(3): T(f'tl.fromTo("#ring{i}",{{opacity:.9,scale:.15}},{{opacity:0
 rng = np.random.default_rng(5)
 for i in range(26):
     a, r = rng.uniform(0, 6.28), rng.uniform(260, 640); T(f'tl.fromTo("#sp{i}",{{opacity:1,x:0,y:0,scale:1}},{{opacity:0,x:{r * np.cos(a):.0f},y:{r * .7 * np.sin(a):.0f},scale:.2,duration:{rng.uniform(.5, .95):.2f},ease:"power3.out",immediateRender:false}},{NEV + .12:.3f});')
-hk = [("leave", "leave"), ("your", "your"), ("camel", "camel"), ("untied", "untied"), ("call", "call"), ("it", "it"), ("tawakkul", "taw")]
-for i, (idn, key) in enumerate(hk):
-    s = at("h1b", key); T(f'tl.fromTo("#hk{i}",{{y:0,scale:1}},{{y:-10,scale:1.09,duration:.14,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false}},{s:.3f});tl.to("#hk{i}",{{opacity:1,duration:.12,ease:"power2.out"}},{s:.3f});')
-u = at("h1b", "untied"); T(f'tl.to("#hk3",{{color:"{GOLD}",duration:.15,ease:"power2.out"}},{u:.3f});'); snd("ref/short-swoosh.wav", u, .45); DRAW("#circ", at("h1b", "taw") + .05, .45); snd("soft/scratch.wav", at("h1b", "taw") + .05, .35)
+if not STOP:
+    hk = [("leave", "leave"), ("your", "your"), ("camel", "camel"), ("untied", "untied"), ("call", "call"), ("it", "it"), ("tawakkul", "taw")]
+    for i, (idn, key) in enumerate(hk):
+        s = at("h1b", key); T(f'tl.fromTo("#hk{i}",{{y:0,scale:1}},{{y:-10,scale:1.09,duration:.14,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false}},{s:.3f});tl.to("#hk{i}",{{opacity:1,duration:.12,ease:"power2.out"}},{s:.3f});')
+    u = at("h1b", "untied"); T(f'tl.to("#hk3",{{color:"{GOLD}",duration:.15,ease:"power2.out"}},{u:.3f});'); snd("ref/short-swoosh.wav", u, .45); DRAW("#circ", at("h1b", "taw") + .05, .45); snd("soft/scratch.wav", at("h1b", "taw") + .05, .35)
+else:
+    for i, key in enumerate(("having", "taw")): T(f'tl.fromTo("#hk{i}",{{y:0,scale:1}},{{y:-10,scale:1.09,duration:.14,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false}},{at("h1b", key):.3f});tl.to("#hk{i}",{{opacity:1,duration:.12,ease:"power2.out"}},{at("h1b", key):.3f});')
+    IN("#hk2", at("h1b", "you") - .05, 30, .35); T(f'tl.fromTo("#hk3",{{opacity:0,scale:1.5}},{{opacity:1,scale:1,duration:.3,ease:"back.out(1.5)"}},{at("h1b", "untied") - .05:.3f});'); snd("ref/short-swoosh.wav", at("h1b", "untied"), .45)
+    n = at("h1b", "not"); T(f'tl.to("#hkA",{{opacity:0,y:-40,duration:.18,ease:"power2.in"}},{at("h1b", "that") - .20:.3f});'); IN("#hk4", at("h1b", "that") - .02, 30, .3)
+    T(f'tl.fromTo("#hk5",{{opacity:0,scale:1.7}},{{opacity:1,scale:1,duration:.28,ease:"back.out(1.5)"}},{n - .04:.3f});'); snd("soft/impact.wav", n, .5, 1.2); IN("#hk6", at("h1b", "taw", -1) - .03, 24, .3); TM["shakes"].append([n, .07])
 OUTS("#s1", TM["lock"] - .20, -90)
 # 2 the lock-in
 IN("#lk1", at("h2", "arabic") - .03); IN("#lk2", at("h2", "different") - .06); T(f'tl.fromTo("#lk2",{{scale:1.35}},{{scale:1,duration:.4,ease:"back.out(1.5)"}},{at("h2", "different") - .06:.3f});'); snd("soft/thump.wav", at("h2", "different"), .5); IN("#lk3", at("h2", "word") - .04)
@@ -84,11 +92,11 @@ IN("#q0", at("q2", "man") - .1, 30); SIDE("#q1", at("q2", "should") - .05, -460)
 POP("#a1", L["a"] - .04, .6); snd("soft/thump.wav", L["a"], .5); POP("#a2", T_TRUST - .04, .6); snd("soft/shimmer.wav", T_TRUST, .3, 1.2)
 IN("#a1e", at("c3x", "tie") - .05, 24); snd("soft/creak.wav", TM["tight"] - .25, .5, .6); snd("soft/impact.wav", TM["tight"], .4, 1.2)
 T(f'tl.fromTo("#a2e",{{opacity:0,scale:1.5}},{{opacity:1,scale:1,duration:.32,ease:"back.out(1.5)"}},{at("c3x", "and") - .02:.3f});'); snd("soft/shimmer.wav", TM["sun0"], .7, 2.4); snd("soft/impact.wav", TM["sun0"], .45, 1.6); IN("#a2t", at("c3x", "trust") - .04, 18)
-T(f'tl.fromTo("#sunf",{{opacity:0}},{{opacity:.6,duration:.16,ease:"power2.out"}},{TM["sun0"] - .06:.3f});tl.to("#sunf",{{opacity:0,duration:.9,ease:"power2.out"}},{TM["sun0"] + .10:.3f});'); IN("#src2", T_TRUST + .2, 16); OUTS("#s6", L["e1"] - .16, -70)
+T(f'tl.fromTo("#sunf",{{opacity:0}},{{opacity:.6,duration:.16,ease:"power2.out"}},{TM["sun0"] - .06:.3f});tl.to("#sunf",{{opacity:0,duration:.9,ease:"power2.out"}},{TM["sun0"] + .10:.3f});'); IN("#src2", T_TRUST + .2, 16); OUTS("#s6", L["e1"] - .30, -70)
 # 7 the ask
 IN("#e1", L["e1"] - .02, 30); SIDE("#v1", L["w1_2"] - .05, -420); SIDE("#v2", L["w2_2"] - .05, 420); IN("#or", L["or"] - .03, 0)
 c = at("e2", "comment"); POP("#cm", c - .05, .7); T(f'tl.fromTo("#hand",{{y:0}},{{y:20,duration:.3,ease:"power1.inOut",yoyo:true,repeat:5,immediateRender:false}},{c + .1:.3f});'); snd("soft/tick-lo.wav", c, .5)
-sn = at("e2", "send"); OUTS("#ask", sn - .26, -60); IN("#snd", sn - .05, 30); snd("ref/short-swoosh.wav", sn, .3); PULSE("#snd b", at("e2", "never"), 1.08)
+sn = at("e2", "send"); OUTS("#ask", sn - .30, -60); IN("#snd", sn - .04, 30); snd("ref/short-swoosh.wav", sn, .3); PULSE("#snd b", at("e2", "never"), 1.08)
 
 F = lambda p: "file://" + os.path.join(ROOT, p)
 css = f"""@font-face{{font-family:FR;src:url("{F('brag-quiz/fonts/fredoka-latin-700-normal.woff2')}")}}@font-face{{font-family:AR;src:url("{F('brag-quiz/reels/umrah-vlog/fonts/NotoNaskhArabic-Bold.ttf')}")}}
@@ -100,12 +108,16 @@ css = f"""@font-face{{font-family:FR;src:url("{F('brag-quiz/fonts/fredoka-latin-
 .ring{{position:absolute;left:190px;top:40px;width:700px;height:700px;border-radius:50%;border:12px solid {GOLD};opacity:0}}.sp{{position:absolute;left:534px;top:390px;width:16px;height:16px;border-radius:50%;background:#ffe2a0;box-shadow:0 0 22px 6px #ffb347;opacity:0}}
 #logo{{position:absolute;top:84px;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;direction:ltr}}#logo div{{position:relative;width:58px;height:58px;border-radius:16px;background:{CREAM};color:{INK};font:38px/50px AR;text-align:center}}#logo em{{position:absolute;right:9px;top:8px;width:9px;height:9px;border-radius:50%;background:#B4322A}}#logo b{{font:44px/58px AR;text-shadow:0 2px 12px rgba(0,0,0,.6)}}"""
 h = lambda i, w: f'<span class="w" id="hk{i}" style="opacity:.86">{w}</span>'
+HOOK = f""" <div class="t rd" id="never" style="top:205px;font-size:350px;line-height:1;text-shadow:0 10px 0 #5e140a,0 24px 60px rgba(0,0,0,.7)">STOP</div>
+ <div class="t" style="top:560px;font-size:108px">{h(0,'having')} {h(1,'“tawakkul”')}</div>
+ <div class="t" id="hkA" style="top:715px;font-size:84px"><span class="w hid" id="hk2">You left your camel</span><br><span class="w g hid" id="hk3" style="font-size:116px">untied</span></div>
+ <div class="t" style="top:715px;font-size:84px"><span class="w hid" id="hk4">That’s</span> <span class="w rd hid" id="hk5" style="font-size:170px">NOT</span><br><span class="w hid" id="hk6" style="font-size:104px">tawakkul</span></div>""" if STOP else f""" <div class="t rd" id="never" style="top:225px;font-size:290px;line-height:1;text-shadow:0 10px 0 #5e140a,0 24px 60px rgba(0,0,0,.7)">NEVER</div>
+ <div class="t" style="top:545px;font-size:104px">{h(0,'leave')} {h(1,'your')} {h(2,'camel')}<br>{h(3,'UNTIED')}</div><div class="t" style="top:795px;font-size:82px">and {h(4,'call')} {h(5,'it')} {h(6,'tawakkul')}</div>
+ <svg class="fx" viewBox="0 0 1080 1920"><path id="circ" pathLength="1" d="M 590 842 C 600 780 930 770 962 838 C 985 910 620 925 582 858 C 570 815 700 778 860 786" fill="none" stroke="{GOLD}" stroke-width="9" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/></svg>"""
 body = f"""<canvas id="gl" width="1080" height="1920"></canvas><div class="fx" id="vig"></div><div class="fx" id="sunf" style="opacity:0;background:radial-gradient(circle at 60% 55%,#fff1c9,#ffb14a 45%,transparent 80%)"></div>
 <div id="logo"><div>ر<em></em></div><b>رَفِيق</b></div>
 <div class="sc" id="s1">{''.join(f'<div class="ring" id="ring{i}"></div>' for i in range(3))}{''.join(f'<div class="sp" id="sp{i}"></div>' for i in range(26))}
- <div class="t rd" id="never" style="top:225px;font-size:290px;line-height:1;text-shadow:0 10px 0 #5e140a,0 24px 60px rgba(0,0,0,.7)">NEVER</div>
- <div class="t" style="top:545px;font-size:104px">{h(0,'leave')} {h(1,'your')} {h(2,'camel')}<br>{h(3,'UNTIED')}</div><div class="t" style="top:795px;font-size:82px">and {h(4,'call')} {h(5,'it')} {h(6,'tawakkul')}</div>
- <svg class="fx" viewBox="0 0 1080 1920"><path id="circ" pathLength="1" d="M 590 842 C 600 780 930 770 962 838 C 985 910 620 925 582 858 C 570 815 700 778 860 786" fill="none" stroke="{GOLD}" stroke-width="9" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div>
+{HOOK}</div>
 <div class="sc" id="s2"><div id="lkA" class="sc"><div class="t hid" id="lk1" style="top:240px;font-size:92px">Arabic has a</div><div class="t g hid" id="lk2" style="top:345px;font-size:178px">different</div><div class="t hid" id="lk3" style="top:545px;font-size:92px">word for that</div></div>
  <div class="card hid" id="cdA" style="left:60px;top:260px"><div class="ar">تَوَكُّل</div><i>tawakkul</i></div><div class="card hid" id="cdB" style="left:560px;top:260px;background:linear-gradient(160deg,#a8331f,#6e1d12);color:{CREAM}"><div style="font-size:190px;line-height:205px">?</div><i>its twin</i></div><div class="t hid" id="lk4" style="top:745px;font-size:92px">which one <span class="g">you’ve</span> got</div><div class="t hid" id="lk5" style="top:645px;font-size:70px">By the end, you’ll know</div></div>
 <div class="sc" id="s3"><div class="t ar hid" id="tw" style="top:150px;font-size:250px;line-height:1.55">تَوَ<span class="g">كُّ</span>ل</div><div class="t hid" id="twl" style="top:530px;font-size:92px">tawa<span class="g w" id="kk">kk</span>ul</div>
@@ -119,9 +131,9 @@ body = f"""<canvas id="gl" width="1080" height="1920"></canvas><div class="fx" i
 <div class="fx" id="flash" style="opacity:0;background:#fff3d6"></div>"""
 if __name__ == "__main__":
     es, three = os.environ.get("ESBUILD", "esbuild"), sys.argv[1]
-    subprocess.run([es, "scene.js", "--bundle", "--minify", f"--alias:three={three}", "--outfile=out/scene.min.js", "--log-level=warning"], cwd=HERE, check=True)
+    subprocess.run([es, "scene.js", "--bundle", "--minify", f"--alias:three={three}", f"--outfile={OUT}/scene.min.js", "--log-level=warning"], cwd=HERE, check=True)
     gs = open(os.path.join(ROOT, "brag-output-v6/composition/assets/lib/gsap.min.js")).read()
-    open(os.path.join(OUT, "index.html"), "w").write(f"""<!doctype html><meta charset=utf-8><style>{css}</style>{body}<script>{gs}</script><script>window.TM={json.dumps(TM)};window.MESHES={open(os.path.join(OUT, 'meshes.json')).read()}</script><script src="scene.min.js"></script><script>
+    open(os.path.join(OUT, "index.html"), "w").write(f"""<!doctype html><meta charset=utf-8><style>{css}</style>{body}<script>{gs}</script><script>window.TM={json.dumps(TM)};window.MESHES={open(os.path.join(HERE, 'out', 'meshes.json')).read()}</script><script src="scene.min.js"></script><script>
 const tl=gsap.timeline({{paused:true}});{"".join(js)}
 const CUTS={json.dumps(CUTS)},gl=document.getElementById("gl");
 window.frame=t=>{{tl.seek(t,false);update3d(t);let b=0,x=0;CUTS.forEach((c,i)=>{{const d=t-c;if(d>-.13&&d<.17){{const k=d<0?Math.pow(1+d/.13,2):Math.pow(1-d/.17,2);b=26*k;x=(i%2?1:-1)*(d<0?-1:1)*170*k;}}}});gl.style.filter=b?`blur(${{b}}px)`:"";gl.style.transform=b?`translateX(${{x}}px) scale(1.34)`:"";}};window.DUR={END};</script>""")
@@ -132,5 +144,5 @@ window.frame=t=>{{tl.seek(t,false);update3d(t);let b=0,x=0;CUTS.forEach((c,i)=>{
         x = load(f); x = x[:int(d * SR)] if d else x; m = min(len(x), 2400); x = x.copy(); x[-m:] *= np.linspace(1, 0, m); i = int(t0 * SR); j = min(len(fx), i + len(x)); fx[i:j] += x[:j - i] * v * .62
     bed = np.resize(load(os.path.join(ROOT, "brag-output-v6/composition/assets/sfx-gen/fountain.mp3")), n) * .10 + np.resize(load(os.path.join(ROOT, "brag-quiz/sfx/soft/wind.wav")), n) * .07
     y = vo[:n] + fx[:n] + bed; f = int(.25 * SR); y[-f:] *= np.linspace(1, 0, f)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", "loudnorm=I=-16:TP=-1.5:LRA=9", "-ar", str(SR), "-ac", "2", os.path.join(OUT, "audio.wav")], input=y.tobytes(), check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"volume={-15.7 - lufs(y):.2f}dB,alimiter=limit=0.84:level=false:attack=3:release=60", "-ar", str(SR), "-ac", "2", os.path.join(OUT, "audio.wav")], input=y.tobytes(), check=True)
     print("built", END, "s", {k: round(v, 2) for k, v in L.items()}, {k: v if isinstance(v, list) else round(v, 2) for k, v in TM.items()})

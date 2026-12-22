@@ -68,5 +68,26 @@
   "model": "eleven_v3",
   "stability": 0.0,
   "text": "[friendly] Comment below. [playful, laughing] And send this to the friend who NEVER ties the camel!"
+ },
+ {
+  "file": "q2b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[intrigued] But a man asked the Prophet, peace be upon him... [genuinely wondering] Should I tie my camel? Or leave it loose, and trust اللّٰه?"
+ },
+ {
+  "file": "q2c",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[intrigued] But a man asked the Prophet, peace be upon him... [curious] Should I tie my camel? Or leave it loose, and put my trust in Allah?"
+ },
+ {
+  "file": "or2",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[curious] This one... or that one?"
  }
 ]

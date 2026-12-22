@@ -4,7 +4,7 @@
 import os, subprocess, sys, time
 from concurrent.futures import ProcessPoolExecutor
 from playwright.sync_api import sync_playwright
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out"); FPS = 30
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "stop" if os.environ.get("VERSION") == "stop" else ""); FPS = 30
 def page(p):
     b = p.chromium.launch(executable_path="/opt/pw-browsers/chromium" if os.path.exists("/opt/pw-browsers/chromium") else None, args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--allow-file-access-from-files"])
     pg = b.new_page(viewport={"width": 1080, "height": 1920}); pg.on("pageerror", lambda e: print("PAGE ERROR", e, flush=True)); pg.goto("file://" + os.path.join(OUT, "index.html")); pg.evaluate("document.fonts.ready.then(()=>frame(0))"); pg.wait_for_timeout(400); return b, pg
@@ -25,6 +25,8 @@ if __name__ == "__main__":
     w = int(sys.argv[sys.argv.index("--workers") + 1]) if "--workers" in sys.argv else 3
     dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", os.path.join(OUT, "audio.wav")])); n = round(dur * FPS); step = 60
     jobs = [(i, a, min(n, a + step)) for i, a in enumerate(range(0, n, step))]
-    with ProcessPoolExecutor(w) as ex: segs = list(ex.map(part, jobs))
+    only = [int(x) for x in sys.argv[sys.argv.index("--segs") + 1].split(",")] if "--segs" in sys.argv else None      # re-render just these 2-second pieces
+    with ProcessPoolExecutor(w) as ex: list(ex.map(part, [j for j in jobs if only is None or j[0] in only]))
+    segs = [os.path.join(OUT, f"seg{i:02d}.mp4") for i, _, _ in jobs]
     open(os.path.join(OUT, "segs.txt"), "w").write("".join(f"file '{s}'\n" for s in segs))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", os.path.join(OUT, "segs.txt"), "-i", os.path.join(OUT, "audio.wav"), "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", sys.argv[1]], check=True); print("done", n, "frames")
