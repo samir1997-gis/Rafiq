@@ -41,8 +41,8 @@ rmp = n("ValToRGB", i={0: n("Math", operation="ADD", i={0: n("Math", operation="
 n("OutputMaterial", i={0: haze(n, n("BsdfPrincipled", i={"Base Color": rmp, "Roughness": .82, "Normal": b3, "Specular IOR Level": .25}))}) if False else n.t.links.new(haze(n, n("BsdfPrincipled", i={"Base Color": rmp, "Roughness": .82, "Normal": b3, "Specular IOR Level": .25})), n.t.nodes.new("ShaderNodeOutputMaterial").inputs[0])
 PX, PY = (-9.0, 11.0), (-6.4, 2.4)                                                    # the near strip, fine enough for footprints
 Xs = np.concatenate([np.linspace(-150, -9, 330)[:-1], np.linspace(-9, 11, 240), np.linspace(11, 150, 330)[1:]]); Ys = np.concatenate([np.linspace(-40, -6.4, 110)[:-1], np.linspace(-6.4, 2.4, 105), 2.4 + 200 * np.linspace(0, 1, 420)[1:] ** 1.7])
-inside = lambda x, y: (x > PX[0] + .1) & (x < PX[1] - .1) & (y > PY[0] + .1) & (y < PY[1] - .1)
-dunes, _ = grid("dunes", Xs, Ys, sand, lambda x, y: H(x, y) - .12 * inside(x, y)); near, NV = grid("near", np.linspace(*PX, 1050), np.linspace(*PY, 460), sand); NZ = NV[:, 2].copy()
+inside = lambda x, y: (x > PX[0] + .5) & (x < PX[1] - .5) & (y > PY[0] + .5) & (y < PY[1] - .5)      # the two surfaces overlap for half a metre, so no edge shows
+dunes, _ = grid("dunes", Xs, Ys, sand, lambda x, y: H(x, y) - .12 * inside(x, y)); near, NV = grid("near", np.linspace(*PX, 1050), np.linspace(*PY, 460), sand); NV[:, 2] += -.004 + .010 * np.clip(np.minimum.reduce([NV[:, 0] - PX[0], PX[1] - NV[:, 0], NV[:, 1] - PY[0], PY[1] - NV[:, 1]]) / .35, 0, 1); NZ = NV[:, 2].copy()
 LAST = [None]
 def prints(P):
     """Footprints: a dent, a raised rim, the two toes of a camel. P: (x, y, depth 0-1, heading)."""
@@ -128,6 +128,9 @@ def man():
     for o in ms:
         o.data.transform(P); q = len(o.data.vertices); V = np.empty(q * 3); o.data.vertices.foreach_get("co", V); V = V.reshape(-1, 3); s = np.sign(V[:, 1]); a = np.abs(V[:, 1]); arm = sm(.20, .34, a - .10 * (1.42 - V[:, 2])); th = -.62 * arm * s                       # the sleeves hang down more than in the model
         py, pz = .17 * s, 1.36; dy, dz = V[:, 1] - py, V[:, 2] - pz; V[:, 1], V[:, 2] = np.where(arm > 0, py + dy * np.cos(th) - dz * np.sin(th), V[:, 1]), np.where(arm > 0, pz + dy * np.sin(th) + dz * np.cos(th), V[:, 2]); o.data.vertices.foreach_set("co", V.ravel()); o.data.update(); TIPS.append(V)
+    lo = min(V[:, 2].min() for V in TIPS)
+    for o, V in zip(ms, TIPS): b = V[:, 2] < .75; V[b, 2] = .75 - (.75 - V[b, 2]) * (.75 - .055) / (.75 - lo); o.data.vertices.foreach_set("co", V.ravel()); o.data.update()                                       # the hem down to the sand
+    im = [n.image for m in {m for o in ms for m in o.data.materials} for n in m.node_tree.nodes if n.type == "TEX_IMAGE"][0]; px = np.empty(len(im.pixels), np.float32); im.pixels.foreach_get(px); q = px.reshape(-1, 4); b = q[:, 2] > q[:, 0] * .95; q[b, :3] = q[b, :3].mean(1, keepdims=True) * (1.0, .55, .30); im.pixels.foreach_set(px); im.update()      # no blue pattern
     for q in (1, -1): A = np.concatenate(TIPS); A = A[A[:, 1] * q > np.max(A[:, 1] * q) - .06]; HAND[q] = A.mean(0)
     h = gltf("cloth.glb"); hm = [o for o in h if o.type == "MESH"]
     for o in hm: M = o.matrix_world.copy(); o.parent = None; o.data.transform(M); o.matrix_world = Matrix(); o.data.transform(Matrix.Translation((0, 0, 1.55)) @ Matrix.Scale(.235, 4))
@@ -137,7 +140,7 @@ def man():
         for nd in m.node_tree.nodes:
             if nd.type == "BSDF_PRINCIPLED": nd.inputs["Base Color"].default_value = (.70, .64, .54, 1) if "khotra" in m.name else (.03, .025, .02, 1); nd.inputs["Roughness"].default_value = .9
     dk = D.materials.new("shade"); n = N(dk); n.t.links.new(n("BsdfPrincipled", i={"Base Color": (.05, .028, .018, 1), "Roughness": .8}), n.t.nodes.new("ShaderNodeOutputMaterial").inputs[0]); bpy.ops.mesh.primitive_uv_sphere_add(radius=.080, location=(0, 0, 1.655)); hd = bpy.context.object; hd.scale = (1, .84, 1.22); hd.data.materials.append(dk)
-    wt = D.materials.new("thobe"); n = N(wt); n.t.links.new(n("BsdfPrincipled", i={"Base Color": (.62, .57, .48, 1), "Roughness": .9}), n.t.nodes.new("ShaderNodeOutputMaterial").inputs[0]); bpy.ops.mesh.primitive_cone_add(vertices=64, radius1=.185, radius2=.12, depth=1.0, location=(0, 0, .46)); th = bpy.context.object; th.scale = (.72, 1, 1); th.data.materials.append(wt); th.data.polygons.foreach_set("use_smooth", np.ones(len(th.data.polygons), bool))
+    wt = D.materials.new("thobe"); n = N(wt); n.t.links.new(n("BsdfPrincipled", i={"Base Color": (.62, .57, .48, 1), "Roughness": .9}), n.t.nodes.new("ShaderNodeOutputMaterial").inputs[0]); bpy.ops.mesh.primitive_cone_add(vertices=64, radius1=.12, radius2=.10, depth=1.0, location=(0, 0, .46)); th = bpy.context.object; th.scale = (.72, 1, 1); th.data.materials.append(wt); th.data.polygons.foreach_set("use_smooth", np.ones(len(th.data.polygons), bool))
     return group(ms + hm + [hd, th], "man")
 manO = man()
 cam3 = C.load(os.path.join(AS, "camel.glb")); BONES = C.rig(cam3); rope, loops = Rope("rope"), Rope("loops", 200)
@@ -221,7 +224,7 @@ def scene(shot, t, T):
         show(manO, False); show(loops.o, False); x = lambda s: -2.0 + V * max(0, s - .15); chin = lambda s: np.array([x(s) + 1.70, .15, float(H(x(s), .15)) + 1.93]); rel = -.75; hold = np.array([-.35, -.55, PZ + .95]); s = lambda q: max(0, q - .15) + .9; amt = io(t - .05, .5); step(x(t), s(t), amt, y=.15)
         P = drag("wander", t, chin, 3.1, 64, 2.0, lambda q: hold if q < rel else None); rope.set(P); prints([(p[0], p[1] + .15, p[2], 0) for p in bake_walk(x(t) - V * s(t), s(t))]); k = io(t, T); look((mix(1.25, 1.75, k), mix(-3.4, -3.1, k), .34), (mix(-.15, .55, k), 0, mix(1.55, 1.62, k)), 30, (mix(-.4, .6, k), -.2, .5), 2.8, t, .010)
     elif shot == "no":                                                                # it stops and looks straight at us
-        show(manO, False); show(loops.o, False); [show(o, False) for o in (postO, lan, glowO, flame, peg)]; tn = eo(t - .02, .42); c = step(0, 0, 0, turn=-1.42 * tn, neck=(.05 * tn, .05 * tn, 0, -.05)); rope.set(np.vstack([sag(c, (c[0] - .03, c[1] - .02, float(H(c[0], c[1])) + .02), 0, 20), np.column_stack([c[0] - .03 - np.linspace(.03, 1.8, 30), c[1] - .02 + .12 * np.sin(np.linspace(0, 5, 30)), H(c[0] - np.linspace(.03, 1.8, 30), c[1] + 0 * np.linspace(0, 1, 30)) + .02])])); prints(bake_walk(-V * 6, 6))
+        show(manO, False); show(loops.o, False); [show(o, False) for o in (postO, lan, glowO, flame, peg)]; tn = eo(t - .02, .42); c = step(0, 0, 0, turn=-1.42 * tn, neck=(.05 * tn, .06 * tn, .08 * tn, -.05 + .27 * tn)); rope.set(np.vstack([sag(c, (c[0] - .03, c[1] - .02, float(H(c[0], c[1])) + .02), 0, 20), np.column_stack([c[0] - .03 - np.linspace(.03, 1.8, 30), c[1] - .02 + .12 * np.sin(np.linspace(0, 5, 30)), H(c[0] - np.linspace(.03, 1.8, 30), c[1] + 0 * np.linspace(0, 1, 30)) + .02])])); prints(bake_walk(-V * 6, 6))
         k = eo(t, .5); look((2.05, mix(-3.7, -3.0, k), 1.72), (1.22, 0, mix(2.14, 2.20, k)), 44, (c[0], c[1], c[2] + .2), 2.8, t, .008); fill.energy = 30; fill.color = (1, .78, .55); fillO.location = (3.2, -3.4, 2.7); aim(fillO, (1.3, -.3, 2))
     elif shot == "tie":                                                               # the hitch goes tight
         show(manO, False); u = float(json_T["tight"]) - json_T["at"]["tie"]; tt = eo(t - u + .10, .30); c = step(-1.80, t, 0, y=.62, turn=-.30 - .10 * tt); h = helix(tt, 0); loops.set(h); rope.set(sag(h[0], c, mix(.62, .10, tt))); prints([]); k = io(t, T); look((mix(.60, .72, k), mix(-2.05, -1.72, k), 1.02), (mix(.72, .80, k), 0, mix(1.36, 1.28, k)), 36, (*POST, KNOT), 2.0, t, .005 + .012 * (1 - tt))
@@ -235,7 +238,7 @@ def scene(shot, t, T):
         for o in (manO, postO, lan, glowO, flame, peg, loops.o, rope.o): show(o, False)
         a = 1.15; q = V * 1.9 * t; step(3.4 + q * np.cos(a), 1.9 * t + .2, y=21 + q * 1.9, yaw=a * .8); show(cam3, t < T - 1.0); Pp = []
         for j in range(7): u = j * 1.0; Pp += [(-1.05 + u * .42, -2.3 + u, 1, 1.18), (-.60 + u * .42, -1.8 + u, 1, 1.18), (-1.10 + u * .42, -1.95 + u, .8, 1.18), (-.62 + u * .42, -1.45 + u, .8, 1.18)]
-        prints([p for p in Pp if p[1] < 2.3]); k = io(t, T); look((-1.05, mix(-4.9, -4.3, k), 1.02), (mix(-.35, -.15, k), 0, mix(1.55, 1.50, k)), 30, (-.6, -.8, 0), 4.0, t, .006)
+        prints([p for p in Pp if p[1] < 1.75]); k = io(t, T); look((-1.05, mix(-4.9, -4.3, k), 1.02), (mix(-.35, -.15, k), 0, mix(1.55, 1.50, k)), 30, (-.6, -.8, 0), 4.0, t, .006)
 def show(o, on):
     o.hide_render = not on
     for c in o.children: 
