@@ -1,0 +1,72 @@
+[
+ {
+  "file": "h1b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[frustrated] [shouting] STOP having tawakkul! [exasperated] You left your camel untied. That's NOT tawakkul!"
+ },
+ {
+  "file": "h1b2",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[angry] [shouting] STOP! having tawakkul! [frustrated sigh] You left your camel untied... That is NOT tawakkul!"
+ },
+ {
+  "file": "h2",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[exasperated] Arabic has a DIFFERENT word for that. [serious] And by the end, you'll know which one you've got."
+ },
+ {
+  "file": "c1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[warmly] You do your part... [calm, reassuring] then you trust Allah with the result."
+ },
+ {
+  "file": "c2",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[curious] Stretch one sound... [sarcastic] and now you do nothing, and call it trust."
+ },
+ {
+  "file": "q2",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[intrigued] But a man asked the Prophet, peace be upon him... [genuinely wondering] Should I tie my camel? Or leave it loose, and trust Allah?"
+ },
+ {
+  "file": "c3c",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[firmly] Tie it. [excited] AND trust!"
+ },
+ {
+  "file": "e1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[challenging] So... which one was YOUR week?"
+ },
+ {
+  "file": "or",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[curious] Or..."
+ },
+ {
+  "file": "e2",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[friendly] Comment below. [playful, laughing] And send this to the friend who NEVER ties the camel!"
+ }
+]

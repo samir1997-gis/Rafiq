@@ -13,3 +13,9 @@ Source: al-Tirmidhī 2517 ("Tie it, and trust"), graded ḥasan. Lines: `brag-qu
 | Rehook | "A man asked the Prophet ﷺ… Should I tie my camel and trust Allah? Or leave it loose, and trust Allah?" | the man, the camel, the post, two choices |
 | Payoff | اِعْقِلْها وَتَوَكَّلْ "Tie it. **AND** trust." | the rope pulls tight; the sun comes up on "and trust" |
 | CTA | "So which one was your week? Comment tawakkul, or tawākul. And send this to the friend who never ties the camel." | the two words to comment |
+
+## Version B, the "STOP" hook (owner, 22 Dec 2026)
+"**STOP** having tawakkul! You left your camel untied. That's **NOT** tawakkul!", said by a frustrated person, half shouting; the rest of the
+script is the same. The second sentence has to follow at once: alone, the hook tells people to stop trusting Allah. On screen the word is
+in quote marks. Every line of Callum's has its own feeling (ElevenLabs v3 tags, `brag-quiz/voice/tawakkul-stop-lines.json`): exasperated →
+warm → sarcastic → intrigued → firm, then excited → challenging → playful. Rafiq's Arabic is shared with version A.
