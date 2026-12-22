@@ -1,3 +1,25 @@
+# Tawakkul vs tawākul (h12-tawakkul, animated word story, pure content: no app), 35 s
+
+**Re-cut 22 Dec 2026 (owner): the answers come late.** The first cut's hook gave the point away and explained both words in the first half.
+Now a question opens early, the wrong answer is offered before the right one, and tawākul isn't named until the last third (FORMATS.md, "Ask, don't answer yet").
+
+| Part | A `-never-2` | B `-stop-2` (acted, v3 tags) | Question |
+|---|---|---|---|
+| Hook | "NEVER confuse tawakkul with THIS word!" | "STOP! That might NOT be tawakkul!" | OPENS 1: which word? |
+| Lock-in | "It sounds almost the same. And it might be the one you've got." | "There's another word that sounds almost the SAME. And it might be the one YOU'VE got." | still open |
+| Story | "But a man asked the Prophet ﷺ: should I tie my camel, or leave it loose and trust Allah?" | same | OPENS 2 |
+| Rehook 1 | "Trusting Allah means you leave it loose… right?" | same | the wrong answer; the camel walks off |
+| Answer | "No! He said…" اِعْقِلْها وَتَوَكَّلْ "Tie it. AND trust." | same | CLOSES 2 (sunrise) |
+| Word | تَوَكُّل "You do your part, then you trust Allah with the result." | same | |
+| Rehook 2 | "So what do you call it… when you DON'T tie it?" | same | 1 again, back in the dark |
+| Answer | تَواكُل "One stretched sound. You do nothing, and call it trust." | same | CLOSES 1 |
+| Ask | "So, which one was your week? Comment below. And send this to the friend who never ties the camel." | same | theirs |
+
+TypeSafe (`tools/typesafe-exp/tawakkul_hook4.py`): hooks of 9: A 6.7, B 6.1 (first cuts 6.6 and 6.0). Whole script, wanting an answer halfway: 0.96 → 1.55 of 3.
+Lines: `brag-quiz/voice/tawakkul-v2-lines.json`. The first cut, below, is kept for the record.
+
+---
+
 # Tawakkul vs tawākul (h12-tawakkul, animated word story, pure content: no app), ~30 s
 
 Hook tested with TypeSafe (`tools/typesafe-exp/tawakkul_hook3.py`, 22 Dec): "NEVER leave your camel untied and call it tawakkul" 7.48 of 9,
