@@ -1,0 +1,87 @@
+[
+ {
+  "file": "h1a",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[shouting] NEVER! [normal] leave your camel untied, and call it تَوَكُّل."
+ },
+ {
+  "file": "h1b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[shouting] NEVER leave your camel untied [normal] and call it tawakkul!"
+ },
+ {
+  "file": "h2",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "text": "Arabic has a different word for that. And by the end, you'll know which one you've got."
+ },
+ {
+  "file": "w1",
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "stability": 0.6,
+  "style": 0.1,
+  "speed": 0.9,
+  "text": "تَوَكُّل"
+ },
+ {
+  "file": "c1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "text": "You do your part... then you trust Allah with the result."
+ },
+ {
+  "file": "w2",
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "stability": 0.6,
+  "style": 0.1,
+  "speed": 0.9,
+  "text": "تَواكُل"
+ },
+ {
+  "file": "c2",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "text": "Stretch one sound... and now you do nothing, and call it trust."
+ },
+ {
+  "file": "q",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "text": "A man asked the Prophet, peace be upon him... Should I tie my camel and trust Allah? Or leave it loose, and trust Allah?"
+ },
+ {
+  "file": "a",
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "stability": 0.6,
+  "style": 0.1,
+  "speed": 0.9,
+  "text": "اِعْقِلْها وَتَوَكَّلْ"
+ },
+ {
+  "file": "c3",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "Tie it. [pause] [shouting] AND! [normal] trust."
+ },
+ {
+  "file": "e",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "text": "So which one was your week? Comment تَوَكُّل, or تَواكُل. And send this to the friend who never ties the camel."
+ }
+]

@@ -1,15 +1,15 @@
-# Tawakkul vs tawākul (word story, pure content: no app), ~30 s
+# Tawakkul vs tawākul (h12-tawakkul, animated word story, pure content: no app), ~30 s
 
-Hook tested with TypeSafe (`tools/typesafe-exp/tawakkul_hook2.py`): "You might not have tawakkul…" 7.26 of 9, the best.
-Sources: Qur'an 65:3; the camel hadith, al-Tirmidhī 2517 ("Tie it, and rely"), graded ḥasan.
+Hook tested with TypeSafe (`tools/typesafe-exp/tawakkul_hook3.py`, 22 Dec): "NEVER leave your camel untied and call it tawakkul" 7.48 of 9,
+the best of seven (round 2's "You might not have tawakkul" 7.34). It also puts the story on frame 0: the camel is loose until the answer.
+Source: al-Tirmidhī 2517 ("Tie it, and trust"), graded ḥasan. Lines: `brag-quiz/voice/tawakkul-lines.json`.
 
-| Part | Time | Said | On screen |
-|---|---|---|---|
-| Hook | 0-2 s | "You might not have tawakkul. You might have **tawākul**… and they're not the same." | "You might not have تَوَكُّل" big, mid-screen; then "تَواكُل" slams in beside it |
-| Lock-in | 2-5 s | "One mark tells them apart, and by the end you'll know which one you've got." | the two words side by side, the shadda and the alif lit in red |
-| Body 1 | 5-13 s | "Tawakkul: you do your part, then you trust Allah with the result. Tawākul: you do nothing and call it trust." | تَوَكُّل = do your part + trust · تَواكُل = do nothing, call it trust |
-| Rehook | 13-16 s | "And someone actually asked the Prophet ﷺ this, about his camel…" | a camel by a post |
-| Body 2 | 16-26 s | "'Should I tie her up and trust Allah, or leave her and trust Allah?' He ﷺ said: **iʿqilhā wa tawakkal**. Tie her, and trust." | اِعْقِلْها وَتَوَكَّلْ, word by word: tie her · and trust (al-Tirmidhī 2517) |
-| CTA | 26-30 s | "So which one have you been doing this week? Comment **tawakkul** or **tawākul**… and send this to the friend who 'trusts Allah' the night before an exam." | "Comment: tawakkul or tawākul?" |
-
-Caption (test with TypeSafe before posting): One mark turns trust in Allah into its opposite 🐪 "Tie her, and trust" (al-Tirmidhī 2517). Which one are you this week? 👇 #tawakkul #islam #learnarabic #arabic #muslim
+| Part | Said | On screen |
+|---|---|---|
+| Hook | "**NEVER** leave your camel untied, and call it tawakkul." | night desert, the camel walking off, its rope trailing; NEVER slams |
+| Lock-in | "Arabic has a different word for that. And by the end, you'll know which one you've got." | the empty post, the two words as a question |
+| Body 1 | تَوَكُّل: "You do your part… then you trust Allah with the result." | a seed is planted, hands raised, rain, it grows |
+| Body 2 | تَواكُل: "Stretch one sound… and now you do nothing, and call it trust." | the alif stretches; someone lying down, bare ground |
+| Rehook | "A man asked the Prophet ﷺ… Should I tie my camel and trust Allah? Or leave it loose, and trust Allah?" | the man, the camel, the post, two choices |
+| Payoff | اِعْقِلْها وَتَوَكَّلْ "Tie it. **AND** trust." | the rope pulls tight; the sun comes up on "and trust" |
+| CTA | "So which one was your week? Comment tawakkul, or tawākul. And send this to the friend who never ties the camel." | the two words to comment |
