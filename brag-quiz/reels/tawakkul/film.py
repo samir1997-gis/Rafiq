@@ -205,18 +205,19 @@ def scene(shot, t, T):
         show(manO, False); tied = shot == "keep"; k = eo(t, max(T, 1.2)); prints([])
         if tied: c = step(-1.75, t, 0, y=.55, turn=-.35 + .1 * np.sin(t)); h = helix(1, 0); loops.set(h); rope.set(sag(h[0], c, .16)); prints([(-1.75 + a, .55 + b, 1, 0) for a, b in ((-.72, .245), (-.72, -.245), (.55, .26), (.55, -.26))])
         else:
-            h, tl = limp(); loops.set(h); rope.set(tl); far = shot == "lose"
+            h, tl = limp(); show(loops.o, False); far = shot == "lose"
             if far: step(3.6 + V * t, t + .3, y=6.2, yaw=.35); prints([(p[0] * 1 - 1.9, p[1] + .5, p[2], 0) for p in bake_walk(-6, 9)])
             else: show(cam3, False); prints([(p[0] - 1.9, p[1] + .5, p[2], 0) for p in bake_walk(-6, 9)])
-        a, b = ((.52, -3.05, .98), (.52, -2.72, .95)) if shot != "gap" else ((.34, -3.3, .70), (.62, -2.45, .78)); k2 = k if shot != "gap" else io(t, T); look(Vector(a).lerp(Vector(b), k2), (.52, 0, mix(1.52, 1.46, k2)), 33, (*POST, KNOT), 2.4, t, .006)
+        u = np.linspace(0, 1, 90); fall = 1 if far else eo(t - .10, .55); g = np.column_stack([POST[0] - .16 - 1.35 * u, POST[1] - .30 - .55 * u + .22 * np.sin(u * 9) * (1 - .3 * u), 0 * u]); g[:, 2] = H(g[:, 0], g[:, 1]) + .018; up = np.column_stack([POST[0] - PR - .03 - .02 * u, POST[1] - PR - .02 - .03 * u, KNOT - .9 * u]); rope.set(g if fall >= 1 else up * (1 - fall) + g * fall)
+        a, b = ((.52, -3.05, .98), (.52, -2.72, .95)) if shot != "gap" else ((.34, -3.3, .70), (.62, -2.45, .78)); k2 = k if shot != "gap" else io(t, T); look(Vector(a).lerp(Vector(b), k2), (.52 if tied else .30, 0, mix(1.52, 1.46, k2) if tied else mix(1.32, 1.26, k2)), 33 if tied else 28, (*POST, KNOT) if tied else (.1, -.4, .1), 2.4, t, .006)
     elif shot == "ask":                                                               # he stands with the rope in his hand, his back to us
         show(loops.o, False); c = step(-1.55, t, 0, y=.95, turn=-.55 + .22 * io(t - 1.2, 1.2), neck=(.06, .04, 0, -.05)); m = (.30, -.62); manO.location = (*m, float(H(*m)) - .05); manO.rotation_euler = (0, 0, np.radians(222) + .03 * np.sin(t * .9)); bpy.context.view_layer.update(); hand = np.array(manO.matrix_basis @ Vector(HAND[-1])); rope.set(np.vstack([sag(c, hand, .30), sag(hand, hand + (.02, -.03, -.62), 0, 14)[1:]]))
         prints([(-1.55 + a, .95 + b, 1, 0) for a, b in ((-.72, .245), (-.72, -.245), (.55, .26), (.55, -.26))]); k = io(t, T); look((mix(1.75, 1.35, k), mix(-5.0, -4.3, k), 1.12), (mix(-.18, -.22, k), 0, mix(2.05, 1.98, k)), 34, (m[0], m[1], 1.3), 2.8, t, .008)
-    elif shot == "ask2":                                                              # over his shoulder: the camel waits for the answer
-        show(loops.o, False); [show(o, False) for o in (postO, lan, flame, peg)]; c = step(-1.55, t + 2, 0, y=.95, turn=-.95 + .10 * np.sin(t * 1.3), neck=(.05, .04, 0, -.02)); m = (.62, -.78); manO.location = (*m, float(H(*m)) - .05); manO.rotation_euler = (0, 0, np.radians(214) + .03 * np.sin(t * .9)); bpy.context.view_layer.update(); hand = np.array(manO.matrix_basis @ Vector(HAND[-1])); rope.set(sag(c, hand, .30)); prints([]); k = io(t, T)
+    elif shot == "ask2":                                                              # the camel alone, waiting: nobody is on screen while the Prophet ﷺ is named
+        show(loops.o, False); show(manO, False); [show(o, False) for o in (postO, lan, flame, peg)]; c = step(-1.55, t + 2, 0, y=.95, turn=-.95 + .10 * np.sin(t * 1.3), neck=(.05, .04, 0, -.02)); P = sag(c, (c[0] - .06, c[1] - .05, float(H(c[0], c[1])) + .02), 0, 24); rope.set(np.vstack([P, [P[-1] + (-.05 * q, .03 * np.sin(q), 0) for q in range(1, 24)]])); prints([]); k = io(t, T)
         look((mix(1.30, 1.18, k), mix(-3.45, -3.0, k), 1.50), (mix(.26, .22, k), 0, mix(2.06, 2.02, k)), 38, c + (0, 0, .15), 2.2, t, .008); fill.energy = 60; fill.color = (1, .80, .58); fillO.location = (1.8, -2.2, 2.4); aim(fillO, (.1, .6, 1.8))
     elif shot == "wander":                                                            # down at the sand: the rope drops, the feet leave
-        show(manO, False); show(loops.o, False); x = lambda s: -2.0 + V * max(0, s - .15); chin = lambda s: np.array([x(s) + 1.70, .15, float(H(x(s), .15)) + 1.93]); rel = .42; hold = np.array([-.35, -.55, PZ + .95]); s = lambda q: max(0, q - .15) + .9; amt = io(t - .05, .5); step(x(t), s(t), amt, y=.15)
+        show(manO, False); show(loops.o, False); x = lambda s: -2.0 + V * max(0, s - .15); chin = lambda s: np.array([x(s) + 1.70, .15, float(H(x(s), .15)) + 1.93]); rel = -.75; hold = np.array([-.35, -.55, PZ + .95]); s = lambda q: max(0, q - .15) + .9; amt = io(t - .05, .5); step(x(t), s(t), amt, y=.15)
         P = drag("wander", t, chin, 3.1, 64, 2.0, lambda q: hold if q < rel else None); rope.set(P); prints([(p[0], p[1] + .15, p[2], 0) for p in bake_walk(x(t) - V * s(t), s(t))]); k = io(t, T); look((mix(1.25, 1.75, k), mix(-3.4, -3.1, k), .34), (mix(-.15, .55, k), 0, mix(1.55, 1.62, k)), 30, (mix(-.4, .6, k), -.2, .5), 2.8, t, .010)
     elif shot == "no":                                                                # it stops and looks straight at us
         show(manO, False); show(loops.o, False); [show(o, False) for o in (postO, lan, glowO, flame, peg)]; tn = eo(t - .02, .42); c = step(0, 0, 0, turn=-1.42 * tn, neck=(.05 * tn, .05 * tn, 0, -.05)); rope.set(np.vstack([sag(c, (c[0] - .03, c[1] - .02, float(H(c[0], c[1])) + .02), 0, 20), np.column_stack([c[0] - .03 - np.linspace(.03, 1.8, 30), c[1] - .02 + .12 * np.sin(np.linspace(0, 5, 30)), H(c[0] - np.linspace(.03, 1.8, 30), c[1] + 0 * np.linspace(0, 1, 30)) + .02])])); prints(bake_walk(-V * 6, 6))
@@ -225,13 +226,13 @@ def scene(shot, t, T):
         show(manO, False); u = float(json_T["tight"]) - json_T["at"]["tie"]; tt = eo(t - u + .10, .30); c = step(-1.80, t, 0, y=.62, turn=-.30 - .10 * tt); h = helix(tt, 0); loops.set(h); rope.set(sag(h[0], c, mix(.62, .10, tt))); prints([]); k = io(t, T); look((mix(.60, .72, k), mix(-2.05, -1.72, k), 1.02), (mix(.72, .80, k), 0, mix(1.36, 1.28, k)), 36, (*POST, KNOT), 2.0, t, .005 + .012 * (1 - tt))
     elif shot in ("sun", "plant"):                                                    # morning: it is still there
         u = t + (0 if shot == "sun" else 2.2); glow.energy = 1.5; h = helix(1, 0); loops.set(h); c = step(-1.70, u, 0, y=.70, turn=-.28 + .12 * np.sin(u * .7), neck=(.02, .02, 0, -.02)); rope.set(sag(h[0], c, .22)); prints([(-1.7 + a, .7 + b, 1, 0) for a, b in ((-.72, .245), (-.72, -.245), (.55, .26), (.55, -.26))])
-        m = (1.95, 1.25); manO.location = (*m, float(H(*m)) - .05); manO.rotation_euler = (0, 0, np.radians(196)); k = io(t, max(T, 1.5))
+        show(manO, False); k = io(t, max(T, 1.5))
         if shot == "sun": look((mix(.40, .30, k), mix(-6.4, -7.1, k), .80), (mix(.34, .30, k), 0, mix(2.45, 2.60, k)), 34, (*POST, 1), 4.0, t, .006)
         else: look((mix(1.75, .85, k), mix(-6.6, -5.9, k), .95), (mix(.42, .25, k), 0, mix(2.50, 2.40, k)), 34, (*POST, 1), 4.0, t, .006)
         fill.energy = 90; fill.color = (1, .80, .60); fillO.location = (-1.5, -6, 3.5); aim(fillO, (-.5, 0, 1.2))
     elif shot == "idle":                                                              # only its footprints
         for o in (manO, postO, lan, glowO, flame, peg, loops.o, rope.o): show(o, False)
-        a = 1.15; step(3.4 + (V * t) * np.cos(a), t + .2, y=21 + (V * t) * np.sin(a) * .6, yaw=a * .5); Pp = []
+        a = 1.15; q = V * 1.9 * t; step(3.4 + q * np.cos(a), 1.9 * t + .2, y=21 + q * 1.9, yaw=a * .8); show(cam3, t < T - 1.0); Pp = []
         for j in range(7): u = j * 1.0; Pp += [(-1.05 + u * .42, -2.3 + u, 1, 1.18), (-.60 + u * .42, -1.8 + u, 1, 1.18), (-1.10 + u * .42, -1.95 + u, .8, 1.18), (-.62 + u * .42, -1.45 + u, .8, 1.18)]
         prints([p for p in Pp if p[1] < 2.3]); k = io(t, T); look((-1.05, mix(-4.9, -4.3, k), 1.02), (mix(-.35, -.15, k), 0, mix(1.55, 1.50, k)), 30, (-.6, -.8, 0), 4.0, t, .006)
 def show(o, on):
@@ -241,7 +242,7 @@ def show(o, on):
 def aim(o, q): o.rotation_euler = (Vector(q) - o.location).to_track_quat("-Z", "Y").to_euler()
 json_T = {}
 if __name__ == "__main__":
-    json_T.update(json.load(open(os.path.join(OUT, "times.json")))); shots = json_T["shots"]; ends = [s[1] for s in shots[1:]] + [json_T["end"]]; json_T["at"] = {n: s for n, s in shots}
+    json_T.update(json.load(open(os.environ.get("TIMES") or os.path.join(OUT, "times.json")))); shots = json_T["shots"]; ends = [s[1] for s in shots[1:]] + [json_T["end"]]; json_T["at"] = {n: s for n, s in shots}
     def at(t): i = max(j for j, s in enumerate(shots) if t >= s[1] - 1e-6); return shots[i][0], t - shots[i][1], ends[i] - shots[i][1]
     if sys.argv[1] == "--stills":
         for a in sys.argv[2:]: n_, t_ = a.split(":"); T_ = next(e - s[1] for s, e in zip(shots, ends) if s[0] == n_); scene(n_, float(t_), T_); sc.render.filepath = os.path.join(OUT, f"still-{n_}-{t_}.png"); t0 = time.time(); bpy.ops.render.render(write_still=True); print("STILL", a, round(time.time() - t0, 1), flush=True)
