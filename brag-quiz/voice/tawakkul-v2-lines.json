@@ -1,20 +1,5 @@
 [
  {
-  "file": "a-h1",
-  "voice": "N2lVS1w4EtoT3dr4eOWO",
-  "model": "eleven_v3",
-  "stability": 0.0,
-  "text": "[shouting] NEVER say you have tawakkul [normal] until you've heard this!"
- },
- {
-  "file": "a-h2",
-  "voice": "N2lVS1w4EtoT3dr4eOWO",
-  "stability": 0.35,
-  "style": 0.45,
-  "speed": 1.1,
-  "text": "There's another word that sounds almost the same. And it might be the one you've got."
- },
- {
   "file": "a-wr",
   "voice": "N2lVS1w4EtoT3dr4eOWO",
   "stability": 0.35,
@@ -59,13 +44,6 @@
   "model": "eleven_v3",
   "stability": 0.0,
   "text": "[frustrated] [shouting] STOP! [exasperated] That might NOT be tawakkul!"
- },
- {
-  "file": "b-h1b",
-  "voice": "N2lVS1w4EtoT3dr4eOWO",
-  "model": "eleven_v3",
-  "stability": 0.0,
-  "text": "[angry] [shouting] STOP! That might NOT be tawakkul!"
  },
  {
   "file": "b-h2",
@@ -115,5 +93,20 @@
   "model": "eleven_v3",
   "stability": 0.0,
   "text": "[challenging] So which one was YOUR week? [friendly] Comment below. [playful, laughing] And send this to the friend who NEVER ties the camel!"
+ },
+ {
+  "file": "a-h1n",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[shouting] NEVER confuse tawakkul with THIS word!"
+ },
+ {
+  "file": "a-h2n",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.1,
+  "text": "It sounds almost the same. And it might be the one you've got."
  }
 ]
