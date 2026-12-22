@@ -135,7 +135,7 @@ def words(a):
         b.close()
 if __name__ == "__main__" and "--join" in sys.argv:
     from concurrent.futures import ProcessPoolExecutor
-    D = "--draft" in sys.argv; n = round(END * FPS); q = [(i, min(n, i + 60)) for i in range(0, n, 60)]
+    D = "--draft" in sys.argv; n = round(END * FPS); miss = [f for f in range(0, n, 2 if D else 1) if not os.path.exists(os.path.join(OUT, "draft" if D else "", f"f{f:05d}.png"))]; assert not miss, f"{len(miss)} frames missing, first {miss[0]}"; q = [(i, min(n, i + 60)) for i in range(0, n, 60)]
     with ProcessPoolExecutor(4) as ex: list(ex.map(words, q))
     subprocess.run(["ffmpeg", "-v", "error", "-y", *(["-framerate", str(FPS / 2), "-pattern_type", "glob", "-i", os.path.join(OUT, "draft", "f*.png")] if D else ["-framerate", str(FPS), "-i", os.path.join(OUT, "f%05d.png")]), "-framerate", str(FPS), "-i", os.path.join(OUT, "text", "t%05d.png"), "-i", os.path.join(OUT, "audio.wav"), "-filter_complex", f"[0]{GRADE}[a];[a][1]overlay=format=auto,format=yuv420p[v]", "-map", "[v]", "-map", "2:a", "-frames:v", str(n), "-c:v", "libx264", "-crf", "13", "-preset", "fast", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", sys.argv[sys.argv.index("--join") + 1]], check=True); print("joined", n)
 elif __name__ == "__main__":
