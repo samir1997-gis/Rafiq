@@ -15,6 +15,10 @@ Now a question opens early, the wrong answer is offered before the right one, an
 | Answer | تَواكُل "One stretched sound. You do nothing, and call it trust." | same | CLOSES 1 |
 | Ask | "So, which one was your week? Comment below. And send this to the friend who never ties the camel." | same | theirs |
 
+**Third hook, `-tawaakul` (owner's wording, `VERSION=taw`):** "STOP having tawaakul!" (Rafiq says the word, since Callum says both alike), then "No, I did NOT say
+tawakkul! It's another word, almost the SAME. And it might be the one YOU'VE got." The rest is B. The word is named at once, its meaning only at the end.
+Never strike a line through تَوَكُّل: it reads as if tawakkul were wrong. TypeSafe hook: 5.3 of 9, the lowest of the three.
+
 TypeSafe (`tools/typesafe-exp/tawakkul_hook4.py`): hooks of 9: A 6.7, B 6.1 (first cuts 6.6 and 6.0). Whole script, wanting an answer halfway: 0.96 → 1.55 of 3.
 Lines: `brag-quiz/voice/tawakkul-v2-lines.json`. The first cut, below, is kept for the record.
 

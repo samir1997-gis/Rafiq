@@ -21,7 +21,7 @@ Posts are for reach and engagement first; follows bring people to the site over 
 - Still working: practical salah (the opening du'a: 11,000 and 7,400; "the first deed": 5,100), the owner on camera abroad (Umrah
   vlog 3,800, Madinah phrases 3,400), Bilal / aḥad (3,300). Make more of these.
 
-**Made 22 Dec 2026 (#403):** `h12-tawakkul`, tawakkul vs tawākul, tie your camel, in 3D (`reels/tawakkul/`). Re-cut the same day with the answers held back; post `-never-2` and `-stop-2` (35 s each), not the first cuts. A third with Samir on camera is scripted (`scripts/tawakkul-samir.md`), not filmed.
+**Made 22 Dec 2026 (#403):** `h12-tawakkul`, tawakkul vs tawākul, tie your camel, in 3D (`reels/tawakkul/`). Re-cut the same day with the answers held back; post `-never-2` and `-stop-2` (35 s each), not the first cuts; `-tawaakul` is the same reel with the hook "STOP having tawaakul". A third with Samir on camera is scripted (`scripts/tawakkul-samir.md`), not filmed.
 
 **What the numbers say (the audit, #383, Instagram 10 Oct to 16 Nov 2026, about 80 reels):**
 - A typical reel gets 1,500 to 2,500 views. "Learn this now" content travels furthest: the alphabet pronunciation reel (29 Oct)

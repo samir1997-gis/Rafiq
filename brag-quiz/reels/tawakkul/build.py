@@ -21,10 +21,10 @@ def lufs(x):
 # line: (gap before it, tempo A, tempo B). The questions open early and close late (FORMATS.md, "Ask, don't answer yet")
 ORDER = [("h1", .04, 1.1, 1.08), ("h2", .06, 1.1, 1.16), ("q", .16, 1.12, 1.18), ("wr", .16, 1.1, 1.12), ("no", .20, 1.05, 1.05), ("a", .06, 1.06, 1.06), ("c3x", .12, 1.05, 1.05),
          ("w1", .22, 1, 1), ("c1", .08, 1.12, 1.14), ("gp", .24, 1.08, 1.12), ("w2", .34, 1, 1), ("c2", .08, 1.1, 1.18), ("e", .28, 1.1, 1.18)]
-ORDER = [(n, g * (.6 if STOP else .8), (b if STOP else a) * (1 if n in ("w1", "w2", "a") else 1.20 if STOP else 1.05)) for n, g, a, b in ORDER]   # 35 s at most (FORMATS.md)
+ORDER = [(n, g * (.6 if STOP else .8), (b if STOP else a) * (1 if n in ("w1", "w2", "a") else 1.25 if TAW else 1.20 if STOP else 1.05)) for n, g, a, b in ORDER]   # 35 s at most (FORMATS.md)
 AV = {"h1": "a-h1n", "h2": "a-h2n", "q": "../tawakkul/q2", "wr": "a-wr", "no": "a-no", "a": "../tawakkul/a", "c3x": "../tawakkul/c3c", "w1": "../tawakkul/w1", "c1": "../tawakkul/c1", "gp": "a-gp", "w2": "../tawakkul/w2", "c2": "a-c2", "e": "a-e"}
 BV = {**AV, "h1": "b-h1", "h2": "b-h2", "q": "../tawakkul-stop/q2b", "wr": "b-wrb", "no": "b-no", "c3x": "../tawakkul-stop/c3c", "c1": "../tawakkul-stop/c1", "gp": "b-gp", "c2": "b-c2", "e": "b-e"}
-if TAW: ORDER.insert(1, ("hw", .0, 1.0)); BV.update(h1="../tawakkul-v3/d-h1", hw="../tawakkul/w2", h2="../tawakkul-v3/d-h2b")                                # Rafiq says the word: Callum says both alike
+if TAW: ORDER.insert(1, ("hw", .0, 1.0)); BV.update(h1="../tawakkul-v3/d-h1", hw="../tawakkul/w2", h2="../tawakkul-v3/d-h2")                                # Rafiq says the word: Callum says both alike
 def tight(x, keep=.06 if STOP else .10):                                                    # pauses inside a line cut down to `keep`; returns the sound and where each cut fell
     q = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, "same")) < 10 ** ((-33 if STOP else -40) / 20); out, cuts, i, n = [], [], 0, len(x)
     ed = np.flatnonzero(np.diff(np.r_[0, q.astype(int), 0]))
@@ -75,7 +75,7 @@ OUTS("#s1", TM["lock"] - .20, -90)
 # 2 the lock-in: two words, one hidden
 SO, B2 = at("h2", "another" if TAW else "sounds"), at("h2", "and")
 SIDE("#cdA", TM["lock"] + .10, -420); SIDE("#cdB", SO, 420); IN("#lk5", SO + .12); IN("#lk4", B2 + .02); PULSE("#cdB", at("h2", "one"), 1.12); snd("soft/thump.wav", at("h2", "one"), .45); OUTS("#s2", TM["q"] - .22, -70)
-if TAW: DRAW("#nox", at("h2", "not"), .4); snd("soft/scratch.wav", at("h2", "not"), .4); T(f'tl.to("#cdA",{{filter:"brightness(.55)",duration:.3,ease:"power2.out"}},{at("h2", "not") + .1:.3f});')
+if TAW: T(f'tl.to("#cdA",{{filter:"brightness(.72)",duration:.3,ease:"power2.out"}},{at("h2", "not") + .1:.3f});')
 # 3 the question, left hanging
 IN("#q0", at("q", "man") - .1, 30); SIDE("#q1", at("q", "should") - .05, -460); SIDE("#q2", at("q", "leave") - .1, 460); OUTS("#s5", TM["wander"] - .22, -70)
 # 4 the first rehook: the wrong answer everyone gives … NO
@@ -121,12 +121,12 @@ HOOK = (BIG("STOP!", 330, 205) + f'<div class="t" style="top:560px;font-size:112
 NOX, CB = "", '<div style="font-size:190px;line-height:205px">?</div><i>? ? ?</i>'
 if TAW:
     HOOK = BIG("STOP", 370, 205) + f'<div class="t" style="top:590px;font-size:112px">{h(0,"having")}</div><div class="t" style="top:735px;font-size:150px">{h(1,"tawaakul")}</div>' + CIRC("M 190 835 C 200 735 850 720 885 825 C 905 930 215 945 175 850 C 160 780 420 742 640 742")
-    NOX = '<svg style="position:absolute;inset:0" viewBox="0 0 460 330"><path id="nox" pathLength="1" d="M 60 275 C 170 215 290 130 405 50" fill="none" stroke="#e8432e" stroke-width="20" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/></svg>'; CB = '<div class="ar">تَواكُل</div><i>means… ?</i>'
+    NOX = "not "; CB = '<div class="ar">تَواكُل</div><i>means… ?</i>'
 body = f"""<canvas id="gl" width="1080" height="1920"></canvas><div class="fx" id="vig"></div><div class="fx" id="sunf" style="opacity:0;background:radial-gradient(circle at 60% 55%,#fff1c9,#ffb14a 45%,transparent 80%)"></div>
 <div id="logo"><div>ر<em></em></div><b>رَفِيق</b></div>
 <div class="sc" id="s1">{''.join(f'<div class="ring" id="ring{i}"></div>' for i in range(3))}{''.join(f'<div class="sp" id="sp{i}"></div>' for i in range(26))}
 {HOOK}</div>
-<div class="sc" id="s2"><div class="card hid" id="cdA" style="left:60px;top:260px"><div class="ar">تَوَكُّل</div><i>tawakkul</i>{NOX}</div><div class="card hid" id="cdB" style="left:560px;top:260px;background:linear-gradient(160deg,#a8331f,#6e1d12);color:{CREAM}">{CB}</div>
+<div class="sc" id="s2"><div class="card hid" id="cdA" style="left:60px;top:260px"><div class="ar">تَوَكُّل</div><i>{NOX}tawakkul</i></div><div class="card hid" id="cdB" style="left:560px;top:260px;background:linear-gradient(160deg,#a8331f,#6e1d12);color:{CREAM}">{CB}</div>
  <div class="t hid" id="lk5" style="top:640px;font-size:70px">sounds almost the same</div><div class="t hid" id="lk4" style="top:745px;font-size:74px;white-space:nowrap">might be the one <span class="g">you’ve</span> got</div></div>
 <div class="sc" id="s8"><div id="wrA" class="sc"><div class="t hid" id="w1t" style="top:235px;font-size:92px">Trusting Allah means</div><div class="t hid" id="w2t" style="top:350px;font-size:120px">you <span class="g">leave it loose</span></div><div class="t hid" id="w3t" style="top:520px;font-size:130px">right?</div></div><div class="t rd hid" id="no" style="top:225px;font-size:400px;line-height:1;text-shadow:0 12px 0 #5e140a,0 24px 60px rgba(0,0,0,.7)">NO!</div></div>
 <div class="sc" id="s9"><div class="t hid" id="g1" style="top:235px;font-size:88px">What do you call it</div><div class="t hid" id="g2" style="top:345px;font-size:88px;white-space:nowrap">when you <span class="rd">DON’T</span> tie it?</div><div class="t hid" id="g3" style="top:500px"><span class="w q rd" style="font-size:330px;line-height:1;text-shadow:0 10px 0 #5e140a,0 24px 60px rgba(0,0,0,.7)">?</span></div></div>
