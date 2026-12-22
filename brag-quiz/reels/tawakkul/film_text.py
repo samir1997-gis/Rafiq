@@ -17,7 +17,7 @@ def lufs(x):
 # line: (gap before it, tempo)
 TIED = os.environ.get("ENDING") == "tied"                                                # the other ending: "was your camel tied, or loose?"
 ORDER = [("h1", .03, 1.20), ("h2", .04, 1.26), ("q", .12, 1.28), ("wr", .14, 1.26), ("no", .30, 1.16), ("a", .30, 1.04), ("tie", .30, 1.10), ("w1", .40, 1), ("c1", .10, 1.18), ("gp", .22, 1.18), ("w2", .45, 1), ("c2", .10, 1.14), ("e", 1.75, 1.16 if TIED else 1.10)]; DROP = {}   # words left out of a line: from the first up to the second
-VOICES = {"h1": "../tawakkul-v2/a-h1n", "a": "../tawakkul/a", "w1": "../tawakkul/w1", "w2": "../tawakkul/w2", "h2": "h3", "q": "q2", "no": "no2", "c1": "c3", "c2": "c4", **({} if TIED else {"e": "e2"})}; PAUSE = {"no": .28, "e": .30, "c2": .22, "c1": .12, "tie": .16}   # the pauses kept inside a line
+VOICES = {"h1": "../tawakkul-v2/a-h1n", "a": "../tawakkul/a", "w1": "../tawakkul/w1", "w2": "../tawakkul/w2", "h2": "h3", "q": "q2", "no": "no2", "c1": "c3", "c2": "c4", **({} if TIED else {"e": "e3"})}; PAUSE = {"no": .28, "e": .30, "c2": .22, "c1": .12, "tie": .16}   # the pauses kept inside a line
 def tight(x, keep=.055):                                                    # pauses inside a line cut down to `keep`; returns the sound and where each cut fell
     q = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, "same")) < 10 ** ((-33) / 20); out, cuts, i, n = [], [], 0, len(x)
     ed = np.flatnonzero(np.diff(np.r_[0, q.astype(int), 0]))
@@ -89,9 +89,7 @@ OUTS("#str", at("c2", "and") - .16, -24, .16); IN("#gone", at("c2", "camel") - .
 # 9 the ask, short, over the first picture of the film
 if TIED: IN("#e1", L["e"], 24, .3); POP("#v1", at("e", "tied") - .04, .6, .35); snd("ref/tap.wav", at("e", "tied"), .4); POP("#v2", at("e", "loose") - .04, .6, .35); snd("ref/tap.wav", at("e", "loose"), .4); c = at("e", "one"); POP("#cm", c - .05, .7); snd("soft/tick-lo.wav", c, .5); T(f'tl.fromTo("#hand",{{y:0}},{{y:18,duration:.3,ease:"power1.inOut",yoyo:true,repeat:3,immediateRender:false}},{c + .1:.3f});')
 else:
-    IN("#e1", L["e"], 24, .3); IN("#e2", at("e", "still") - .06, 24, .3); w0 = at("e", "still") + .15
-    for i in range(3): POP(f"#x{i}", w0 + i * .30, .6, .35); snd("ref/tap.wav", w0 + i * .30, .22)
-    POP("#cm", w0 + 1.05, .7)
+    IN("#e1", L["e"], 24, .3); IN("#e2", at("e", "are") - .06, 24, .3); POP("#e3", at("e", "inaction") - .06, .6); snd("soft/thump.wav", at("e", "inaction"), .22); IN("#e4", at("e", "taw") - .20, 24, .3)
 
 F = lambda p: "file://" + os.path.join(ROOT, p)
 css = f"""@font-face{{font-family:FR;src:url("{F('brag-quiz/fonts/fredoka-latin-700-normal.woff2')}")}}@font-face{{font-family:AR;src:url("{F('brag-quiz/reels/umrah-vlog/fonts/NotoNaskhArabic-Bold.ttf')}")}}
@@ -107,7 +105,7 @@ BIG = lambda w, z, y: f'<div class="t rd" id="never" style="top:{y}px;font-size:
 CIRC = lambda d: f'<svg class="fx" viewBox="0 0 1080 1920"><path id="circ" pathLength="1" d="{d}" fill="none" stroke="{GOLD}" stroke-width="9" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/></svg>'
 PILL = lambda i, c, w, y, z=64: f'<div class="t hid" id="{i}" style="top:{y}px"><span class="pill {c}" style="font-size:{z}px">{w}</span></div>'
 SAW = '<span style="font-family:AR">ﷺ</span>'
-ASK = f"""<div class="t hid" id="e1" style="top:215px;font-size:100px">This week,<br>was your camel</div><div class="t" style="top:465px"><span class="pill pt hid" id="v1" style="font-size:92px">Tied</span> <span class="pill pr hid" id="v2" style="font-size:92px">Loose</span></div><div class="t hid" id="cm" style="top:665px;font-size:72px">Comment one word <span class="w" id="hand">👇</span></div>""" if TIED else f"""<div class="t hid" id="e1" style="top:200px;font-size:92px">What have you<br>asked Allah for…</div><div class="t g hid" id="e2" style="top:415px;font-size:84px">but STILL haven’t started?</div><div class="t" style="top:545px"><span class="pill pt hid" id="x0">Exam?</span><span class="pill pt hid" id="x1">Job?</span><span class="pill pt hid" id="x2">Marriage?</span></div><div class="t hid" id="cm" style="top:705px;font-size:64px">Tell me in one word 👇</div>"""
+ASK = f"""<div class="t hid" id="e1" style="top:215px;font-size:100px">This week,<br>was your camel</div><div class="t" style="top:465px"><span class="pill pt hid" id="v1" style="font-size:92px">Tied</span> <span class="pill pr hid" id="v2" style="font-size:92px">Loose</span></div><div class="t hid" id="cm" style="top:665px;font-size:72px">Comment one word <span class="w" id="hand">👇</span></div>""" if TIED else f"""<div class="t hid" id="e1" style="top:195px;font-size:76px">Ask yourself this:</div><div class="t hid" id="e2" style="top:315px;font-size:96px">Are you framing</div><div class="t rd hid" id="e3" style="top:425px;font-size:150px">inaction</div><div class="t hid" id="e4" style="top:600px;font-size:96px">as <span class="g">tawakkul?</span></div>"""
 CARD = lambda i, a, w, m, y: f'<div class="hid" id="{i}" style="position:absolute;left:70px;top:{y}px;width:940px;height:280px;border-radius:44px;background:linear-gradient(160deg,#fffaec,#f0e1be);color:{INK};box-shadow:0 26px 60px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:space-around;text-align:center"><div><div class="ar" style="font-size:112px;line-height:1.4;height:158px">{a}</div><div style="font-size:50px">{w}</div></div><div style="font-size:58px;line-height:1.15">{m}</div></div>'
 body = f"""<div class="fx" id="vig"></div><div class="fx" id="sunf" style="opacity:0;background:radial-gradient(circle at 60% 55%,#fff1c9,#ffb14a 45%,transparent 80%)"></div>
 <div id="logo"><div>ر<em></em></div><b>رَفِيق</b></div>
