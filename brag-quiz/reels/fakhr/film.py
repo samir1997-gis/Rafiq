@@ -9,6 +9,7 @@ import importlib.util; sp = importlib.util.spec_from_file_location("desert", os.
 import bpy, bmesh
 from mathutils import Matrix, Vector
 D, H, N, sm, mix, eo, io, link, look, sc, cy = B.D, B.H, B.N, B.sm, B.mix, B.eo, B.io, B.link, B.look, B.sc, B.cy
+cy.transparent_max_bounces = 256                                                       # what is eaten away is see-through: too few layers and it hangs there as black patches
 for o in (B.rope.o, B.loops.o, B.cam3): D.objects.remove(o)
 rng = np.random.default_rng(11)
 def show(o, on):
@@ -106,9 +107,9 @@ def arch(bm, lay, x, y, z, w, h, seg=10):                                       
     a = np.linspace(0, np.pi, seg); P = [(x + w / 2, z), *[(x + w / 2 * np.cos(q), z + h - w / 2 + w / 2 * np.sin(q)) for q in a], (x - w / 2, z)]; f = bm.faces.new([bm.verts.new((px, y - .02, pz)) for px, pz in P]); f[lay] = 1; f.normal_update()
     for p, q in zip(P[:-1], P[1:]): rod(bm, (p[0], y - .02, p[1]), (q[0], y - .02, q[1]), w * .09, 6)
 def palace():                                                                         # a columned mansion with square towers: never domes or minarets, it must not look like a mosque
-    bm = bmesh.new(); lay = bm.faces.layers.int.new("win"); box(bm, 0, 0, -3, 11, 4, 7.0); box(bm, 0, 0, 4.0, 11.4, 4.4, .24); box(bm, 0, -.6, -3, 4.8, 4.0, 3.4); box(bm, 0, -1.6, 3.55, 5.2, 2.2, .5)
-    for x in (-2.15, -1.3, 1.3, 2.15): cyl(bm, x, -2.35, .30, .19, 3.25, .16, 24); box(bm, x, -2.35, .12, .50, .50, .20); box(bm, x, -2.35, 3.38, .48, .48, .18)
-    a = [bm.verts.new(p) for p in ((-2.7, -2.75, 4.05), (2.7, -2.75, 4.05), (0, -2.75, 5.35), (-2.7, -.5, 4.05), (2.7, -.5, 4.05), (0, -.5, 5.35))]
+    bm = bmesh.new(); lay = bm.faces.layers.int.new("win"); box(bm, 0, 0, -3, 11, 4, 7.0); box(bm, 0, 0, 3.96, 11.4, 4.4, .28); box(bm, 0, -.6, -3, 4.8, 4.0, 3.4); box(bm, 0, -1.6, 3.55, 5.2, 2.2, .5)
+    for x in (-2.15, -1.3, 1.3, 2.15): cyl(bm, x, -2.35, .30, .19, 3.25, .16, 24); box(bm, x, -2.35, .12, .50, .58, .30); box(bm, x, -2.35, 3.38, .48, .48, .18)
+    a = [bm.verts.new(p) for p in ((-2.7, -2.75, 3.98), (2.7, -2.75, 3.98), (0, -2.75, 5.35), (-2.7, -.5, 3.98), (2.7, -.5, 3.98), (0, -.5, 5.35))]
     for f in ((0, 1, 2), (3, 5, 4), (0, 2, 5, 3), (1, 4, 5, 2), (0, 3, 4, 1)): bm.faces.new([a[i] for i in f])
     for i in range(3): box(bm, 0, -2.75 - .28 * i, -.55 - .15 * i, 5.4 + .4 * i, .6, .62)
     for x in (-5.4, 5.4): box(bm, x, -.6, -3, 2.0, 2.9, 8.9); box(bm, x, -.6, 5.9, 2.3, 3.2, .22); prim(bm, "cone", T((x, -.6, 7.12)) @ R(np.pi / 4, "Z"), cap_ends=True, segments=4, radius1=1.62, radius2=.02, depth=2.0)
