@@ -85,7 +85,7 @@ for clip in CLIPS:
     lufs = float(re.findall(r"I:\s+(-[\d.]+)", subprocess.run(["ffmpeg", "-hide_banner", "-ss", str(a), "-t", str(b-a), "-i", SRC, "-vn", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr)[-1])
     rd = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(a), "-i", SRC, "-map", "0:v:0", "-vf", f"fps={FPS},scale={W}:{H}:flags=lanczos,format=rgb24", "-frames:v", str(n), "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
     wr = None if STILL else subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-ss", str(a), "-t", str(b-a), "-i", SRC, "-map", "0:v", "-map", "1:a:0",
-        "-af", f"volume={-14-lufs:.2f}dB,afade=t=in:d=.15,afade=t=out:st={b-a-.5}:d=.5", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-vf", "scale=out_color_matrix=bt709", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-movflags", "+faststart", "-threads", "2", str(OUT/f"{name}.mp4")], stdin=subprocess.PIPE)
+        "-af", f"volume={-14-lufs:.2f}dB,afade=t=in:d=0.15,afade=t=out:st={b-a-.5}:d=0.5", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-vf", "scale=out_color_matrix=bt709", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-movflags", "+faststart", "-threads", "2", str(OUT/f"{name}.mp4")], stdin=subprocess.PIPE)
     got = 0
     for k in range(n):
         buf = rd.stdout.read(W*H*3)
