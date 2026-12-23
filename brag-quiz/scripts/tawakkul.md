@@ -1,6 +1,19 @@
 # Tawakkul vs tawākul, the realistic film (`tawakkul-final`, 23 Dec 2026), 40.7 s
 
-**Post this one.** Remade from the first reel's trial figures (skip rate 51.2%; still watching: 77% at 1 s, 51% at 3 s, 38% at 5 s, 27% at 8 s, 14% at 31 s, 3% at 34 s).
+**Superseded by `tawakkul-final-stop` (owner, 23 Dec):** the same film with the second trial reel's opening: "STOP! That might NOT be tawakkul!" /
+"There's another word that sounds almost the SAME. And it might be the one YOU'VE got." (`HOOK=stop`, 42.1 s). The rest is unchanged.
+
+Trial reels compared (both about 35 s, near enough the same body; reel 2 read off its graph 4 hours in, so ±2):
+
+| | Skip rate | 3 s | 5 s | 8 s | 15 s | 31 s | end |
+|---|---|---|---|---|---|---|---|
+| 1 "NEVER confuse tawakkul with THIS word!" | 51.2% | 51% | 38% | 27% | 22% | 14% | 3% |
+| 2 "STOP! That might NOT be tawakkul!" | 39.5% | 65% | 49% | 39% | 29% | 21% | 4% |
+
+Reel 2 at 4 hours: 1,270 views (none in the last 2 hours), 11 s average, 38 likes, 7 saves, 0.3% shares, 0 comments, 1 follow. After 8 s both keep about
+half of who's left, so the gain is the opening's. Both lose everyone on "send this to the friend…": don't end on it.
+
+Remade from the first reel's trial figures (skip rate 51.2%; still watching: 77% at 1 s, 51% at 3 s, 38% at 5 s, 27% at 8 s, 14% at 31 s, 3% at 34 s).
 People left at 3-8 s (flat word cards, a slow lead-in) and at the "Send this to…" ending; the story in the middle held. So the camel is on screen from
 frame 0, the man's question starts at 6 s, and the ending is a question about them. Built by `reels/tawakkul/film.py` and `film_text.py`; credit line in `reels/tawakkul/CREDITS.md`.
 

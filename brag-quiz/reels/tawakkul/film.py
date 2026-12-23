@@ -5,7 +5,7 @@ Shots and their times come from out/film/times.json (film_text.py writes it). Sk
 import os, sys, json, time, numpy as np, bpy
 from mathutils import Vector, Matrix
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import camel as C
-AS = os.environ.get("ASSETS", os.path.join(HERE, "assets")); OUT = os.path.join(HERE, "out", "film"); os.makedirs(OUT, exist_ok=True)
+AS = os.environ.get("ASSETS", os.path.join(HERE, "assets")); OUT = os.path.join(HERE, "out", "film-stop" if os.environ.get("HOOK") == "stop" else "film"); os.makedirs(OUT, exist_ok=True)
 DRAFT = bool(os.environ.get("DRAFT")); RES = (270, 480) if DRAFT else (720, 1280); SPP = int(os.environ.get("SPP", 20)); sm = C.smooth; mix = lambda a, b, k: a + (b - a) * k
 eo = lambda t, d: 1 - (1 - min(1, max(0, t / d))) ** 3; io = lambda t, d: float(sm(0, d, t))
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; col = sc.collection; D = bpy.data

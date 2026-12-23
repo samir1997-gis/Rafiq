@@ -2,10 +2,11 @@
 """The fourth cut (#403), after the trial reel (51% left at 3 s, 27% at 8 s, flat to 31 s, then gone on "Send this to…"): the camel question starts
 at 4 s, the ending is short and runs back into frame 0. film.py renders the pictures; this writes their times, the words over them and the sound.
   python3 film_text.py            → out/film/times.json, text.html, audio.wav
+  HOOK=stop python3 film_text.py  → the "STOP! That might NOT be tawakkul!" opening (trial reel 2: 49% left at 5 s, not 38%), in out/film-stop; from the question on, the pictures are the same
   python3 film_text.py --join out.mp4 [--stills t…]   lays the words over out/film/f*.png"""
 import json, os, re, subprocess, sys
 import numpy as np
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE))); OUT = os.path.join(HERE, "out", "film"); os.makedirs(OUT, exist_ok=True); FPS = 24
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE))); STOP = os.environ.get("HOOK") == "stop"; OUT = os.path.join(HERE, "out", "film-stop" if STOP else "film"); os.makedirs(OUT, exist_ok=True); FPS = 24
 VOICE = lambda n: os.path.join(ROOT, "brag-quiz/voice/tawakkul-v4", n)
 SR = 48000; CREAM, GOLD, INK, TEAL, RED = "#FFF6E2", "#F4C04E", "#14232A", "#2E7263", "#E5482F"
 def load(f, tempo=1.0):
@@ -27,19 +28,21 @@ def tight(x, keep=.055):                                                    # pa
     for o in out[:-1]: o[-f:] *= np.linspace(1, 0, f)
     for o in out[1:]: o[:f] *= np.linspace(0, 1, f)
     return np.concatenate(out), cuts
+if STOP: VOICES.update(h1="../tawakkul-v2/b-h1", h2="../tawakkul-v2/b-h2"); PAUSE.update(h1=.10, h2=.10); ORDER[:2] = [("h1", .03, 1.20), ("h2", .06, 1.28)]
+Q0 = 6.444  # where the question starts with the first hook: here it moves by whole frames, so the pictures after it can be used again
 LINES, L, W, t = [], {}, {}, 0.0
 for i, (n, gap, tempo) in enumerate(ORDER):
     src = VOICES.get(n, n); x = load(VOICE(src) + ".mp3", tempo); WD = json.load(open(VOICE(src) + ".words.json"))
     if n in DROP: k0, k1 = (next(s for w, s, e in WD if key == re.sub(r"[^a-z]", "", w.lower())) - .06 if key else 99 for key in DROP[n]); x = np.r_[x[:int(k0 / tempo * SR)], x[int(k1 / tempo * SR):]]; WD = [(w, s - (k1 - k0) * (s >= k1), e - (k1 - k0) * (s >= k1)) for w, s, e in WD if not k0 <= s < k1]
     e = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, "same")); on = np.where(e > 10 ** (-42 / 20))[0]; a, b = max(0, on[0] - int(.02 * SR)), min(len(x), on[-1] + int(.07 * SR))
     x, cuts = tight(x[a:b].copy(), PAUSE.get(n, .055)); f = int(.012 * SR); rm = lambda s: max(0, s - sum((min(v, s * SR) - u) / SR for u, v in cuts if s * SR > u)); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); x *= 10 ** ((-17 - lufs(x)) / 20)      # every line, Callum's or Rafiq's, at one level
-    t += gap; k = n if n not in L else n + "_2"; L[k] = round(float(t), 3); W[k] = [(w, float(rm(max(0, s / tempo - a / SR))), float(rm(en / tempo - a / SR))) for w, s, en in WD]
+    t += gap; t = Q0 + np.ceil((t - Q0) * FPS) / FPS if STOP and n == "q" else t; k = n if n not in L else n + "_2"; L[k] = round(float(t), 3); W[k] = [(w, float(rm(max(0, s / tempo - a / SR))), float(rm(en / tempo - a / SR))) for w, s, en in WD]
     LINES.append((x, t)); t += len(x) / SR
 END = round((t + (.30 if TIED else 1.0)) * FPS) / FPS                                                       # it stops soon after the last word: the last picture is the first one again
 def at(k, key, nth=0):
     h = [s for w, s, e in W[k] if key in re.sub(r"[^a-z']", "", w.lower())]; assert h, (k, key, W[k]); return round(L[k] + h[nth], 3)
 T_TRUST = L["a"] + W["a"][1][1]; NEV, NO = .06, at("no", "no")
-TM = dict(keep=L["h2"] - .06, lose=at("h2", "only") - .06, ask=L["q"] - .08, ask2=at("q", "man") - .10, wander=L["wr"] - .08, no=NO - .04, tie=L["a"] - .08, tight=at("tie", "tie") + .14, sun=at("tie", "and") - .04, plant=L["w1"] - .08, gap=L["gp"] - .10, idle=L["w2"] - .08, end=L["e"] - .10)
+TM = dict(keep=L["h2"] - .06, lose=at("h2", "and" if STOP else "only") - .06, ask=L["q"] - .08, ask2=at("q", "man") - .10, wander=L["wr"] - .08, no=NO - .04, tie=L["a"] - .08, tight=at("tie", "tie") + .14, sun=at("tie", "and") - .04, plant=L["w1"] - .08, gap=L["gp"] - .10, idle=L["w2"] - .08, end=L["e"] - .10)
 SHOTS = ["hook", "keep", "lose", "ask", "ask2", "wander", "no", "tie", "sun", "plant", "gap", "idle", "end"]; TM = {k: round(round(v * FPS) / FPS, 4) for k, v in TM.items()}; TM["hook"] = 0; CUTS = [TM[k] for k in SHOTS[1:]]
 json.dump({"shots": [[k, TM[k]] for k in SHOTS], "end": END, "tight": TM["tight"]}, open(os.path.join(OUT, "times.json"), "w"))
 js, snds = [], []; T = js.append
@@ -60,14 +63,14 @@ for i in range(3): T(f'tl.fromTo("#ring{i}",{{opacity:.9,scale:.15}},{{opacity:0
 rng = np.random.default_rng(5)
 for i in range(26):
     a, r = rng.uniform(0, 6.28), rng.uniform(260, 640); T(f'tl.fromTo("#sp{i}",{{opacity:1,x:0,y:0,scale:1}},{{opacity:0,x:{r * np.cos(a):.0f},y:{r * .7 * np.sin(a):.0f},scale:.2,duration:{rng.uniform(.5, .95):.2f},ease:"power3.out",immediateRender:false}},{NEV + .12:.3f});')
-for i, key in enumerate(("confuse", "taw", "with", "this", "word")):
+for i, key in enumerate(("that", "might", "not", "be", "taw") if STOP else ("confuse", "taw", "with", "this", "word")):
     h = at("h1", key); T(f'tl.fromTo("#hk{i}",{{y:0,scale:1}},{{y:-10,scale:1.1,duration:.14,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false}},{h:.3f});tl.to("#hk{i}",{{opacity:1,duration:.12,ease:"power2.out"}},{h:.3f});')
     if key in ("not", "this"): T(f'tl.fromTo("#hk{i}",{{color:"{CREAM}"}},{{color:"{GOLD}",duration:.12,ease:"power2.out",immediateRender:false}},{h:.3f});'); snd("soft/thump.wav", h, .5); DRAW("#circ", h + .08, .45); snd("soft/scratch.wav", h + .1, .35)
 OUTS("#s1", TM["keep"] - .16, -70, .16)
 
 # 2 one keeps, one loses: the same post twice
-IN("#k1", TM["keep"], 24, .22); IN("#k3", at("h2", "trust") - .04, 20, .25); snd("soft/creak.wav", TM["keep"], .4, .5); OUTS("#sk", TM["lose"] - .12, -40, .12)
-POP("#l1", TM["lose"] + .04, .6, .3); snd("soft/impact.wav", at("h2", "one") + .22, .26, 1.4); OUTS("#sl", TM["ask"] - .16, -50, .16)
+IN("#k1", TM["keep"], 24, .22); IN("#k3", at("h2", "sounds" if STOP else "trust") - .04, 20, .25); snd("soft/creak.wav", TM["keep"], .4, .5); OUTS("#sk", TM["lose"] - .12, -40, .12)
+POP("#l1", TM["lose"] + .04, .6, .3); STOP and POP("#l2", at("h2", "you'v") - .06, .6, .3); snd("soft/impact.wav", at("h2", "you'v" if STOP else "one") + (0 if STOP else .22), .26, 1.4); OUTS("#sl", TM["ask"] - .16, -50, .16)
 # 3 his question, first the words, then who asked it
 SIDE("#q1", at("q", "do") - .03, -460); SIDE("#q2", at("q", "leave") - .10, 460); OUTS("#sq", TM["ask2"] - .16, -50, .16); IN("#q3", TM["ask2"] + .04, 26); IN("#q4", at("q", "prophet") - .08, 26); OUTS("#sask2", TM["wander"] - .18, -60, .18)
 # 4 the wrong answer … NO
@@ -106,12 +109,15 @@ PILL = lambda i, c, w, y, z=64: f'<div class="t hid" id="{i}" style="top:{y}px">
 SAW = '<span style="font-family:AR">ﷺ</span>'
 ASK = f"""<div class="t hid" id="e1" style="top:215px;font-size:100px">This week,<br>was your camel</div><div class="t" style="top:465px"><span class="pill pt hid" id="v1" style="font-size:92px">Tied</span> <span class="pill pr hid" id="v2" style="font-size:92px">Loose</span></div><div class="t hid" id="cm" style="top:665px;font-size:72px">Comment one word <span class="w" id="hand">👇</span></div>""" if TIED else f"""<div class="t hid" id="e1" style="top:195px;font-size:76px">Ask yourself this:</div><div class="t hid" id="e2" style="top:315px;font-size:96px">Are you framing</div><div class="t rd hid" id="e3" style="top:425px;font-size:150px">inaction</div><div class="t hid" id="e4" style="top:600px;font-size:96px">as <span class="g">tawakkul?</span></div>"""
 CARD = lambda i, a, w, m, y: f'<div class="hid" id="{i}" style="position:absolute;left:70px;top:{y}px;width:940px;height:280px;border-radius:44px;background:linear-gradient(160deg,#fffaec,#f0e1be);color:{INK};box-shadow:0 26px 60px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:space-around;text-align:center"><div><div class="ar" style="font-size:112px;line-height:1.4;height:158px">{a}</div><div style="font-size:50px">{w}</div></div><div style="font-size:58px;line-height:1.15">{m}</div></div>'
+HOOK = (f"""{BIG("STOP!", 330, 205)}<div class="t" style="top:560px;font-size:112px">{h(0,"That")} {h(1,"might")}<br>{h(2,"NOT")} {h(3,"be")}</div><div class="t" style="top:815px;font-size:112px">{h(4,"tawakkul")}</div>{CIRC("M 350 745 C 358 680 570 670 592 738 C 605 812 366 822 341 758 C 332 715 425 682 535 690")}""" if STOP else
+        f"""{BIG("NEVER", 290, 225)}<div class="t" style="top:545px;font-size:112px">{h(0,"confuse")}<br>{h(1,"tawakkul")}</div><div class="t" style="top:805px;font-size:96px">{h(2,"with")} {h(3,"THIS")} {h(4,"word")}</div>{CIRC("M 425 855 C 432 795 620 785 641 850 C 654 918 441 928 416 866 C 407 825 492 795 588 802")}""")
+K1, K3, L1 = ("There’s another word", "almost the SAME", 'It might be the one<br><span class="w g hid" id="l2" style="font-size:170px">YOU’VE got</span>') if STOP else ("BOTH look like", "trusting Allah", "Only ONE is")
 body = f"""<div class="fx" id="vig"></div><div class="fx" id="sunf" style="opacity:0;background:radial-gradient(circle at 60% 55%,#fff1c9,#ffb14a 45%,transparent 80%)"></div>
 <div id="logo"><div>ر<em></em></div><b>رَفِيق</b></div>
 <div class="sc" id="s1">{''.join(f'<div class="ring" id="ring{i}"></div>' for i in range(3))}{''.join(f'<div class="sp" id="sp{i}"></div>' for i in range(26))}
-{BIG("NEVER", 290, 225)}<div class="t" style="top:545px;font-size:112px">{h(0,"confuse")}<br>{h(1,"tawakkul")}</div><div class="t" style="top:805px;font-size:96px">{h(2,"with")} {h(3,"THIS")} {h(4,"word")}</div>{CIRC("M 425 855 C 432 795 620 785 641 850 C 654 918 441 928 416 866 C 407 825 492 795 588 802")}</div>
-<div class="sc" id="sk"><div class="t" style="top:235px;font-size:120px"><span class="w hid" id="k1">BOTH look like</span><br><span class="w hid" id="k3">trusting Allah</span></div></div>
-<div class="sc" id="sl"><div class="t" style="top:235px;font-size:120px"><span class="w g hid" id="l1" style="font-size:150px">Only ONE is</span></div></div>
+{HOOK}</div>
+<div class="sc" id="sk"><div class="t" style="top:235px;font-size:120px"><span class="w hid" id="k1"{' style="font-size:96px"' if STOP else ""}>{K1}</span><br><span class="w hid" id="k3">{K3}</span></div></div>
+<div class="sc" id="sl"><div class="t" style="top:235px;font-size:120px"><span class="w {"" if STOP else "g "}hid" id="l1" style="font-size:{100 if STOP else 150}px">{L1}</span></div></div>
 <div class="sc" id="sq">{PILL("q1", "pc", "Do I tie my camel?", 250, 78)}{PILL("q2", "pt", "Or leave it, and trust Allah?", 425, 66)}</div>
 <div class="sc" id="sask2"><div class="t hid" id="q3" style="top:215px;font-size:88px">A man asked</div><div class="t hid g" id="q4" style="top:318px;font-size:112px">the Prophet {SAW}</div></div>
 <div class="sc" id="sn"><div id="wrA" class="sc"><div class="t hid" id="w1t" style="top:225px;font-size:84px">If you really trust Allah</div><div class="t hid" id="w2t" style="top:330px;font-size:116px">you <span class="g">let go</span></div><div class="t hid" id="w3t" style="top:480px;font-size:130px">right?</div></div><div class="t rd hid" id="no" style="top:215px;font-size:400px;line-height:1;text-shadow:0 12px 0 #5e140a,0 24px 60px rgba(0,0,0,.7)">NO!</div></div>

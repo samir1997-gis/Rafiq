@@ -22,7 +22,7 @@ Posts are for reach and engagement first; follows bring people to the site over 
   vlog 3,800, Madinah phrases 3,400), Bilal / aḥad (3,300). Make more of these.
 
 **Made 22 Dec 2026 (#403):** `h12-tawakkul`, tawakkul vs tawākul, tie your camel, in 3D (`reels/tawakkul/`). Re-cut the same day with the answers held back; post `-never-2` and `-stop-2` (35 s each), not the first cuts; `-tawaakul` is the same reel with the hook "STOP having tawaakul". A third with Samir on camera is scripted (`scripts/tawakkul-samir.md`), not filmed.
-**Final, 23 Dec 2026 (#403):** `tawakkul-final` (40.7 s), the same story as a realistic film, remade from the first reel's trial figures (`scripts/tawakkul.md`); post this one. What the figures showed: flat word cards and a slow lead-in lose people at 3-8 s, and "Send this to…" loses them at the end; the story holds. The length is the owner's exception to 20-35 s; see how it holds before changing the rule.
+**Final, 23 Dec 2026 (#403):** `tawakkul-final` (40.7 s), the same story as a realistic film, remade from the first reel's trial figures (`scripts/tawakkul.md`). **Post `tawakkul-final-stop`** (42.1 s): the same film with the hook that won the trial, "STOP! That might NOT be tawakkul!" (skip rate 39.5% against 51.2% for "NEVER confuse…"). What the figures showed: flat word cards and a slow lead-in lose people at 3-8 s, and "Send this to…" loses them at the end; the story holds. The length is the owner's exception to 20-35 s; see how it holds before changing the rule.
 
 **What the numbers say (the audit, #383, Instagram 10 Oct to 16 Nov 2026, about 80 reels):**
 - A typical reel gets 1,500 to 2,500 views. "Learn this now" content travels furthest: the alphabet pronunciation reel (29 Oct)
