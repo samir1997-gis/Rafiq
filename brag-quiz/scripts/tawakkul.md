@@ -1,3 +1,23 @@
+# Tawakkul vs tawākul, the realistic film (`tawakkul-final`, 23 Dec 2026), 40.7 s
+
+**Post this one.** Remade from the first reel's trial figures (skip rate 51.2%; still watching: 77% at 1 s, 51% at 3 s, 38% at 5 s, 27% at 8 s, 14% at 31 s, 3% at 34 s).
+People left at 3-8 s (flat word cards, a slow lead-in) and at the "Send this to…" ending; the story in the middle held. So the camel is on screen from
+frame 0, the man's question starts at 6 s, and the ending is a question about them. Built by `reels/tawakkul/film.py` and `film_text.py`; credit line in `reels/tawakkul/CREDITS.md`.
+
+| Part | Said |
+|---|---|
+| Hook | "NEVER confuse tawakkul with THIS word." |
+| Lock-in | "They BOTH look like trusting Allah. Only ONE is." |
+| Question | "Do I TIE my camel, or leave it loose, and trust Allah?" "A man asked the Prophet ﷺ." |
+| Rehook 1 | "If you really trust Allah, you let GO of the rope… right?" |
+| Answer | "NO!" اِعْقِلْها وَتَوَكَّلْ "Tie it. AND trust." |
+| Word | تَوَكُّل "Revise for the exam. Apply for the job. THEN leave the result to Allah." |
+| Rehook 2 | "So what do you call it when you DROP the rope and call it trust?" |
+| Answer | تَواكُل "Two small sounds change… and the camel's gone." |
+| Ending (owner) | "Ask yourself this. Are you framing INACTION as tawakkul?" |
+
+---
+
 # Tawakkul vs tawākul (h12-tawakkul, animated word story, pure content: no app), 35 s
 
 **Re-cut 22 Dec 2026 (owner): the answers come late.** The first cut's hook gave the point away and explained both words in the first half.
