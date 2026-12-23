@@ -39,10 +39,10 @@ for i, (k, size, ws, rows) in enumerate(LINES):
         else: IN(f"#e{i}{q}", t - .04)
     if i + 1 < len(LINES): out = LINES[i + 1][2][0][1] - .06; out = min(out, ws[-1][1] + 1.35) if k == "world" else out; T(f'tl.to("#s{i}",{{opacity:0,y:-46,duration:.16,ease:"power2.in"}},{out - .16:.3f});')
 # sound: one soft whoosh per scene, sand falling as each thing goes, a low thump on "ever", a shimmer on taqwa
-E_ = [x for _, x in SHOTS] + [END]; GO = dict(wealth=.52, beauty=.46, body=.46, children=.50, palace=.42, car=.46); DUST = []
+E_ = [x for _, x in SHOTS] + [END]; GO = dict(wealth=1.10, beauty=.50, body=.66, children=.72, palace=.52, car=.50); DUST = []
 for i, (k, t) in enumerate(SHOTS):
     if i: snd("soft/whoosh.wav", t - .14, .30)
-    if k in GO: DUST.append((t + GO[k] * (E_[i + 1] - t), .9, .5))
+    if k in GO: DUST.append((t + GO[k], .9, .5))
 DUST.append((AT["world"][5] - .15, 2.0, 1.0)); snd("soft/impact.wav", AT["world"][5], .55, 1.8); snd("soft/rumble.wav", AT["world"][5], .35, 1.5); snd("soft/shimmer.wav", AT["but"][4], .50, 2.2); snd("soft/impact.wav", AT["but"][4], .22, 1.4); snd("soft/shimmer.wav", AT["dawn"][0], .35, 2.4)
 F = lambda p: "file://" + os.path.join(ROOT, p)
 css = f"""@font-face{{font-family:FR;src:url("{F('brag-quiz/fonts/fredoka-latin-700-normal.woff2')}")}}@font-face{{font-family:AR;src:url("{F('brag-quiz/reels/umrah-vlog/fonts/NotoNaskhArabic-Bold.ttf')}")}}
@@ -50,7 +50,7 @@ css = f"""@font-face{{font-family:FR;src:url("{F('brag-quiz/fonts/fredoka-latin-
 #vig{{background:radial-gradient(ellipse 85% 70% at 50% 52%,transparent 55%,rgba(3,10,14,.5) 100%),linear-gradient(rgba(5,16,22,.62),transparent 44%,transparent 74%,rgba(8,12,12,.5))}}
 .t{{position:absolute;left:30px;right:30px;text-align:center;line-height:1.08;white-space:nowrap;text-shadow:0 5px 0 rgba(4,14,18,.5),0 10px 40px rgba(0,0,0,.7)}}.ar{{font-family:AR;direction:rtl;line-height:1.55}}.w{{display:inline-block}}.hid{{opacity:0}}.g{{color:{GOLD}}}.r{{color:{RED}}}
 #logo{{position:absolute;top:84px;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;direction:ltr}}#logo div{{position:relative;width:58px;height:58px;border-radius:16px;background:{CREAM};color:{INK};font:38px/50px AR;text-align:center}}#logo em{{position:absolute;right:9px;top:8px;width:9px;height:9px;border-radius:50%;background:#B4322A}}#logo b{{font:44px/58px AR;text-shadow:0 2px 12px rgba(0,0,0,.6)}}
-#src{{top:1500px;font-size:38px;opacity:.92}}#src span{{font-family:AR}}"""
+#src{{top:1540px;font-size:46px}}#src span{{font-family:AR}}"""
 html = f"""<div class="fx" id="vig"></div><div id="logo"><div>ر<em></em></div><b>رَفِيق</b></div>{''.join(body)}<div class="t" id="src">Shaykh Ibn Uthaymeen <span>رحمه الله</span></div>"""
 GRADE = "scale=1080:1920:flags=lanczos,unsharp=5:5:.45:3:3:0,noise=alls=5:allf=t"
 def words(a):

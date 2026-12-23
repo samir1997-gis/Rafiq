@@ -165,11 +165,11 @@ def scene(shot, t, T):
     for o, *_ in grass: show(o, False)
     B.prints([]); B.glow.energy = 0; B.fill.energy = 0; key.energy = rim.energy = 0; night = dict(B.NIGHT); at = SPEC.get(shot, {}); k = io(t, T)
     if shot in ("wealth", "beauty", "body", "children", "car"):                       # the same man, from behind; the thing before him
-        th = thing(shot); B.light(**{**night, "az": at["az"]}); th.set(t, at["go"] * T, at["dur"] * T); man(-.52, .15); a = th.at; h = th.hi[2]
+        th = thing(shot); B.light(**{**night, "az": at["az"]}); th.set(t, at["go"], at["dur"]); man(-.52, .15); a = th.at; h = th.hi[2]
         lamp(key, keyO, (a[0] - 2.6, a[1] - 2.4, a[2] + 3.0), (a[0], a[1], a[2] + h * .45), 1.6, 330, WARM); lamp(rim, rimO, (a[0] + 2.8, a[1] + 2.2, a[2] + 2.2), (a[0], a[1], a[2] + h * .5), 1.2, 210, COOL)
         x, y, z = at["cam"]; look((x + mix(-.10, .10, k), y + mix(0, .30, k), z), (at["to"][0], 2.5, at["to"][1]), at["mm"], (a[0], a[1] - .3, a[2] + .8), 4.0, t, .010)
     elif shot == "palace":
-        th = thing("palace"); B.light(**{**night, "az": 116}); th.set(t, .42 * T, .62 * T); man(-.45, .2); a = th.at; lamp(key, keyO, (a[0] - 12, a[1] - 13, 13), (a[0], a[1], 4), 6, 14000, WARM); lamp(rim, rimO, (-2.2, -1.6, 2.6), (-.45, .2, 1.2), 1, 28, COOL)
+        th = thing("palace"); B.light(**{**night, "az": 116}); th.set(t, .52, .95); man(-.45, .2); a = th.at; lamp(key, keyO, (a[0] - 12, a[1] - 13, 13), (a[0], a[1], 4), 6, 14000, WARM); lamp(rim, rimO, (-2.2, -1.6, 2.6), (-.45, .2, 1.2), 1, 28, COOL)
         look((.15, -3.9 + .4 * k, 1.15), (.45, 8, 2.75), 34, (0, 14, 2), 4, t, .010)
     elif shot == "world":                                                             # everything at once, then none of it
         u = at["go"]; B.light(**{**night, "az": 116}); man(-.25, .3)
@@ -177,16 +177,16 @@ def scene(shot, t, T):
         lamp(key, keyO, (-14, 4, 15), (4, 30, 6), 8, 26000, WARM); lamp(rim, rimO, (-2.6, .2, 3.4), (.6, 2.8, .6), 1.6, 380, WARM); look((mix(.10, -.10, k), mix(-5.4, -6.6, k), mix(1.35, 1.75, k)), (.5, 10, mix(3.1, 3.5, k)), 30, (0, 6, 1), 5.6, t, .012)
     elif shot == "but":                                                               # alone in the dark; the lantern lights on its word
         for o in (B.postO, B.lan, B.peg): show(o, True)
-        on = t - at_taq(); f = float(eo(on, .5)) if on > 0 else 0; B.light(**{**night, "az": 128, "sky": .060, "power": .75}); man(.10, .35); show(B.flame, on > 0); show(B.glowO, True); B.glow.energy = 95 * f * (1 + .06 * np.sin(t * 11) + .05 * np.sin(t * 17.3)); lamp(rim, rimO, (2.6, 3.0, 2.8), (.2, .3, 1.2), 1.2, 26, COOL)
+        on = t - at_taq(); f = float(eo(on, .5)) if on > 0 else 0; B.light(**{**night, "az": 128, "sky": .090, "power": 1.15}); man(.10, .35); show(B.flame, on > 0); show(B.glowO, True); B.glow.energy = 95 * f * (1 + .06 * np.sin(t * 11) + .05 * np.sin(t * 17.3)); lamp(rim, rimO, (2.6, 3.0, 2.8), (.2, .3, 1.2), 1.2, 26, COOL)
         kk = io(t, T); look((mix(.20, .62, kk), mix(-5.2, -3.1, kk), mix(1.35, 1.28, kk)), (.55, .3, mix(1.95, 1.62, kk)), 34, (.6, 0, 1.0), 4, t, .010)
     else:                                                                             # dawn: green comes up round the light that stayed
         for o in (B.postO, B.lan, B.peg, B.flame, B.glowO): show(o, True)
         if not grass: greens(); sprouts()
-        B.light(**{**B.DAWN, "az": 100}); man(.10, .35); B.glow.energy = 40 * (1 + .06 * np.sin(t * 11)); lamp(key, keyO, (-3.0, -3.6, 2.6), (.4, .2, .8), 2.2, 75, (1, .80, .58))
+        B.light(**{**B.DAWN, "az": 100}); man(.10, .35); B.glow.energy = 40 * (1 + .06 * np.sin(t * 11)); lamp(key, keyO, (-3.0, -3.6, 2.6), (.4, .2, .8), 2.4, 190, (1, .80, .58))
         for o, q, s in grass: g = float(eo(t - .15 - q * .42, .95)) if t > .15 + q * .42 else 0; show(o, g > 0); o.scale = (s * (.5 + .5 * g), s * (.5 + .5 * g), s * max(g, .001) * 1.25)
         look((mix(.62, .30, k), mix(-3.0, -4.6, k), mix(.95, 1.55, k)), (.50, .3, mix(1.62, 2.10, k)), 34, (.4, 0, .9), 4.5, t, .010)
-SPEC = {"wealth": dict(az=112, go=.52, dur=.60, cam=(-.25, -3.0, 1.45), to=(.18, 1.55), mm=33), "beauty": dict(az=104, go=.46, dur=.62, cam=(-.12, -3.0, 1.28), to=(.14, 1.70), mm=33), "body": dict(az=120, go=.46, dur=.62, cam=(-.35, -2.8, 1.35), to=(.16, 1.50), mm=33),
-        "children": dict(az=108, go=.50, dur=.60, cam=(.0, -3.1, 1.30), to=(.26, 1.72), mm=33), "car": dict(az=116, go=.46, dur=.62, cam=(-.10, -4.2, 1.45), to=(.50, 1.75), mm=33), "world": dict(go=1.45)}
+SPEC = {"wealth": dict(az=112, go=1.1, dur=1.05, cam=(-.25, -3.0, 1.45), to=(.18, 1.55), mm=33), "beauty": dict(az=104, go=0.5, dur=0.86, cam=(-.12, -3.0, 1.28), to=(.14, 1.70), mm=33), "body": dict(az=120, go=0.66, dur=0.88, cam=(-.35, -2.8, 1.35), to=(.16, 1.50), mm=33),
+        "children": dict(az=108, go=0.72, dur=0.9, cam=(.0, -3.1, 1.30), to=(.26, 1.72), mm=33), "car": dict(az=116, go=0.5, dur=0.88, cam=(-.10, -4.2, 1.45), to=(.50, 1.75), mm=33), "world": dict(go=1.45)}
 J = {}
 def at_taq(): return J["taqwa"] - dict(J["shots"])["but"]
 if __name__ == "__main__":
