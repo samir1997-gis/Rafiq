@@ -5,16 +5,16 @@
 import json, os, re, subprocess, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE))); OUT = os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True); FPS, SR = 24, 48000
-CREAM, GOLD, INK, RED = "#FFF6E2", "#F4C04E", "#14232A", "#E5482F"; START, END = .55, 22.0                      # START: where the reel begins in uthaymeen-raw.wav
+CREAM, GOLD, INK, RED = "#FFF6E2", "#F4C04E", "#14232A", "#E5482F"; START, END, TOP = .55, 22.0, 242                      # START: where the reel begins in uthaymeen-raw.wav; TOP: the words start below the bar Instagram lays over the top
 # shot, Arabic size, (Arabic word, second it is said)…, English rows of (words, size, colour, the Arabic word each row comes with)
-LINES = [("wealth", 165, [("لا", .09), ("تَفْتَخِرْ", .93), ("بِمالِكَ", 1.39)], [("Don’t be proud of", 104, "", 0), ("your WEALTH", 146, "g", 2)]),
- ("beauty", 180, [("وَلا", 2.43), ("بِجَمالِكَ", 3.05)], [("or your", 104, "", 0), ("BEAUTY", 190, "g", 1)]),
- ("body", 180, [("وَلا", 3.91), ("بِبَدَنِكَ", 4.79)], [("or your", 104, "", 0), ("BODY", 190, "g", 1)]),
- ("children", 180, [("وَلا", 5.55), ("بِأَوْلادِكَ", 6.31)], [("or your", 104, "", 0), ("CHILDREN", 190, "g", 1)]),
- ("palace", 180, [("وَلا", 7.29), ("بِقُصورِكَ", 7.95)], [("or your", 104, "", 0), ("PALACES", 190, "g", 1)]),
- ("car", 180, [("وَلا", 8.85), ("بِسَيّاراتِكَ", 9.45)], [("or your", 104, "", 0), ("CARS", 190, "g", 1)]),
+LINES = [("wealth", 156, [("لا", .09), ("تَفْتَخِرْ", .93), ("بِمالِكَ", 1.39)], [("Don’t be proud of", 100, "", 0), ("your WEALTH", 146, "g", 2)]),
+ ("beauty", 158, [("وَلا", 2.43), ("بِجَمالِكَ", 3.05)], [("or your", 104, "", 0), ("BEAUTY", 168, "g", 1)]),
+ ("body", 158, [("وَلا", 3.91), ("بِبَدَنِكَ", 4.79)], [("or your", 104, "", 0), ("BODY", 168, "g", 1)]),
+ ("children", 158, [("وَلا", 5.55), ("بِأَوْلادِكَ", 6.31)], [("or your", 104, "", 0), ("CHILDREN", 168, "g", 1)]),
+ ("palace", 158, [("وَلا", 7.29), ("بِقُصورِكَ", 7.95)], [("or your", 104, "", 0), ("PALACES", 168, "g", 1)]),
+ ("car", 158, [("وَلا", 8.85), ("بِسَيّاراتِكَ", 9.45)], [("or your", 104, "", 0), ("CARS", 168, "g", 1)]),
  ("world", 94, [("وَلا", 10.37), ("بِشَيْءٍ", 10.63), ("مِنْ", 11.07), ("هٰذِهِ", 11.17), ("الدُّنْيا", 11.43), ("أَبَداً", 11.85)], [("or ANYTHING in this world", 78, "", 1), ("EVER.", 200, "r", 5)]),
- ("but", 98, [("إِنَّما", 13.43), ("إِذا", 14.05), ("وَفَّقَكَ", 15.19), ("اللهُ", 15.79), ("لِلتَّقْوى", 16.09)], [("But if", 104, "", 0), ("Allah grants you", 96, "", 2), ("TAQWA", 200, "g", 4), ("being mindful of Allah", 54, "", 4.5)]),
+ ("but", 98, [("إِنَّما", 13.43), ("إِذا", 14.05), ("وَفَّقَكَ", 15.19), ("اللهُ", 15.79), ("لِلتَّقْوى", 16.09)], [("But if", 84, "", 0), ("Allah grants you", 88, "", 2), ("TAQWA", 160, "g", 4), ("being mindful of Allah", 50, "", 4.5)]),
  ("dawn", 108, [("فَهٰذا", 17.47), ("مِنْ", 18.41), ("فَضْلِ", 18.61), ("اللهِ", 18.93), ("عَلَيْكَ", 19.13)], [("then that is from", 104, "", 0), ("Allah’s favour on you.", 92, "g", 2)]),
  ("praise", 150, [("فَاحْمَدِ", 19.73), ("اللهَ", 20.13), ("عَلَيْهِ", 20.33)], [("So praise Him for it.", 104, "", 0)])]
 snap = lambda t: round(round(t * FPS) / FPS, 4)
@@ -25,9 +25,9 @@ def snd(f, t, v, d=None): snds.append((os.path.join(ROOT, "brag-quiz/sfx", f), m
 def IN(s, t, y=30, d=.42): T(f'tl.fromTo("{s}",{{opacity:0,y:{y},filter:"blur(12px)"}},{{opacity:1,y:0,filter:"blur(0px)",duration:{d},ease:"power3.out"}},{max(0, t):.3f});')
 def POP(s, t): T(f'tl.fromTo("{s}",{{opacity:0,scale:.62}},{{opacity:1,scale:1,duration:.42,ease:"back.out(1.5)"}},{max(0, t):.3f});')
 for i, (k, size, ws, rows) in enumerate(LINES):
-    first = i == 0; ar = " ".join(f'<span class="w{"" if first else " hid"}" id="a{i}{j}">{w}</span>' for j, (w, _) in enumerate(ws)); y = 150 + size * 1.62; h = ""
+    first = i == 0; ar = " ".join(f'<span class="w{"" if first else " hid"}" id="a{i}{j}">{w}</span>' for j, (w, _) in enumerate(ws)); y = TOP + size * 1.54; h = ""
     for q, (w, z, c, _) in enumerate(rows): h += f'<div class="t {c}{"" if first else " hid"}" id="e{i}{q}" style="top:{y:.0f}px;font-size:{z}px">{w}</div>'; y += z * 1.10 + 6
-    body.append(f'<div class="sc" id="s{i}"><div class="t ar" style="top:150px;font-size:{size}px">{ar}</div>{h}</div>')
+    body.append(f'<div class="sc" id="s{i}"><div class="t ar" style="top:{TOP}px;font-size:{size}px">{ar}</div>{h}</div>')
     for j, (_, t) in enumerate(ws):
         if not first: IN(f"#a{i}{j}", t - .05, 24)
         T(f'tl.fromTo("#a{i}{j}",{{color:"{CREAM}"}},{{color:"{GOLD}",duration:.14,ease:"power2.out",immediateRender:false}},{t:.3f});')
@@ -49,7 +49,7 @@ css = f"""@font-face{{font-family:FR;src:url("{F('brag-quiz/fonts/fredoka-latin-
 *{{margin:0;box-sizing:border-box}}body{{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:FR;color:{CREAM}}}.sc,.fx{{position:absolute;left:0;top:0;width:1080px;height:1920px}}
 #vig{{background:radial-gradient(ellipse 85% 70% at 50% 52%,transparent 55%,rgba(3,10,14,.5) 100%),linear-gradient(rgba(5,16,22,.62),transparent 44%,transparent 74%,rgba(8,12,12,.5))}}
 .t{{position:absolute;left:30px;right:30px;text-align:center;line-height:1.08;white-space:nowrap;text-shadow:0 5px 0 rgba(4,14,18,.5),0 10px 40px rgba(0,0,0,.7)}}.ar{{font-family:AR;direction:rtl;line-height:1.55}}.w{{display:inline-block}}.hid{{opacity:0}}.g{{color:{GOLD}}}.r{{color:{RED}}}
-#logo{{position:absolute;top:84px;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;direction:ltr}}#logo div{{position:relative;width:58px;height:58px;border-radius:16px;background:{CREAM};color:{INK};font:38px/50px AR;text-align:center}}#logo em{{position:absolute;right:9px;top:8px;width:9px;height:9px;border-radius:50%;background:#B4322A}}#logo b{{font:44px/58px AR;text-shadow:0 2px 12px rgba(0,0,0,.6)}}
+#logo{{position:absolute;top:158px;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;direction:ltr}}#logo div{{position:relative;width:58px;height:58px;border-radius:16px;background:{CREAM};color:{INK};font:38px/50px AR;text-align:center}}#logo em{{position:absolute;right:9px;top:8px;width:9px;height:9px;border-radius:50%;background:#B4322A}}#logo b{{font:44px/58px AR;text-shadow:0 2px 12px rgba(0,0,0,.6)}}
 #src{{top:1540px;font-size:46px}}#src span{{font-family:AR}}"""
 html = f"""<div class="fx" id="vig"></div><div id="logo"><div>ر<em></em></div><b>رَفِيق</b></div>{''.join(body)}<div class="t" id="src">Shaykh Ibn Uthaymeen <span>رحمه الله</span></div>"""
 GRADE = "scale=1080:1920:flags=lanczos,unsharp=5:5:.45:3:3:0,noise=alls=5:allf=t"

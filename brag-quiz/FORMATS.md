@@ -85,6 +85,7 @@ kind (quiz, root, salah line, data reel, carousel-to-video, edits where it fits)
       blank. Run `python3 brag-quiz/check_frame0.py <video>.mp4` on every video before it goes in the folder; it must say `ok`.
       (q4-azim opened blank and most TikTok viewers left at 0:01; on 12 Oct 12 of 23 scheduled videos did the same.)
 - [ ] **Captions checked with TypeSafe** (`tools/typesafe-exp/`).
+- [ ] **Nothing in the top 150 px, logo included** (of 1920): Instagram lays the account name over it (owner, 24 Dec 2026, h13-fakhr). Captions start at about 240 px.
 - [ ] **The claim is checked against sources, not just the voice**: grammar against the Arabic (m1 said mashallah is "for the past"
       because شاءَ is past tense, but إِنْ شاءَ اللهُ has the same past form), anything religious against the hadith or tafsir, cited on screen.
 - [ ] **A spoken hook** (owner, 12 Oct 2026): a bold, curiosity-first opening line ("Most people learn Arabic for years before they
