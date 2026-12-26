@@ -1,0 +1,268 @@
+[
+ {
+  "file": "h1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[warm, emphatic] Muslims LOVE Jesus. [curious] So why don't we celebrate his BIRTHDAY?"
+ },
+ {
+  "file": "h1b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[warm, emphatic] Muslims LOVE Jesus. [curious] So why don't we celebrate his BIRTHDAY?"
+ },
+ {
+  "file": "h2",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[serious] The answer is ONE Arabic word. [hushed, tense] So heavy... that when people say it about Allah, the mountains almost COLLAPSE."
+ },
+ {
+  "file": "h2b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[serious] The answer is ONE Arabic word. [hushed, tense] So heavy... that when people say it about Allah, the mountains almost COLLAPSE."
+ },
+ {
+  "file": "s1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[storytelling, soft] Go back to a palm tree. Maryam is alone, about to give birth. Her baby has no father. Allah simply said... Be."
+ },
+ {
+  "file": "s1b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[storytelling, soft] Go back to a palm tree. Maryam is alone, about to give birth. Her baby has no father. Allah simply said... Be."
+ },
+ {
+  "file": "s2",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[tense] She carries him home... and her people ACCUSE her. She doesn't say a word. She just points at the baby."
+ },
+ {
+  "file": "s2b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[tense] She carries him home... and her people ACCUSE her. She doesn't say a word. She just points at the baby."
+ },
+ {
+  "file": "s3",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[hushed, amazed] And the baby... SPEAKS."
+ },
+ {
+  "file": "s3b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[hushed, amazed] And the baby... SPEAKS."
+ },
+ {
+  "file": "s4",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[serious] His first words? Not \"I'm God.\" Not \"I'm His son.\""
+ },
+ {
+  "file": "s4b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[serious] His first words? Not \"I'm God.\" Not \"I'm His son.\""
+ },
+ {
+  "file": "s5",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[warm, amazed] I am the SERVANT of Allah."
+ },
+ {
+  "file": "s5b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[warm, amazed] I am the SERVANT of Allah."
+ },
+ {
+  "file": "w0",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[curious] So what's that heavy word?"
+ },
+ {
+  "file": "w0b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[curious] So what's that heavy word?"
+ },
+ {
+  "file": "w1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[serious] A child. A SON."
+ },
+ {
+  "file": "w1b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[serious] A child. A SON."
+ },
+ {
+  "file": "a1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[serious, building] Say Allah has a son... and the sky almost TEARS. The earth almost SPLITS. And the mountains almost come crashing DOWN."
+ },
+ {
+  "file": "a1b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[serious, building] Say Allah has a son... and the sky almost TEARS. The earth almost SPLITS. And the mountains almost come crashing DOWN."
+ },
+ {
+  "file": "m1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[curious] And Christmas, in Arabic?"
+ },
+ {
+  "file": "m1b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[curious] And Christmas, in Arabic?"
+ },
+ {
+  "file": "m2",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[amazed] The SAME root!"
+ },
+ {
+  "file": "m2b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[amazed] The SAME root!"
+ },
+ {
+  "file": "m3",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[warm] And you already know Allah's answer by heart."
+ },
+ {
+  "file": "m3b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[warm] And you already know Allah's answer by heart."
+ },
+ {
+  "file": "m4",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[calm, certain] He has no child. And He was never born."
+ },
+ {
+  "file": "m4b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[calm, certain] He has no child. And He was never born."
+ },
+ {
+  "file": "e1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[sincere] So we don't celebrate it. Not because we love Jesus LESS... [warm] but because we believe what he SAID, peace be upon him."
+ },
+ {
+  "file": "e1b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[sincere] So we don't celebrate it. Not because we love Jesus LESS... [warm] but because we believe what he SAID, peace be upon him."
+ },
+ {
+  "file": "e2",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[warm, inviting] So what were his first words? Comment them below!"
+ },
+ {
+  "file": "e2b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[warm, inviting] So what were his first words? Comment them below!"
+ },
+ {
+  "file": "walad",
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "model": "eleven_multilingual_v2",
+  "stability": 0.6,
+  "text": "وَلَدْ."
+ },
+ {
+  "file": "milad",
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "model": "eleven_multilingual_v2",
+  "stability": 0.6,
+  "text": "عِيدُ الْمِيلَادْ."
+ },
+ {
+  "file": "q019030",
+  "url": [
+   "https://everyayah.com/data/Husary_128kbps/019030.mp3",
+   "https://everyayah.com/data/Husary_64kbps/019030.mp3"
+  ]
+ },
+ {
+  "file": "q019088",
+  "url": [
+   "https://everyayah.com/data/Husary_128kbps/019088.mp3",
+   "https://everyayah.com/data/Husary_64kbps/019088.mp3"
+  ]
+ },
+ {
+  "file": "q019090",
+  "url": [
+   "https://everyayah.com/data/Husary_128kbps/019090.mp3",
+   "https://everyayah.com/data/Husary_64kbps/019090.mp3"
+  ]
+ },
+ {
+  "file": "q112003",
+  "url": [
+   "https://everyayah.com/data/Husary_128kbps/112003.mp3",
+   "https://everyayah.com/data/Husary_64kbps/112003.mp3"
+  ]
+ }
+]
