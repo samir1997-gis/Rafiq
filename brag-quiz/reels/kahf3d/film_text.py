@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """h15-kahf (#408): the voices, the words over the picture and the sound. Callum tells it; al-Kahf 18:10 is recited whole by ʿAbd ar-Raḥmān as-Sudais
 (everyayah.com), uncut and with nothing under it. The words sit round the middle of the screen (owner, 26 Dec 2026, #407).
-  python3 film_text.py            → out/times.json, text.html, audio.wav
-  python3 film_text.py --join out.mp4 [--draft]   lays the words over film.py's frames"""
+Two versions: HOOK=a "The Prophet ﷺ left us TEN ayat… Which ten?", HOOK=b (the owner's) "Are you prepared to FIGHT the Dajjal?".
+  HOOK=a python3 film_text.py            → out/times-a.json, text-a.html, audio-a.wav
+  HOOK=a python3 film_text.py --join out.mp4 [--draft]   lays the words over film.py's frames"""
 import json, os, re, subprocess, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE))); OUT = os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True); FPS, SR = 24, 48000
@@ -11,11 +12,13 @@ MID = 850                                                                       
 def load(f, *af): return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f, *(["-af", ",".join(af)] if af else []), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).copy()
 def lufs(x): return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", subprocess.run(["ffmpeg", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", "ebur128", "-f", "null", "-"], input=np.concatenate([x] * 5).astype(np.float32).tobytes(), capture_output=True).stderr.decode())[-1])
 # line: gap before it, file, tempo (recitation is never sped up), longest pause kept inside it
-ORDER = [("h1", .03, "h1", 1.32, .06), ("s1", .20, "s1", 1.26, .08), ("s2", .20, "s2", 1.32, .08), ("s3", .24, "s3", 1.32, .08), ("s4", .20, "s4", 1.30, .10), ("s5", .28, "s5", 1.28, .08), ("q1", .34, "q18010", 1, 9), ("k1", .32, "k1", 1.24, .10),
-         ("k2", .22, "k2", 1.30, .08), ("e1", .24, "e1", 1.28, .08)]
+VER = os.environ.get("HOOK", "a"); assert VER in "ab"
+ORDER = [*([("h1", .03, "h1", 1.32, .06)] if VER == "a" else [("f1", .03, "f1", 1.18, .06), ("f2", .16, "f2", 1.30, .07)]), ("s1", .20, "s1", 1.26, .08), ("s2", .20, "s2", 1.32, .08), ("s3", .24, "s3", 1.32, .08), ("s4", .20, "s4", 1.30, .10), ("r1", .28, "r1", 1.26, .10), ("q1", .34, "q18010", 1, 9), ("k1", .32, "k1", 1.24, .10),
+         ("w", .16, "w2", 1, 9), ("k3", .16, "k1", 1.20, .10), ("k2", .22, "k2", 1.30, .08), ("e1", .24, "e1", 1.28, .08)]
+CUT = {"k1": (0, 1.95), "k3": (3.60, 99)}                                             # Callum's "Al-KAHF" goes: Rafiq's voice says the Arabic
 DROP = {}
-LOUD = {"h1": (("ten", 0, 4),), "s1": (("rain", 0, 2.5),), "s4": (("dust", 0, 2.5),)}
-QW = {"q1": [.0, .42, .76, 1.46, 1.78, 2.42, 3.38, 4.20, 5.06, 5.34, 6.18, 7.26, 8.00, 8.64, 9.02, 9.86]}
+LOUD = {"h1": (("ten", 0, 4),), "f1": (("fight", 0, 4),), "f2": (("away", 0, 2.5),), "s1": (("rain", 0, 2.5),), "s4": (("dust", 0, 2.5),)}
+QW = {"q1": [.0, .42, .76, 1.46, 1.78, 2.42, 3.38, 4.20, 5.06, 5.34, 6.18, 7.26, 8.00, 8.64, 9.02, 9.86], "w": [.0]}
 def tight(x, keep):
     q = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, "same")) < 10 ** (-33 / 20); o, cuts, i, n = [], [], 0, len(x); ed = np.flatnonzero(np.diff(np.r_[0, q.astype(int), 0]))
     for a, b in zip(ed[::2], ed[1::2]):
@@ -27,21 +30,26 @@ def tight(x, keep):
 LINES, L, W, E, t = [], {}, {}, {}, 0.0
 for n, gap, src, tempo, keep in ORDER:
     f = os.path.join(V, src); x = load(f + ".mp3", *([f"atempo={tempo}"] if tempo != 1 else [])); WD = [(str(i), s, s + .3) for i, s in enumerate(QW[n])] if n in QW else json.load(open(f + ".words.json"))
+    if n in CUT: c0, c1 = CUT[n]; x = x[int(c0 / tempo * SR):int(c1 / tempo * SR)]; WD = [(w, s - c0, e - c0) for w, s, e in WD if c0 <= s < c1]
     if n in DROP: k, a, k2, b = DROP[n]; at_ = lambda w, i: [s for q, s, e in WD if re.sub(r"\W", "", q.lower()) == w][i]; k0, k1 = max(0, at_(k, a) - .06), at_(k2, b) - .06; x = np.r_[x[:int(k0 / tempo * SR)], x[int(k1 / tempo * SR):]]; WD = [(w, s - (k1 - k0) * (s >= k1), e - (k1 - k0) * (s >= k1)) for w, s, e in WD if not k0 <= s < k1]
     e = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, "same")); on = np.where(e > 10 ** (-38 / 20))[0]; a, b = max(0, on[0] - int(.02 * SR)), min(len(x), on[-1] + int(.08 * SR)); x, cuts = tight(x[a:b].copy(), keep); f = int(.012 * SR) if n[0] != "q" else int(.004 * SR); rm = lambda s: max(0, s - sum((min(v, s * SR) - u) / SR for u, v in cuts if s * SR > u))
     x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); x *= 10 ** (((-16.5 if n[0] == "q" else -17) - lufs(x)) / 20); 
     for w, i, db in LOUD.get(n, ()): u, v = [(max(0, rm(max(0, s / tempo - a / SR)) - .05), rm(en / tempo - a / SR) + .10) for q, s, en in WD if re.sub(r"\W", "", q.lower()).startswith(w)][i]; g_ = np.interp(np.arange(len(x)) / SR, [u, u + .06, v - .06, v], [0, db, db, 0]); x *= 10 ** (g_ / 20)
-    x = x.astype(np.float32); t += gap; L[n] = round(t, 3); W[n] = [(w, float(rm(max(0, s / tempo - a / SR))), float(rm(en / tempo - a / SR))) for w, s, en in WD]; LINES.append((n, x, t)); t += len(x) / SR; E[n] = round(t, 3)
+    x = x.astype(np.float32); t = np.ceil((t + gap) * FPS - 1e-6) / FPS; L[n] = round(t, 3); W[n] = [(w, float(rm(max(0, s / tempo - a / SR))), float(rm(en / tempo - a / SR))) for w, s, en in WD]; LINES.append((n, x, t)); t += len(x) / SR; E[n] = round(t, 3)
 END = np.ceil((t + .8) * FPS) / FPS; snap = lambda v: round(round(v * FPS) / FPS, 4)
 def at(k, key, nth=0): h = [s for w, s, e in W[k] if re.sub(r"[^a-z'0-9]", "", w.lower()).startswith(key)]; assert h, (k, key, W[k]); return round(L[k] + h[nth], 3)
-SHOTS = [("hook", 0), ("rain", L["s1"] - .12), ("green", L["s2"] - .12), ("gold", at("s2", "treasure") - .14), ("lord", at("s2", "and", 1) - .12), ("ask", L["s3"] - .14), ("deco", L["s4"] - .12), ("dust", at("s4", "and") - .12), ("fooled", L["s5"] - .16), ("dua", L["q1"] - .18), ("kahf", L["k1"] - .14), ("ten", L["k2"] - .12), ("end", L["e1"] - .12)]
-SHOTS = [[k, snap(v)] for k, v in SHOTS]; ST = dict(map(tuple, SHOTS)); AT = dict(ten=at("h1", "ten"), which=at("h1", "which"), rain=at("s1", "rain") - .05, grow=at("s2", "grow") - .10, palm=at("s2", "green") - .25, lord=at("s2", "lord") - .10, first=at("s3", "first") - .05, dust=at("s4", "dust") - .10, cave=at("k1", "cave") - .05, count=at("k2", "first") - .05)
-json.dump({"shots": SHOTS, "end": END, "at": AT}, open(os.path.join(OUT, "times.json"), "w"))
+SHOTS = [*([("hook", 0)] if VER == "a" else [("fight", 0), ("left", at("f2", "and") - .10)]), ("rain", L["s1"] - .12), ("green", L["s2"] - .12), ("gold", at("s2", "treasure") - .14), ("lord", at("s2", "and", 1) - .12), ("ask", L["s3"] - .14), ("deco", L["s4"] - .12), ("dust", at("s4", "and") - .12), ("young", L["r1"] - .16), ("dua", L["q1"] - .18), ("kahf", L["k1"] - .14), ("ten", L["k2"] - .12), ("end", L["e1"] - .12)]
+SHOTS = [[k, snap(v)] for k, v in SHOTS]; ST = dict(map(tuple, SHOTS)); AT = dict(**(dict(ten=at("h1", "ten"), which=at("h1", "which")) if VER == "a" else dict(fight=at("f1", "fight"), away=at("f2", "away") - .15, tenb=at("f2", "ten") - .10)), rain=at("s1", "rain") - .05, grow=at("s2", "grow") - .10, palm=at("s2", "green") - .25, lord=at("s2", "lord") - .10, first=at("s3", "first") - .05, dust=at("s4", "dust") - .10, cave=at("k3", "cave") - .05, count=at("k2", "first") - .05)
+json.dump({"shots": SHOTS, "end": END, "at": AT}, open(os.path.join(OUT, f"times-{VER}.json"), "w"))
 # ---- the words: scene, from, to, rows of (html, size, class, when, how)
 SAW = '<span class="aw" style="font-size:1.05em;vertical-align:-.04em">ﷺ</span>'
 Q10 = ["إِذْ", "أَوَى", "ٱلْفِتْيَةُ", "إِلَى", "ٱلْكَهْفِ", "فَقَالُوا۟", "رَبَّنَآ", "ءَاتِنَا", "مِن", "لَّدُنكَ", "رَحْمَةً", "وَهَيِّئْ", "لَنَا", "مِنْ", "أَمْرِنَا", "رَشَدًا"]; q = lambda a, b, z: (Q10[a:b], z, "q", [str(i) for i in range(a, b)], "q1"); SRC = lambda w, t: (w, 42, "src", t, "")
-SC = [("0", 0, at("h1", "which") - .05, [(f"The Prophet {SAW} left us", 82, "", None, ""), ("TEN AYAT", 206, "g", at("h1", "ten"), "slam"), ("against the Dajjal", 104, "", at("h1", "against"), "pulse")]),
- ("1", at("h1", "which") - .05, ST["rain"], [("WHICH", 190, "", at("h1", "which"), "pop"), ("TEN?", 270, "g", at("h1", "ten", 1), "pop")]),
+HOOKS = {"a": lambda: [("0", 0, at("h1", "which") - .05, [(f"The Prophet {SAW} left us", 82, "", None, ""), ("TEN AYAT", 206, "g", at("h1", "ten"), "slam"), ("against the Dajjal", 104, "", at("h1", "against"), "pulse")]),
+ ("1", at("h1", "which") - .05, ST["rain"], [("WHICH", 190, "", at("h1", "which"), "pop"), ("TEN?", 270, "g", at("h1", "ten", 1), "pop")])],
+ "b": lambda: [("0", 0, L["f2"] - .06, [("Are you prepared", 104, "", None, ""), ("to FIGHT", 230, "rd", at("f1", "fight"), "slam"), ("the Dajjal?", 130, "", at("f1", "dajjal"), "pulse")]),
+ ("0b", L["f2"] - .06, at("f2", "and") - .06, [(f"The Prophet {SAW} said:", 88, "", L["f2"], ""), ("stay AWAY", 190, "g", at("f2", "stay"), "slam"), ("from him", 116, "", at("f2", "from"), ""), SRC("Abu Dawud 4319", at("f2", "stay"))]),
+ ("1", at("f2", "and") - .06, ST["rain"], [("And he left us", 100, "", at("f2", "and"), ""), ("TEN AYAT", 206, "g", at("f2", "ten"), "pop")])]}
+SC = [*HOOKS[VER](),
  ("2", ST["rain"], at("s1", "and") - .06, [("The Dajjal will", 100, "", L["s1"], ""), ("tell the sky to", 100, "", at("s1", "tell"), ""), ("RAIN", 260, "g", at("s1", "rain"), "slam")]),
  ("3", at("s1", "and") - .06, ST["green"], [("…and it WILL", 160, "", at("s1", "and"), "pop"), SRC("Sahih Muslim 2937", at("s1", "and"))]),
  ("4", ST["green"], at("s2", "and") - .06, [("He’ll tell the earth", 100, "", L["s2"], ""), ("to GROW", 200, "g", at("s2", "grow"), "pop")]),
@@ -53,13 +61,13 @@ SC = [("0", 0, at("h1", "which") - .05, [(f"The Prophet {SAW} left us", 82, "", 
  ("10", ST["deco"], at("s4", "test") - .30, [("All of this?", 116, "", L["s4"], ""), ("Just DECORATION", 124, "g", at("s4", "just"), "pop"), SRC("Al-Kahf 18:7", at("s4", "just"))]),
  ("11", at("s4", "test") - .30, ST["dust"], [("A TEST", 240, "g", at("s4", "test") - .10, "pop"), SRC("Al-Kahf 18:7", at("s4", "test") - .10)]),
  ("12", ST["dust"], ST["fooled"], [("And one day, Allah", 100, "", at("s4", "and"), ""), ("turns it all to", 100, "", at("s4", "turns"), ""), ("DUST", 270, "rd", at("s4", "dust"), "slam"), SRC("Al-Kahf 18:8", at("s4", "dust"))]),
- ("13", ST["fooled"], at("s5", "do") - .06, [("And when everyone", 100, "", L["s5"], ""), ("around you is", 100, "", at("s5", "around"), ""), ("FOOLED?", 210, "rd", at("s5", "fooled"), "pop")]),
- ("14", at("s5", "do") - .06, ST["dua"], [("Do what these", 100, "", at("s5", "do"), ""), ("YOUNG MEN did", 126, "g", at("s5", "young"), "pop")]),
+ ("13", ST["young"], at("r1", "it") - .06, [("But", 110, "", L["r1"], ""), ("WHICH TEN?", 178, "g", at("r1", "which"), "slam")]),
+ ("14", at("r1", "it") - .06, ST["dua"], [("It starts with", 92, "", at("r1", "it"), ""), ("a few YOUNG MEN", 114, "g", at("r1", "young") - .3, "pop"), ("running to save", 92, "", at("r1", "running"), ""), ("their FAITH", 130, "", at("r1", "faith") - .2, "")]),
  ("15", ST["dua"], at("q1", "6") - .06, [q(0, 6, 92), SRC("Al-Kahf 18:10", L["q1"]), ("The young men took shelter", 76, "", at("q1", "1"), ""), ("in the cave, and said:", 84, "", at("q1", "5"), "")]),
  ("16", at("q1", "6") - .06, at("q1", "11") - .06, [q(6, 11, 112), SRC("Al-Kahf 18:10", 0), ("“Our Lord, give us", 100, "", at("q1", "6"), ""), ("MERCY from You", 116, "g", at("q1", "9"), "")]),
  ("17", at("q1", "11") - .06, ST["kahf"], [q(11, 16, 112), SRC("Al-Kahf 18:10", 0), ("and guide us rightly", 100, "", at("q1", "11"), ""), ("in our affair.”", 100, "", at("q1", "13"), "")]),
- ("18", ST["kahf"], at("k1", "al") - .06, [("Did you hear", 116, "", L["k1"], ""), ("THE ANSWER?", 142, "g", at("k1", "answer") - .15, "pop")]),
- ("19", at("k1", "al") - .06, ST["ten"], [("ٱلْكَهْف", 270, "ar g", at("k1", "al") - .04, "slam"), ("al-kahf", 100, "", at("k1", "al") + .1, ""), ("THE CAVE", 180, "", at("k1", "cave") - .12, "pop")]),
+ ("18", ST["kahf"], L["w"] - .10, [("Did you hear", 116, "", L["k1"], ""), ("THE ANSWER?", 142, "g", at("k1", "answer") - .15, "pop")]),
+ ("19", L["w"] - .10, ST["ten"], [("ٱلْكَهْف", 270, "ar g", L["w"] - .04, "slam"), ("al-kahf", 100, "", L["w"] + .1, ""), ("THE CAVE", 180, "", at("k3", "cave") - .12, "pop")]),
  ("20", ST["ten"], at("k2", "of") - .06, [("Memorise the", 100, "", L["k2"], ""), ('FIRST <span id="num">1</span>', 220, "g", at("k2", "first"), "pop"), ("ayat", 130, "", at("k2", "ten") + .1, "")]),
  ("21", at("k2", "of") - .06, ST["end"], [("of Surat al-KAHF", 124, "g", at("k2", "of"), "pop"), ("and you’ll be protected", 88, "", at("k2", "and"), ""), SRC("Sahih Muslim 809", at("k2", "of"))]),
  ("22", ST["end"], END + 1, [("How many do you", 104, "", L["e1"], ""), ("know ALREADY?", 126, "g", at("e1", "know"), "pop"), ('Comment 0 to 10 <span class="w" id="hand">👇</span>', 100, "", at("e1", "comment"), "")])]
@@ -96,7 +104,11 @@ for k, v in SHOTS[1:]:
     if k not in ("dua",): snd("soft/whoosh.wav", v - .14, .30)
 T('const num=document.getElementById("num");' + "".join(f'tl.set(num,{{textContent:"{i + 1}"}},{AT["count"] + .16 * i:.3f});' for i in range(10)))
 for i in range(10): snd("ref/click.wav", AT["count"] + .16 * i, .5)
-for i in range(5): snd("soft/tick-lo.wav", AT["which"] + .10 + .09 * i, .45)
+if VER == "a":
+    for i in range(5): snd("soft/tick-lo.wav", AT["which"] + .10 + .09 * i, .45)
+else:
+    snd("soft/rumble.wav", 0, .7); snd("soft/crack.wav", 0, .4); snd("soft/crack.wav", AT["fight"], .6)
+    for i in range(10): snd("ref/click.wav", AT["tenb"] + .07 * i, .3)
 snd("soft/rumble.wav", AT["rain"] - .05, .7); snd("soft/crack.wav", AT["rain"], .35); snd("soft/shimmer.wav", AT["palm"], .4, 1.6); snd("soft/shimmer.wav", ST["gold"] + .1, .5, 1.6); snd("soft/rumble.wav", AT["lord"], .7); snd("soft/drone.wav", ST["ask"], .30, max(.5, ST["deco"] - ST["ask"])); snd("soft/crack.wav", AT["dust"], .5); snd("soft/rumble.wav", AT["dust"], .8); snd("soft/duster.wav", AT["dust"] + .1, .5); snd("soft/shimmer.wav", AT["cave"], .45, 1.6)
 RN = (AT["rain"], AT["palm"] + .5)                                                    # the rain, heard while it falls
 F = lambda p: "file://" + os.path.join(ROOT, p)
@@ -110,9 +122,9 @@ html = f"""<div class="fx" id="vig"></div><div id="logo"><div>ر<em></em></div><
 GRADE = "scale=1080:1920:flags=lanczos,unsharp=5:5:.45:3:3:0,noise=alls=5:allf=t"
 def words(a):
     from playwright.sync_api import sync_playwright
-    d = os.path.join(OUT, "text"); os.makedirs(d, exist_ok=True)
+    d = os.path.join(OUT, "text-" + VER); os.makedirs(d, exist_ok=True)
     with sync_playwright() as p:
-        b = p.chromium.launch(args=["--allow-file-access-from-files"]); pg = b.new_page(viewport={"width": 1080, "height": 1920}); pg.on("pageerror", lambda e: print("PAGE ERROR", e)); pg.goto("file://" + os.path.join(OUT, "text.html")); pg.evaluate("document.fonts.ready.then(()=>frame(0))"); pg.wait_for_timeout(400)
+        b = p.chromium.launch(args=["--allow-file-access-from-files"]); pg = b.new_page(viewport={"width": 1080, "height": 1920}); pg.on("pageerror", lambda e: print("PAGE ERROR", e)); pg.goto("file://" + os.path.join(OUT, f"text-{VER}.html")); pg.evaluate("document.fonts.ready.then(()=>frame(0))"); pg.wait_for_timeout(400)
         for t in pg.evaluate("[...document.querySelectorAll('.t')].filter(e=>e.scrollWidth>1020||[...e.childNodes].length&&(()=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().width>1040*1.62})()).map(e=>e.textContent)") if a[0] == 0 else []: print("TOO WIDE", t)
         for f in range(*a): pg.evaluate(f"frame({f / FPS:.5f})"); pg.screenshot(path=os.path.join(d, f"t{f:05d}.png"), omit_background=True)
         b.close()
@@ -124,11 +136,13 @@ def sound():
     m = int(.12 * SR); quiet = np.convolve(quiet, np.ones(m) / m, "same").astype(np.float32)
     for f, t0, v, d in snds: x = load(f); x = x[:int(d * SR)] if d else x; m = min(len(x), 2400); x[-m:] *= np.linspace(1, 0, m); i = int(t0 * SR); j = min(len(fx), i + len(x)); fx[i:j] += x[:j - i] * v * .55
     rn = np.random.default_rng(1).normal(0, 1, n).astype(np.float32); rn = (rn - np.convolve(rn, np.ones(24) / 24, "same")) * np.interp(np.arange(n) / SR, [RN[0], RN[0] + .25, RN[1] - .5, RN[1]], [0, .016, .016, 0]).astype(np.float32); bed = rn.astype(np.float32) + np.resize(load(os.path.join(ROOT, "brag-output-v6/composition/assets/sfx-gen/fountain.mp3")), n) * .05 + np.resize(load(os.path.join(ROOT, "brag-quiz/sfx/soft/wind.wav")), n) * .11; y = vo[:n] + fx[:n] * quiet[:n] + bed * quiet[:n]; f = int(.3 * SR); y[-f:] *= np.linspace(1, 0, f)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"volume={-15.7 - lufs(y):.2f}dB,alimiter=limit=0.84:level=false:attack=3:release=60", "-ar", str(SR), "-ac", "2", os.path.join(OUT, "audio.wav")], input=y.astype(np.float32).tobytes(), check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"volume={-15.7 - lufs(y):.2f}dB,alimiter=limit=0.84:level=false:attack=3:release=60", "-ar", str(SR), "-ac", "2", os.path.join(OUT, f"audio-{VER}.wav")], input=y.astype(np.float32).tobytes(), check=True)
 if __name__ == "__main__" and "--join" in sys.argv:
     from concurrent.futures import ProcessPoolExecutor
-    D = "--draft" in sys.argv; n = round(END * FPS); miss = [f for f in range(0, n, 2 if D else 1) if not os.path.exists(os.path.join(OUT, "draft" if D else "", f"f{f:05d}.png"))]; assert not miss, f"{len(miss)} frames missing, first {miss[0]}"
+    D = "--draft" in sys.argv; n = round(END * FPS); Q = os.path.join(OUT, "seq-" + VER); subprocess.run(["rm", "-rf", Q]); os.makedirs(Q)
+    for f in range(n):                                                                 # the shots' frames, laid end to end
+        k, s0 = [q for q in SHOTS if f / FPS >= q[1] - 1e-3][-1]; m = f - round(s0 * FPS); p = os.path.join(OUT, "draft" if D else "full", f"{k}-{m - m % 2 if D else m:04d}.png"); assert os.path.exists(p), p; os.symlink(p, os.path.join(Q, f"f{f:05d}.png"))
     with ProcessPoolExecutor(4) as ex: list(ex.map(words, [(i, min(n, i + 60)) for i in range(0, n, 60)]))
-    subprocess.run(["ffmpeg", "-v", "error", "-y", *(["-framerate", str(FPS / 2), "-pattern_type", "glob", "-i", os.path.join(OUT, "draft", "f*.png")] if D else ["-framerate", str(FPS), "-i", os.path.join(OUT, "f%05d.png")]), "-framerate", str(FPS), "-i", os.path.join(OUT, "text", "t%05d.png"), "-i", os.path.join(OUT, "audio.wav"), "-filter_complex", f"[0]{GRADE}[a];[a][1]overlay=format=auto,format=yuv420p[v]", "-map", "[v]", "-map", "2:a", "-frames:v", str(n), "-c:v", "libx264", "-crf", "13" if not D else "20", "-preset", "fast", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", sys.argv[sys.argv.index("--join") + 1]], check=True); print("joined", n)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", os.path.join(Q, "f%05d.png"), "-framerate", str(FPS), "-i", os.path.join(OUT, "text-" + VER, "t%05d.png"), "-i", os.path.join(OUT, f"audio-{VER}.wav"), "-filter_complex", f"[0]{GRADE}[a];[a][1]overlay=format=auto,format=yuv420p[v]", "-map", "[v]", "-map", "2:a", "-frames:v", str(n), "-c:v", "libx264", "-crf", "13" if not D else "20", "-preset", "fast", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", sys.argv[sys.argv.index("--join") + 1]], check=True); print("joined", n)
 elif __name__ == "__main__":
-    gs = open(os.path.join(ROOT, "brag-output-v6/composition/assets/lib/gsap.min.js")).read(); open(os.path.join(OUT, "text.html"), "w").write(f"""<!doctype html><meta charset=utf-8><style>{css}</style>{html}<script>{gs}</script><script>const tl=gsap.timeline({{paused:true}});{"".join(js)}window.frame=t=>{{tl.seek(t,false)}};</script>"""); sound(); print("built", END, SHOTS, AT)
+    gs = open(os.path.join(ROOT, "brag-output-v6/composition/assets/lib/gsap.min.js")).read(); open(os.path.join(OUT, f"text-{VER}.html"), "w").write(f"""<!doctype html><meta charset=utf-8><style>{css}</style>{html}<script>{gs}</script><script>const tl=gsap.timeline({{paused:true}});{"".join(js)}window.frame=t=>{{tl.seek(t,false)}};</script>"""); sound(); print("built", END, SHOTS, AT)

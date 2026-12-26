@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """h15-kahf (#408): the ten ayat and the Dajjal, as a story: ten lanterns before a cave, a dry valley that turns green when he tells the sky to rain and then
 to dust (18:7-8), and the young men who go into the cave (18:10). Built on ../walad/film.py (its valley, rock, man and helpers). The Dajjal is never shown.
-  python film.py --stills hook:.5 green:1 …     python film.py --part 0/1 [valley|cave]     frames → out/f00000.png, finished ones are skipped. DRAFT=1: small, every 2nd frame
-Times come from out/times.json (film_text.py). Assets: ../tawakkul, ../walad and fetch_assets.py here; ASSETS=folder."""
+  python film.py --stills hook:.5 green:1 …     python film.py --part 0/1 [valley|cave]     frames → out/full/hook-0000.png, finished ones are skipped. DRAFT=1: small, every 2nd frame, out/draft
+Two versions, a and b, differ only in the hook. Times come from out/times-a.json and times-b.json (film_text.py). Assets: ../tawakkul, ../walad and fetch_assets.py here; ASSETS=folder."""
 import importlib.util, json, os, sys, time, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True)
 sp = importlib.util.spec_from_file_location("walad", os.path.join(HERE, "..", "walad", "film.py")); W = importlib.util.module_from_spec(sp); sp.loader.exec_module(W)
@@ -95,38 +95,46 @@ def set_cave(P, t, lit, inside, walk=None):
     for e, x, y0, ph in P["men"]:
         show(e, walk is not None)
         if walk is not None: y = y0 + walk; e.location = (x * (1 - .35 * sm(8, 15, y)), y, .02 + .022 * abs(np.sin(2.9 * walk + ph))); e.rotation_euler = (-.03, .022 * np.sin(2.9 * walk + ph), np.pi + .05 * np.sin(1.4 * walk + ph))
-W.MAKE.update(valley=valley, cave=cave); WHERE = dict(hook="cave", rain="valley", green="valley", gold="valley", lord="valley", ask="cave", deco="valley", dust="valley", fooled="cave", dua="cave", kahf="cave", ten="cave", end="cave")
+W.MAKE.update(valley=valley, cave=cave); WHERE = dict(fight="valley", left="cave", hook="cave", rain="valley", green="valley", gold="valley", lord="valley", ask="cave", deco="valley", dust="valley", young="cave", dua="cave", kahf="cave", ten="cave", end="cave")
 def scene(shot, t, T, at):
     """at(name): seconds from the start of this shot to a named moment of times.json."""
     show(B.manO, False); B.fill.energy = 0; g = WHERE[shot]; P = W.place(g); k = io(t, T); e = lambda name, d, k0=0: float(eo(t - at(name) + k0, d)) if t > at(name) - k0 else 0.0
     if g == "valley":
         q = dict(grow=0, die=0, palm=0, gone=0, rain=0, coins=0, tc=0); dry = dict(tint=(1, .72, .48), sat=.85)
         if shot == "rain": q.update(rain=e("rain", .5), grow=0); light("storm", 128, 14, mix(4.2, 1.5, e("rain", .8)), .40, (.20, .20, .24), (1, .74, .52), .8, (.72, .80, 1.0), 1.35); cam = ((mix(.9, .7, k), mix(-3.4, -2.7, k), 1.35), (-.1, 8, mix(5.6, 5.4, k)), 25)
+        elif shot == "fight":                                                          # version b: alone on the plain under a red sky; then away from it
+            a = e("away", .9); fl = .42 * max(np.exp(-9 * max(0, t - x)) * (t >= x) for x in (at("fight"), at("fight") + .13)); light("storm", 128, 11, 3.0 + 9 * fl, .34 + .9 * fl, (.14, .10, .12), (1, .52, .34), 1.0, tuple(mix(np.array((1.25, .66, .60)), np.array((1.2, 1.1, 1.2)), min(1, fl))), 1.4); man(.1, 1.0 - 1.3 * a); cam = ((mix(.35, .1, k), mix(-3.9, -3.3, k) - 3.0 * a, 1.35 + .3 * a), (0, 8, mix(5.3, 5.1, k) + .5 * a), 25)
         elif shot == "green": a = e("grow", 1.9); q.update(rain=mix(.8, .0, a), grow=mix(0, 60, a ** 2.2) + 7 * a, palm=e("palm", 1.5)); light("rise", 140, 13, mix(2.6, 7.0, a), mix(.42, .92, a), (.30, .32, .34), (1, .76, .50), 1.1, tuple(mix(np.array((.70, .82, 1.1)), np.array((1, 1, 1)), a)), 1.1); cam = ((mix(.7, .4, k), mix(-5.4, -6.6, k), mix(1.3, 1.6, k)), (-.3, 8, mix(6.1, 6.6, k)), 25)
         elif shot == "gold": q.update(grow=80, palm=1, coins=1 + min(.999, t / T)); light("rise", 140, 14, 7.4, .92, (.32, .32, .34), (1, .76, .50), 1.1, (1, 1, 1), 1.1); cam = ((mix(.6, .3, k), mix(-6.4, -5.9, k), 1.45), (-.4, 8, 6.4), 26)
         elif shot == "lord": q.update(grow=80, palm=1, coins=2); a = e("lord", .7); light("storm", 128, 11, mix(6.0, 1.9, a), mix(.80, .24, a), (.16, .12, .13), (1, .56, .34), 1.0, tuple(mix(np.array((1.0, .92, .95)), np.array((1.25, .62, .58)), a)), 1.35); cam = ((mix(.4, .2, k), mix(-5.6, -6.4, k), 1.3), (-.2, 8, mix(6.4, 7.2, k)), 25)
         elif shot == "deco": q.update(grow=80, palm=1, coins=2); light("rise", 140, 15, 7.6, .95, (.34, .33, .33), (1, .78, .54), 1.1, (1.04, 1, .96), 1.1); cam = ((mix(.3, .0, k), mix(-6.0, -5.2, k), mix(1.5, 1.35, k)), (-.3, 8, mix(6.5, 6.2, k)), 25)
         else: u = max(0, t - at("dust") + .15); a = e("dust", 1.6, .15); q.update(grow=80, palm=1, coins=2, die=0 if u == 0 else 1.5 + 16 * u ** 1.5, gone=min(1, u / 1.35), tc=u); light("rise", 140, 14, mix(7.4, 3.4, a), mix(.92, .60, a), (.38, .30, .22), (1, .70, .42), 1.0, tuple(mix(np.array((1.0, .98, .95)), np.array((.92, .70, .50)), a)), 1.15); cam = ((mix(.1, .3, k), mix(-5.2, -6.2, k), mix(1.35, 1.6, k)), (-.3, 8, mix(6.2, 6.5, k)), 25)
-        p, a, mm = cam; set_valley(P, t + dict(rain=0, green=3, gold=6, lord=9, deco=12, dust=15)[shot], q["grow"], q["die"], q["palm"], q["gone"], q["rain"], q["coins"], 0, q["tc"]); look(p, a, mm, (0, 5, 2), 5, t, .010)
+        p, a, mm = cam; set_valley(P, t + dict(fight=-20, rain=0, green=3, gold=6, lord=9, deco=12, dust=15)[shot], q["grow"], q["die"], q["palm"], q["gone"], q["rain"], q["coins"], 0, q["tc"]); look(p, a, mm, (0, 5, 2), 5, t, .010)
     else:
         lit, ins, walk = [0] * 10, 0, None; night = lambda p=1.0, h=1.0: light("night", 215, 38, 2.1 * p, .30 * h, (.03, .035, .05), (.5, .66, 1), 1.0, (.4, .66, 1.2), 1.1)
         if shot == "hook": s0 = at("ten"); lit = [1.0 if t < .02 else float(np.clip(1.15 - .30 * e("which", .25, .02) * (1 + .0 * i) - 3 * max(0, t - at("which") - .10 - .045 * (9 - i)), 0, 1)) for i in range(10)]; night(); man(0, .9 + .10 * k); cam = ((mix(.25, .10, k), mix(-5.4, -4.2, k), 1.35), (0, 14, mix(7.6, 7.2, k)), 25)
+        elif shot == "left": lit = [float(eo(t - at("tenb") - .07 * i, .20)) if t > at("tenb") + .07 * i else 0 for i in range(10)]; night(); man(0, 1.0); cam = ((mix(.25, .10, k), mix(-5.2, -4.4, k), 1.35), (0, 14, mix(7.6, 7.3, k)), 25)
         elif shot == "ask": lit = [e("first", .35) if i < 2 else 0 for i in range(10)]; night(.8, .9); cam = ((mix(-.5, -.2, k), mix(-1.9, -.9, k), .95), (0, 14, mix(6.8, 6.4, k)), 25)
-        elif shot == "fooled": lit = [.8] * 10; ins = .20; night(.9); walk = 1.05 * t; cam = ((mix(.9, .6, k), mix(-5.6, -4.6, k), 1.5), (0, 14, mix(7.4, 7.1, k)), 25)
-        elif shot == "dua": lit = [.8] * 10; ins = mix(.20, 1.0, k); night(.9); walk = 1.05 * (t + at("fooledT")); cam = ((mix(.5, 0, k), mix(-2.6, 3.0, k), mix(1.5, 1.45, k)), (0, 16, mix(7.0, 6.4, k)), mix(25, 24, k))
+        elif shot == "young": lit = [.8] * 10; ins = .20; night(.9); walk = 1.75 * t - 1.2; cam = ((mix(.9, .6, k), mix(-5.6, -4.6, k), 1.5), (0, 14, mix(7.4, 7.1, k)), 25)
+        elif shot == "dua": lit = [.8] * 10; ins = mix(.20, 1.0, k); night(.9); T0 = at("youngT"); walk = 1.75 * T0 - 1.2 + .80 * t + .95 * (1 - np.exp(-t)) * 1.0; cam = ((mix(.5, 0, k), mix(-2.6, 3.0, k), mix(1.5, 1.45, k)), (0, 16, mix(7.0, 6.4, k)), mix(25, 24, k))
         elif shot == "kahf": ins = mix(.35, 1.5, e("cave", .45, .05)); lit = [.35] * 10; night(.6, .8); cam = ((0, mix(5.2, 6.6, k), 1.4), (0, 16, mix(6.3, 6.1, k)), 23)
         elif shot == "ten": lit = [float(eo(t - at("count") - .16 * i, .22)) if t > at("count") + .16 * i else 0 for i in range(10)]; ins = .9; night(); cam = ((mix(0, .15, k), mix(-2.4, -3.6, k), mix(1.5, 1.9, k)), (0, 14, mix(6.9, 7.4, k)), 25)
         else: lit = [1] * 10; ins = .9; night(); man(0, .9); cam = ((mix(.15, 0, k), mix(-4.0, -5.4, k), mix(1.5, 1.35, k)), (0, 14, mix(7.2, 7.6, k)), 25)
         set_cave(P, t, lit, ins, walk); p, a, mm = cam; look(p, a, mm, (0, 14, 2) if shot == "kahf" else (0, 6, 1.5), 4, t, .010)
 if __name__ == "__main__":
-    J = json.load(open(os.path.join(OUT, "times.json"))); shots = J["shots"]; ends = [s[1] for s in shots[1:]] + [J["end"]]; J["at"]["fooledT"] = 0
-    def run(j, t):
-        s0 = shots[j][1]; ft = [ends[i] - s[1] for i, s in enumerate(shots) if s[0] == "fooled"][0]; scene(shots[j][0], t, ends[j] - s0, lambda k: ft if k == "fooledT" else J["at"][k] - s0)
+    SH = {}                                                                            # shot → its length and its moments; what both versions share is rendered once
+    for v in "ab":
+        J = json.load(open(os.path.join(OUT, f"times-{v}.json"))); S_ = J["shots"]
+        for (n_, s0), e0 in zip(S_, [s[1] for s in S_[1:]] + [J["end"]]):
+            q = (round((e0 - s0) * 24), {k: round(x - s0, 3) for k, x in J["at"].items()}); own = {k: x for k, x in q[1].items() if 0 <= x <= q[0] / 24}
+            if n_ in SH: assert SH[n_][0] == q[0] and all(abs(SH[n_][1][k] - x) < .02 for k, x in own.items()), (n_, SH[n_], q)
+            else: SH[n_] = q
+    def run(n_, t): scene(n_, t, SH[n_][0] / 24, lambda k: SH["young"][0] / 24 if k == "youngT" else SH[n_][1][k])
     def render(p): t0 = time.time(); sc.render.filepath = p + ".tmp.png"; bpy.ops.render.render(write_still=True); os.replace(p + ".tmp.png", p); print("F", os.path.basename(p), round(time.time() - t0, 1), flush=True)
     if sys.argv[1] == "--stills":
-        for a in sys.argv[2:]: n_, t_ = a.split(":"); run(next(i for i, s in enumerate(shots) if s[0] == n_), float(t_)); render(os.path.join(OUT, f"still-{n_}-{t_}.png"))
+        for a in sys.argv[2:]: n_, t_ = a.split(":"); run(n_, float(t_)); render(os.path.join(OUT, f"still-{n_}-{t_}.png"))
     else:
-        i, k = map(int, sys.argv[2].split("/")); only = sys.argv[3:]; d = os.path.join(OUT, "draft") if B.DRAFT else OUT; os.makedirs(d, exist_ok=True); sh = lambda f: max(q for q, s in enumerate(shots) if f / 24 >= s[1] - 1e-3)
-        for f in [f for f in range(0, round(J["end"] * 24), 2 if B.DRAFT else 1) if not only or WHERE[shots[sh(f)][0]] in only][i::k]:
-            j = sh(f); p = os.path.join(d, f"f{f:05d}.png")
-            if not os.path.exists(p): run(j, f / 24 - shots[j][1]); cy.seed = f; render(p)
+        i, k = map(int, sys.argv[2].split("/")); only = sys.argv[3:]; d = os.path.join(OUT, "draft" if B.DRAFT else "full"); os.makedirs(d, exist_ok=True)
+        for n_, f in [(n_, f) for n_ in SH if not only or WHERE[n_] in only for f in range(0, SH[n_][0], 2 if B.DRAFT else 1)][i::k]:
+            p = os.path.join(d, f"{n_}-{f:04d}.png")
+            if not os.path.exists(p): run(n_, f / 24); cy.seed = f; render(p)
