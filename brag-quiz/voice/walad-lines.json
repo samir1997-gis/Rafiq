@@ -238,31 +238,11 @@
   "text": "عِيدُ الْمِيلَادْ."
  },
  {
-  "file": "q019030",
-  "url": [
-   "https://everyayah.com/data/Husary_128kbps/019030.mp3",
-   "https://everyayah.com/data/Husary_64kbps/019030.mp3"
-  ]
- },
- {
-  "file": "q019088",
-  "url": [
-   "https://everyayah.com/data/Husary_128kbps/019088.mp3",
-   "https://everyayah.com/data/Husary_64kbps/019088.mp3"
-  ]
- },
- {
-  "file": "q019090",
-  "url": [
-   "https://everyayah.com/data/Husary_128kbps/019090.mp3",
-   "https://everyayah.com/data/Husary_64kbps/019090.mp3"
-  ]
+  "file": "q19030",
+  "url": "https://everyayah.com/data/MaherAlMuaiqly128kbps/019030.mp3"
  },
  {
   "file": "q112003",
-  "url": [
-   "https://everyayah.com/data/Husary_128kbps/112003.mp3",
-   "https://everyayah.com/data/Husary_64kbps/112003.mp3"
-  ]
+  "url": "https://everyayah.com/data/MaherAlMuaiqly128kbps/112003.mp3"
  }
 ]
