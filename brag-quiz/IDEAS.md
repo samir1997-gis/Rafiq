@@ -31,6 +31,7 @@ Posts are for reach and engagement first; follows bring people to the site over 
 **What the numbers say (the audit, #383, Instagram 10 Oct to 16 Nov 2026, about 80 reels):**
 - A typical reel gets 1,500 to 2,500 views. "Learn this now" content travels furthest: the alphabet pronunciation reel (29 Oct)
   reached 378,000 views with 6,200 saves and 3,300 shares. Practical salah reels are next (duʿāʾ al-istiftāḥ: 10,000 and 6,400).
+- `h14-walad` (Christmas, 62 s, posted 26 Dec 2026), about 5 hours in: 1,418 views (typical reel about 600), 53.1% skip, 16 s average watch, 6.5% likes, but 0.4% shares, 0.5% saves, 0 comments, 0 follows; views went flat after hour 2. The hook works; it lacked a reason to share or comment before most people left. Repost around 20-23 December next year.
 - Direct promos and reminder-style talking posts get 125 to 650 views, with 70 to 90% skipping. Don't ask for the sign-up in the reel.
 - A comment keyword works ("Comment 20": 5,000 views, 74 comments). The alphabet reel brought only about 150 site visits, so every
   strong reel needs a route to the free lesson (#389: a keyword that sends the link by direct message).

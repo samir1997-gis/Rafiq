@@ -88,6 +88,8 @@ kind (quiz, root, salah line, data reel, carousel-to-video, edits where it fits)
 - [ ] **Nothing in the top 150 px, logo included** (of 1920): Instagram lays the account name over it (owner, 24 Dec 2026, h13-fakhr).
 - [ ] **The order: hook, build, then the rehook about halfway** (owner, 26 Dec 2026, h15-kahf: "there's no point of hooking and then
       rehooking them straight away because they haven't even lost their attention yet").
+- [ ] **A reason to share and a reason to comment, in the middle, where it makes sense** (owner, 26 Dec 2026: most people don't reach the end).
+      It grows out of the line before it; a blunt "send them this" feels cheap (`tools/typesafe-exp/kahf3d_share.py`).
 - [ ] **Captions sit around the middle of the screen, not at the top** (owner, 26 Dec 2026, h14-walad: "peoples eyes don't
       naturally go up, they like to sit around the middle"). Centre the caption block at about 800 to 1,000 px of 1920, and
       compose the scene round it: the subject goes above or below the words, never behind them.
