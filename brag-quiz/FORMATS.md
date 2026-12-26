@@ -85,7 +85,10 @@ kind (quiz, root, salah line, data reel, carousel-to-video, edits where it fits)
       blank. Run `python3 brag-quiz/check_frame0.py <video>.mp4` on every video before it goes in the folder; it must say `ok`.
       (q4-azim opened blank and most TikTok viewers left at 0:01; on 12 Oct 12 of 23 scheduled videos did the same.)
 - [ ] **Captions checked with TypeSafe** (`tools/typesafe-exp/`).
-- [ ] **Nothing in the top 150 px, logo included** (of 1920): Instagram lays the account name over it (owner, 24 Dec 2026, h13-fakhr). Captions start at about 240 px.
+- [ ] **Nothing in the top 150 px, logo included** (of 1920): Instagram lays the account name over it (owner, 24 Dec 2026, h13-fakhr).
+- [ ] **Captions sit around the middle of the screen, not at the top** (owner, 26 Dec 2026, h14-walad: "peoples eyes don't
+      naturally go up, they like to sit around the middle"). Centre the caption block at about 800 to 1,000 px of 1920, and
+      compose the scene round it: the subject goes above or below the words, never behind them.
 - [ ] **The claim is checked against sources, not just the voice**: grammar against the Arabic (m1 said mashallah is "for the past"
       because شاءَ is past tense, but إِنْ شاءَ اللهُ has the same past form), anything religious against the hadith or tafsir, cited on screen.
 - [ ] **A spoken hook** (owner, 12 Oct 2026): a bold, curiosity-first opening line ("Most people learn Arabic for years before they
