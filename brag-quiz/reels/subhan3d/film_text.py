@@ -98,7 +98,7 @@ for k, a, b, rows in SC:
         y += z * lh + GAP(c)
     body.append(f'<div class="sc" id="s{k}">{h}</div>')
     if k != "26": T(f'tl.to("#s{k}",{{opacity:0,y:-46,duration:.14,ease:"power2.in"}},{b - .14:.3f});')
-body.append('<div class="t hid" id="send" style="top:1015px;font-size:60px;line-height:1.2"><span class="pill">Someone you know is carrying one <span class="w" id="plane">➤</span></span></div>')      # the reason to share, in the middle, while the worries sink (owner, 26 Dec 2026)
+body.append('<div class="t hid" id="send" style="top:1015px;font-size:50px;line-height:1.2"><span class="pill">Someone you know is carrying one <span class="w" id="plane">➤</span></span></div>')      # the reason to share, in the middle, while the worries sink (owner, 26 Dec 2026)
 g0 = at("s5", "every", 1) + .35; IN("#send", g0); T(f'tl.fromTo("#plane",{{x:0}},{{x:18,duration:.30,ease:"power1.inOut",yoyo:true,repeat:5,immediateRender:false}},{g0 + .3:.3f});tl.to("#send",{{opacity:0,y:-30,duration:.16,ease:"power2.in"}},{ST["whale"] - .16:.3f});')
 for i, (w, x, k) in enumerate((("worry", 120, 0), ("fear", 640, .22), ("weakness", 330, .45), ("debt", 760, .7), ("mistakes", 90, .95), ("loss", 560, 1.2))): body.append(f'<div class="sink hid" id="k{i}" style="left:{x}px;top:1130px">{w}</div>'); a_ = at("s5", "above", 1) + k; T(f'tl.fromTo("#k{i}",{{opacity:0}},{{opacity:.8,duration:.3,ease:"power2.out"}},{a_:.3f});tl.fromTo("#k{i}",{{y:0,rotation:{-6 + 3 * i}}},{{y:{520 + 40 * (i % 3)},rotation:{8 - 4 * i},duration:2.6,ease:"power1.in"}},{a_:.3f});tl.to("#k{i}",{{opacity:0,duration:.3,ease:"power2.in"}},{ST["whale"] - .3:.3f});')
 # ---- the sound of the pictures; none of it under the recitation
