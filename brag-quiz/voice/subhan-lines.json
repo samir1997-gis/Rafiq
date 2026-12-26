@@ -117,5 +117,54 @@
   "model": "eleven_v3",
   "stability": 0.0,
   "text": "[whispering, warm] So Allah answered him. [whispering] And that is how We save the believers."
+ },
+ {
+  "file": "s1p",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[whispering] We translate it as 'glory be to Allah'."
+ },
+ {
+  "file": "s1q",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[whispering] But its root..."
+ },
+ {
+  "file": "s1r",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[whispering] ...is the Arabic for SWIMMING. [whispering, softly] Floating."
+ },
+ {
+  "file": "r1p",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[whispering] Then there's Yunus, peace be upon him."
+ },
+ {
+  "file": "r1q",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[whispering, slowly] Inside the WHALE."
+ },
+ {
+  "file": "r1r",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[whispering, slowly] Darkness... upon darkness."
+ },
+ {
+  "file": "r1s",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[whispering] And what does he say?"
  }
 ]
