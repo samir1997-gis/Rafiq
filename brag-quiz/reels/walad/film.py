@@ -350,7 +350,8 @@ if __name__ == "__main__":
     if sys.argv[1] == "--stills":
         for a in sys.argv[2:]: n_, t_ = a.split(":"); run(next(i for i, s in enumerate(shots) if s[0] == n_), float(t_)); render(os.path.join(OUT, f"still-{n_}-{t_}.png"))
     else:
-        i, k = map(int, sys.argv[2].split("/")); d = os.path.join(OUT, "draft") if B.DRAFT else OUT; os.makedirs(d, exist_ok=True)
-        for f in list(range(0, round(J["end"] * 24), 2 if B.DRAFT else 1))[i::k]:
-            j = max(q for q, s in enumerate(shots) if f / 24 >= s[1] - 1e-3); p = os.path.join(d, f"f{f:05d}.png")
+        i, k = map(int, sys.argv[2].split("/")); only = sys.argv[3:]; d = os.path.join(OUT, "draft") if B.DRAFT else OUT; os.makedirs(d, exist_ok=True)
+        sh = lambda f: max(q for q, s in enumerate(shots) if f / 24 >= s[1] - 1e-3)       # --part i/k [places]: one place at a time keeps the memory down
+        for f in [f for f in range(0, round(J["end"] * 24), 2 if B.DRAFT else 1) if not only or WHERE[shots[sh(f)][0]] in only][i::k]:
+            j = sh(f); p = os.path.join(d, f"f{f:05d}.png")
             if not os.path.exists(p): run(j, f / 24 - shots[j][1]); cy.seed = f; render(p)
