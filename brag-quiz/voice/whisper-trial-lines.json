@@ -26,5 +26,19 @@
   "model": "eleven_v3",
   "stability": 0.5,
   "text": "[whispers] You've said SubhanAllah your whole life. But do you know what's hiding inside it? ... [whispers] Under the night. Under the sea. Inside a whale. And from the darkest place on earth, he said it."
+ },
+ {
+  "file": "v4-whisper-more",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[whispering] I've said SubhanAllah my whole life... [whispering] and I only just learned what's hidden inside it. [whispering, slowly] Now I say it when I'm drowning. [whispering] When I can't see a way out. [barely audible whisper] He's above it."
+ },
+ {
+  "file": "v5-half-whisper",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[quiet, half-whispering, late at night] I've said SubhanAllah my whole life... and I only just learned what's hidden inside it. [half-whispering, slowly] Now I say it when I'm drowning. When I can't see a way out. [whispers] He's above it."
  }
 ]
