@@ -77,10 +77,10 @@ def cave():
         sd = -1 if i % 2 == 0 else 1; y_ = 3.3 + (i // 2) * 2.25; x_ = sd * (1.38 + .05 * (i // 2)); gz = float(hz(np.array(x_), np.array(y_))); [inst("cave", q, x_, y_, gz - z0 * S / h0, S / h0, sd * .4 + r.uniform(-.2, .2)) for q, _ in T]
         fm = D.materials.new("flame"); n = N(fm); k = n("Value"); W.out(n, n("Emission", i={"Color": (1, .50, .15, 1), "Strength": k})); bpy.ops.mesh.primitive_uv_sphere_add(radius=.05, location=(x_, y_, gz + S * .42)); b = bpy.context.object; b.scale = (1, 1, 1.8); b.data.materials.append(fm); b.visible_shadow = False; put("cave", b); l = put("cave", lamp("ll", "POINT", energy=0, color=(1, .55, .22), shadow_soft_size=.07)); l.location = (x_, y_, gz + S * .42); lan.append((k.node, l, r.uniform(0, 6)))
     IN = []
-    for y_, z_, e in ((MOUTH + 2.2, 1.7, 1.0), (MOUTH + 5.0, 1.4, 1.3)): l = put("cave", lamp("deep", "POINT", energy=0, color=(1, .62, .28), shadow_soft_size=.5)); l.location = (0, y_, z_); IN.append((l, e))
+    for y_, z_, e in ((MOUTH + 2.2, 2.6, .75), (MOUTH + 5.0, 1.6, .9), (MOUTH + 8.5, 1.2, .8), (MOUTH + 11.0, 1.0, .5)): l = put("cave", lamp("deep", "POINT", energy=0, color=(1, .62, .28), shadow_soft_size=.5)); l.location = (0, y_, z_); IN.append((l, e))
     g = D.materials.new("cglow"); n = N(g); tc = n("TexCoord", 3); k = n("Value"); e = n("MapRange", interpolation_type="SMOOTHERSTEP", i={"Value": n("VectorMath", 1, operation="LENGTH", i={0: tc}), "From Max": 1.0, "To Min": 1.0, "To Max": 0.0}); W.out(n, n("AddShader", i={0: n("BsdfTransparent"), 1: n("Emission", i={"Color": (1, .62, .25, 1), "Strength": n("Math", operation="MULTIPLY", i={0: n("Math", operation="POWER", i={0: e, 1: 1.7}), 1: k})})})); h = put("cave", mesh("chalo", [(-1, 0, -1), (1, 0, -1), (1, 0, 1), (-1, 0, 1)], [[0, 1, 2, 3]], g)); h.location = (0, MOUTH + 4.4, 1.9); h.scale = (3.4, 1, 3.6); h.visible_shadow = False
     men = []                                                                          # the young men, only ever from behind
-    for i, (x_, y0, s_) in enumerate(((-.55, 1.9, 1.0), (.50, .9, .97), (-.15, 3.3, 1.02), (.15, -.5, .99))):
+    for i, (x_, y0, s_) in enumerate(((-.95, 1.9, 1.0), (.90, .9, .97), (-.10, 3.6, 1.02), (.05, -.7, .99))):
         e = put("cave", link(D.objects.new("youth", None))); e.scale = (s_,) * 3
         for o in [o for o in W.MAN[1:] if o.name not in ("defaultMaterial", "defaultMaterial.001")]: c = link(D.objects.new("c", o.data)); c.matrix_local = o.matrix_local; c.parent = e
         men.append((e, x_, y0, 1.7 * i))
@@ -91,10 +91,10 @@ def set_cave(P, t, lit, inside, walk=None):
     """lit: ten numbers 0-1; inside: the light in the cave; walk: metres the young men have gone, None = not there."""
     for (k, l, ph), q in zip(P["lan"], lit): fl = 1 + .10 * np.sin(t * 11 + ph) + .06 * np.sin(t * 23 + 2 * ph); k.outputs[0].default_value = 46 * q * fl; l.data.energy = 42 * q * fl
     for l, e in P["IN"]: l.data.energy = 620 * e * inside
-    P["glow"].outputs[0].default_value = .22 * inside
+    P["glow"].outputs[0].default_value = .05 * inside
     for e, x, y0, ph in P["men"]:
         show(e, walk is not None)
-        if walk is not None: y = y0 + walk; e.location = (x * (1 - .35 * sm(8, 15, y)), y, .02 + .022 * abs(np.sin(2.9 * walk + ph))); e.rotation_euler = (-.03, .022 * np.sin(2.9 * walk + ph), np.pi + .05 * np.sin(1.4 * walk + ph))
+        if walk is not None: y = y0 + walk; e.location = (x * (1 - .15 * sm(8, 15, y)), y, .02 + .022 * abs(np.sin(2.9 * walk + ph))); e.rotation_euler = (-.03, .022 * np.sin(2.9 * walk + ph), np.pi + .05 * np.sin(1.4 * walk + ph))
 W.MAKE.update(valley=valley, cave=cave); WHERE = dict(fight="valley", left="cave", hook="cave", rain="valley", green="valley", gold="valley", lord="valley", ask="cave", deco="valley", dust="valley", young="cave", dua="cave", kahf="cave", ten="cave", end="cave")
 def scene(shot, t, T, at):
     """at(name): seconds from the start of this shot to a named moment of times.json."""
@@ -116,7 +116,7 @@ def scene(shot, t, T, at):
         elif shot == "left": lit = [float(eo(t - at("tenb") - .07 * i, .20)) if t > at("tenb") + .07 * i else 0 for i in range(10)]; night(); man(0, 1.0); cam = ((mix(.25, .10, k), mix(-5.2, -4.4, k), 1.35), (0, 14, mix(7.6, 7.3, k)), 25)
         elif shot == "ask": lit = [e("first", .35) if i < 2 else 0 for i in range(10)]; night(.8, .9); cam = ((mix(-.5, -.2, k), mix(-1.9, -.9, k), .95), (0, 14, mix(6.8, 6.4, k)), 25)
         elif shot == "young": lit = [.8] * 10; ins = .20; night(.9); walk = 1.75 * t - 1.2; cam = ((mix(.9, .6, k), mix(-5.6, -4.6, k), 1.5), (0, 14, mix(7.4, 7.1, k)), 25)
-        elif shot == "dua": lit = [.8] * 10; ins = mix(.20, 1.0, k); night(.9); T0 = at("youngT"); walk = 1.75 * T0 - 1.2 + .80 * t + .95 * (1 - np.exp(-t)) * 1.0; cam = ((mix(.5, 0, k), mix(-2.6, 3.0, k), mix(1.5, 1.45, k)), (0, 16, mix(7.0, 6.4, k)), mix(25, 24, k))
+        elif shot == "dua": lit = [.8] * 10; ins = mix(.20, 1.0, k); night(.9); T0 = at("youngT"); walk = 1.75 * T0 - 1.2 + .42 * t + 1.33 * (1 - np.exp(-t)); cam = ((mix(.5, 0, k), mix(-2.6, 3.0, k), mix(1.5, 1.45, k)), (0, 16, mix(7.0, 6.4, k)), mix(25, 24, k))
         elif shot == "kahf": ins = mix(.35, 1.5, e("cave", .45, .05)); lit = [.35] * 10; night(.6, .8); cam = ((0, mix(5.2, 6.6, k), 1.4), (0, 16, mix(6.3, 6.1, k)), 23)
         elif shot == "ten": lit = [float(eo(t - at("count") - .16 * i, .22)) if t > at("count") + .16 * i else 0 for i in range(10)]; ins = .9; night(); cam = ((mix(0, .15, k), mix(-2.4, -3.6, k), mix(1.5, 1.9, k)), (0, 14, mix(6.9, 7.4, k)), 25)
         else: lit = [1] * 10; ins = .9; night(); man(0, .9); cam = ((mix(.15, 0, k), mix(-4.0, -5.4, k), mix(1.5, 1.35, k)), (0, 14, mix(7.2, 7.6, k)), 25)
