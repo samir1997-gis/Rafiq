@@ -166,5 +166,54 @@
   "model": "eleven_v3",
   "stability": 0.0,
   "text": "[whispering] And what does he say?"
+ },
+ {
+  "file": "h1bx",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[whispering] I've said SubhanAllah my whole life... [whispering, intrigued] and I only just learned what's hidden inside it. ... ... [long pause] [whispering] Okay."
+ },
+ {
+  "file": "s1px",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[whispering] We translate it as 'glory be to Allah'. ... ... [long pause] [whispering] Okay."
+ },
+ {
+  "file": "r1qx",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[whispering, slowly] Inside the WHALE. ... ... [long pause] [whispering] Okay."
+ },
+ {
+  "file": "r1rx",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[whispering, slowly] Darkness... upon darkness. ... ... [long pause] [whispering] Okay."
+ },
+ {
+  "file": "a2cx",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[whispering, warm] So Allah answered him. [whispering] And that is how We save the believers. ... ... [long pause] [whispering] Okay."
+ },
+ {
+  "file": "e3x",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[barely audible whisper] He's above it. SubhanAllah. ... ... [long pause] [whispering] Okay."
+ },
+ {
+  "file": "wsabahax",
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "model": "eleven_multilingual_v2",
+  "stability": 0.5,
+  "text": "سَبَحَ. ... سَبَحَ."
  }
 ]
