@@ -95,7 +95,7 @@ def set_cave(P, t, lit, inside, walk=None):
     for e, x, y0, ph in P["men"]:
         show(e, walk is not None)
         if walk is not None: y = y0 + walk; e.location = (x * (1 - .15 * sm(8, 15, y)), y, .02 + .022 * abs(np.sin(2.9 * walk + ph))); e.rotation_euler = (-.03, .022 * np.sin(2.9 * walk + ph), np.pi + .05 * np.sin(1.4 * walk + ph))
-W.MAKE.update(valley=valley, cave=cave); WHERE = dict(fight="valley", left="cave", hook="cave", rain="valley", green="valley", gold="valley", lord="valley", ask="cave", deco="valley", dust="valley", young="cave", dua="cave", kahf="cave", ten="cave", end="cave")
+W.MAKE.update(valley=valley, cave=cave); WHERE = dict(fight="valley", left="cave", hook="cave", rain="valley", green="valley", gold="valley", lord="valley", ask="cave", mind="cave", deco="valley", dust="valley", young="cave", dua="cave", kahf="cave", ten="cave", end="cave")
 def scene(shot, t, T, at):
     """at(name): seconds from the start of this shot to a named moment of times.json."""
     show(B.manO, False); B.fill.energy = 0; g = WHERE[shot]; P = W.place(g); k = io(t, T); e = lambda name, d, k0=0: float(eo(t - at(name) + k0, d)) if t > at(name) - k0 else 0.0
@@ -115,12 +115,15 @@ def scene(shot, t, T, at):
         if shot == "hook": s0 = at("ten"); lit = [1.0 if t < .02 else float(np.clip(1.15 - .30 * e("which", .25, .02) * (1 + .0 * i) - 3 * max(0, t - at("which") - .10 - .045 * (9 - i)), 0, 1)) for i in range(10)]; night(); man(0, .9 + .10 * k); cam = ((mix(.25, .10, k), mix(-5.4, -4.2, k), 1.35), (0, 14, mix(7.6, 7.2, k)), 25)
         elif shot == "left": lit = [float(eo(t - at("tenb") - .07 * i, .20)) if t > at("tenb") + .07 * i else 0 for i in range(10)]; night(); man(0, 1.0); cam = ((mix(.25, .10, k), mix(-5.2, -4.4, k), 1.35), (0, 14, mix(7.6, 7.3, k)), 25)
         elif shot == "ask": lit = [e("first", .35) if i < 2 else 0 for i in range(10)]; night(.8, .9); cam = ((mix(-.5, -.2, k), mix(-1.9, -.9, k), .95), (0, 14, mix(6.8, 6.4, k)), 25)
+        elif shot == "mind": lit = [1.0] * 10; ins = .5; night(); man(-.50, 1.0); cam = ((mix(.30, .10, k), mix(-4.6, -5.0, k), 1.38), (0, 14, mix(7.4, 7.6, k)), 25)    # he stands there, and the one who came to mind walks up beside him
         elif shot == "young": lit = [.8] * 10; ins = .20; night(.9); walk = 1.75 * t - 1.2; cam = ((mix(.9, .6, k), mix(-5.6, -4.6, k), 1.5), (0, 14, mix(7.4, 7.1, k)), 25)
         elif shot == "dua": lit = [.8] * 10; ins = mix(.20, 1.0, k); night(.9); T0 = at("youngT"); walk = 1.75 * T0 - 1.2 + .42 * t + 1.33 * (1 - np.exp(-t)); cam = ((mix(.5, 0, k), mix(-2.6, 3.0, k), mix(1.5, 1.45, k)), (0, 16, mix(7.0, 6.4, k)), mix(25, 24, k))
         elif shot == "kahf": ins = mix(.35, 1.5, e("cave", .45, .05)); lit = [.35] * 10; night(.6, .8); cam = ((0, mix(5.2, 6.6, k), 1.4), (0, 16, mix(6.3, 6.1, k)), 23)
         elif shot == "ten": lit = [float(eo(t - at("count") - .16 * i, .22)) if t > at("count") + .16 * i else 0 for i in range(10)]; ins = .9; night(); cam = ((mix(0, .15, k), mix(-2.4, -3.6, k), mix(1.5, 1.9, k)), (0, 14, mix(6.9, 7.4, k)), 25)
         else: lit = [1] * 10; ins = .9; night(); man(0, .9); cam = ((mix(.15, 0, k), mix(-4.0, -5.4, k), mix(1.5, 1.35, k)), (0, 14, mix(7.2, 7.6, k)), 25)
-        set_cave(P, t, lit, ins, walk); p, a, mm = cam; look(p, a, mm, (0, 14, 2) if shot == "kahf" else (0, 6, 1.5), 4, t, .010)
+        set_cave(P, t, lit, ins, walk); p, a, mm = cam
+        if shot == "mind": a_ = float(eo(t - at("mind") + .25, 1.5)) if t > at("mind") - .25 else 0; o = P["men"][1][0]; show(o, a_ > 0); w_ = 3.6 * a_; o.location = (.52 + .5 * (1 - a_), -2.6 + w_, .02 + .022 * abs(np.sin(2.9 * w_))); o.rotation_euler = (-.03, .022 * np.sin(2.9 * w_), np.pi + .10 * (1 - a_))
+        look(p, a, mm, (0, 14, 2) if shot == "kahf" else (0, 6, 1.5), 4, t, .010)
 if __name__ == "__main__":
     SH = {}                                                                            # shot → its length and its moments; what both versions share is rendered once
     for v in "ab":

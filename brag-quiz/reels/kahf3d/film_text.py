@@ -13,7 +13,7 @@ def load(f, *af): return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", 
 def lufs(x): return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", subprocess.run(["ffmpeg", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", "ebur128", "-f", "null", "-"], input=np.concatenate([x] * 5).astype(np.float32).tobytes(), capture_output=True).stderr.decode())[-1])
 # line: gap before it, file, tempo (recitation is never sped up), longest pause kept inside it
 VER = os.environ.get("HOOK", "a"); assert VER in "ab"
-ORDER = [*([("h1", .03, "h1", 1.32, .06)] if VER == "a" else [("f1", .03, "f1", 1.18, .06), ("f2", .14, "f2", 1.36, .06)]), ("s1", .20, "s1", 1.26, .08), ("s2", .20, "s2", 1.32, .08), ("s3", .24, "s3", 1.32, .08), ("s4", .20, "s4", 1.30, .10), ("r1", .28, "r1", 1.26, .10), ("q1", .34, "q18010", 1, 9), ("k1", .32, "k1", 1.24, .10),
+ORDER = [*([("h1", .03, "h1", 1.32, .06)] if VER == "a" else [("f1", .03, "f1", 1.18, .06), ("f2", .14, "f2", 1.36, .06)]), ("s1", .20, "s1", 1.26, .08), ("s2", .20, "s2", 1.32, .08), ("s3", .24, "s3", 1.32, .08), ("p1", .20, "p1", 1.24, .10), ("s4", .20, "s4", 1.30, .10), ("r1", .28, "r1", 1.26, .10), ("q1", .34, "q18010", 1, 9), ("k1", .32, "k1", 1.24, .10),
          ("w", .16, "w2", 1, 9), ("k3", .16, "k1", 1.20, .10), ("k2", .22, "k2", 1.30, .08), ("e1", .24, "e1", 1.28, .08)]
 CUT = {"k1": (0, 1.95), "k3": (3.60, 99)}                                             # Callum's "Al-KAHF" goes: Rafiq's voice says the Arabic
 DROP = {}
@@ -38,8 +38,8 @@ for n, gap, src, tempo, keep in ORDER:
     x = x.astype(np.float32); t = np.ceil((t + gap) * FPS - 1e-6) / FPS; L[n] = round(t, 3); W[n] = [(w, float(rm(max(0, s / tempo - a / SR))), float(rm(en / tempo - a / SR))) for w, s, en in WD]; LINES.append((n, x, t)); t += len(x) / SR; E[n] = round(t, 3)
 END = np.ceil((t + .8) * FPS) / FPS; snap = lambda v: round(round(v * FPS) / FPS, 4)
 def at(k, key, nth=0): h = [s for w, s, e in W[k] if re.sub(r"[^a-z'0-9]", "", w.lower()).startswith(key)]; assert h, (k, key, W[k]); return round(L[k] + h[nth], 3)
-SHOTS = [*([("hook", 0)] if VER == "a" else [("fight", 0), ("left", at("f2", "and") - .10)]), ("rain", L["s1"] - .12), ("green", L["s2"] - .12), ("gold", at("s2", "treasure") - .14), ("lord", at("s2", "and", 1) - .12), ("ask", L["s3"] - .14), ("deco", L["s4"] - .12), ("dust", at("s4", "and") - .12), ("young", L["r1"] - .16), ("dua", L["q1"] - .18), ("kahf", L["k1"] - .14), ("ten", L["k2"] - .12), ("end", L["e1"] - .12)]
-SHOTS = [[k, snap(v)] for k, v in SHOTS]; ST = dict(map(tuple, SHOTS)); AT = dict(**(dict(ten=at("h1", "ten"), which=at("h1", "which")) if VER == "a" else dict(fight=at("f1", "fight"), away=at("f2", "away") - .15, tenb=at("f2", "ten") - .10)), rain=at("s1", "rain") - .05, grow=at("s2", "grow") - .10, palm=at("s2", "green") - .25, lord=at("s2", "lord") - .10, first=at("s3", "first") - .05, dust=at("s4", "dust") - .10, cave=at("k3", "cave") - .05, count=at("k2", "first") - .05)
+SHOTS = [*([("hook", 0)] if VER == "a" else [("fight", 0), ("left", at("f2", "and") - .10)]), ("rain", L["s1"] - .12), ("green", L["s2"] - .12), ("gold", at("s2", "treasure") - .14), ("lord", at("s2", "and", 1) - .12), ("ask", L["s3"] - .14), ("mind", L["p1"] - .12), ("deco", L["s4"] - .12), ("dust", at("s4", "and") - .12), ("young", L["r1"] - .16), ("dua", L["q1"] - .18), ("kahf", L["k1"] - .14), ("ten", L["k2"] - .12), ("end", L["e1"] - .12)]
+SHOTS = [[k, snap(v)] for k, v in SHOTS]; ST = dict(map(tuple, SHOTS)); AT = dict(**(dict(ten=at("h1", "ten"), which=at("h1", "which")) if VER == "a" else dict(fight=at("f1", "fight"), away=at("f2", "away") - .15, tenb=at("f2", "ten") - .10)), rain=at("s1", "rain") - .05, grow=at("s2", "grow") - .10, palm=at("s2", "green") - .25, lord=at("s2", "lord") - .10, first=at("s3", "first") - .05, mind=at("p1", "mind"), dust=at("s4", "dust") - .10, cave=at("k3", "cave") - .05, count=at("k2", "first") - .05)
 json.dump({"shots": SHOTS, "end": END, "at": AT}, open(os.path.join(OUT, f"times-{VER}.json"), "w"))
 # ---- the words: scene, from, to, rows of (html, size, class, when, how)
 SAW = '<span class="aw" style="font-size:1.05em;vertical-align:-.04em">ﷺ</span>'
@@ -57,7 +57,9 @@ SC = [*HOOKS[VER](),
  ("6", ST["gold"], ST["lord"], [("TREASURE", 200, "g", at("s2", "treasure"), "pop"), ("will FOLLOW him", 116, "", at("s2", "follow"), ""), SRC("Sahih Muslim 2937", at("s2", "treasure"))]),
  ("7", ST["lord"], ST["ask"], [("And he’ll say…", 104, "", at("s2", "and", 1), ""), ("“I’m your LORD”", 128, "rd", at("s2", "lord") - .25, "slam")]),
  ("8", ST["ask"], at("s3", "scholars") - .06, [("So how do", 100, "", L["s3"], ""), ("TEN AYAT", 190, "g", at("s3", "ten"), "pop"), ("protect you?", 120, "", at("s3", "protect"), "")]),
- ("9", at("s3", "scholars") - .06, ST["deco"], [("Scholars say: they", 92, "", at("s3", "scholars"), ""), ("show you the TRUTH", 100, "", at("s3", "show"), ""), ("FIRST", 220, "g", at("s3", "first"), "pop"), SRC("al-Nawawi on Sahih Muslim 809", at("s3", "scholars"))]),
+ ("9", at("s3", "scholars") - .06, ST["mind"], [("Scholars say: they", 92, "", at("s3", "scholars"), ""), ("show you the TRUTH", 100, "", at("s3", "show"), ""), ("FIRST", 220, "g", at("s3", "first"), "pop"), SRC("al-Nawawi on Sahih Muslim 809", at("s3", "scholars"))]),
+ ("9b", ST["mind"], at("p1", "make") - .06, [("Who came to", 104, "", L["p1"], ""), ("your MIND", 200, "g", at("p1", "mind") - .15, "pop"), ("just now?", 120, "", at("p1", "just"), "")]),
+ ("9c", at("p1", "make") - .06, ST["deco"], [("Make sure", 104, "", at("p1", "make"), ""), ("THEY KNOW", 184, "g", at("p1", "they"), "pop"), ("these ten too", 112, "", at("p1", "these"), ""), ('<span class="w" id="send">Send it to them <span id="plane">➤</span></span>', 60, "", at("p1", "ten"), "")]),
  ("10", ST["deco"], at("s4", "test") - .30, [("All of this?", 116, "", L["s4"], ""), ("Just DECORATION", 124, "g", at("s4", "just"), "pop"), SRC("Al-Kahf 18:7", at("s4", "just"))]),
  ("11", at("s4", "test") - .30, ST["dust"], [("A TEST", 240, "g", at("s4", "test") - .10, "pop"), SRC("Al-Kahf 18:7", at("s4", "test") - .10)]),
  ("12", ST["dust"], ST["young"], [("And one day, Allah", 100, "", at("s4", "and"), ""), ("turns it all to", 100, "", at("s4", "turns"), ""), ("DUST", 270, "rd", at("s4", "dust"), "slam"), SRC("Al-Kahf 18:8", at("s4", "dust"))]),
@@ -98,6 +100,9 @@ for k, a, b, rows in SC:
         y += z * lh + GAP(c)
     body.append(f'<div class="sc" id="s{k}">{h}</div>')
     if k != "22": T(f'tl.to("#s{k}",{{opacity:0,y:-46,duration:.14,ease:"power2.in"}},{b - .14:.3f});')
+body.append('<div class="t hid" id="guess" style="top:470px;font-size:68px;line-height:1.2">Comment your guess <span class="w" id="gh">👇</span></div>')      # the reason to comment, over the whole rehook
+g0 = at("r1", "ten") + .25; IN("#guess", g0); T(f'tl.fromTo("#gh",{{y:0}},{{y:14,duration:.28,ease:"power1.inOut",yoyo:true,repeat:7,immediateRender:false}},{g0 + .35:.3f});tl.to("#guess",{{opacity:0,y:-46,duration:.14,ease:"power2.in"}},{ST["dua"] - .14:.3f});')
+T(f'tl.fromTo("#plane",{{x:0}},{{x:18,duration:.30,ease:"power1.inOut",yoyo:true,repeat:3,immediateRender:false}},{at("p1", "ten") + .3:.3f});')
 T(f'tl.fromTo("#hand",{{y:0}},{{y:16,duration:.28,ease:"power1.inOut",yoyo:true,repeat:3,immediateRender:false}},{at("e1", "comment") + .3:.3f});')
 # ---- the sound of the pictures; none of it under the recitation
 for k, v in SHOTS[1:]:
