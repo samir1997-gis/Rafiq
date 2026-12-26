@@ -1,0 +1,30 @@
+[
+ {
+  "file": "v0-plain",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "You've said SubhanAllah your whole life. But do you know what's hiding inside it? ... Under the night. Under the sea. Inside a whale. And from the darkest place on earth, he said it."
+ },
+ {
+  "file": "v1-hushed",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[hushed, close to the mic, slightly whispering] You've said SubhanAllah your whole life. But do you know what's hiding inside it? ... [hushed, slightly whispering] Under the night. Under the sea. Inside a whale. And from the darkest place on earth, he said it."
+ },
+ {
+  "file": "v2-soft",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[speaking softly, breathy, intimate] You've said SubhanAllah your whole life. But do you know what's hiding inside it? ... [softer, breathy] Under the night. Under the sea. Inside a whale. And from the darkest place on earth, he said it."
+ },
+ {
+  "file": "v3-whisper",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[whispers] You've said SubhanAllah your whole life. But do you know what's hiding inside it? ... [whispers] Under the night. Under the sea. Inside a whale. And from the darkest place on earth, he said it."
+ }
+]
