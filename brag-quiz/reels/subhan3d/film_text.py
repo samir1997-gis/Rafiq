@@ -11,13 +11,15 @@ MID = 850                                                                       
 def load(f, *af): return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f, *(["-af", ",".join(af)] if af else []), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).copy()
 def lufs(x): return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", subprocess.run(["ffmpeg", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", "ebur128", "-f", "null", "-"], input=np.concatenate([x] * 5).astype(np.float32).tobytes(), capture_output=True).stderr.decode())[-1])
 # line: gap before it, file, tempo (recitation is never sped up), longest pause kept inside it
-ORDER = [("h1", 0.03, "h1b", 1.28, 0.13), ("s1", 0.21, "s1", 1.35, 0.08), ("ws", 0.12, "wsabaha", 1, 9), ("s1b", 0.11, "s1", 1.33, 0.1), ("s2", 0.2, "s2", 1.33, 0.07), ("q1", 0.22, "q21033", 1, 9), ("s3", 0.18, "s3", 1.28, 0.07), ("s4", 0.21, "s4", 1.3, 0.12), ("s5", 0.21, "s5", 1.35, 0.12),
-         ("r1", 0.28, "r1", 1.3, 0.16), ("q2", 0.27, "q21087", 1, 9), ("wk", 0.27, "wsubhanaka", 1, 9), ("a1", 0.14, "a1", 1.28, 0.06), ("a2", 0.24, "a2c", 1.28, 0.13), ("e1", 0.24, "e1", 1.3, 0.14), ("e2", 0.18, "e2", 1.28, 0.13), ("e3", 0.24, "e3", 1.22, 0.18)]
-CUT = {"s1": (0, 6.12), "s1b": (6.12, 99)}                                             # "its root… سَبَحَ …is the Arabic for swimming": Rafiq's voice says the Arabic
+T_ = 1.10                                                                              # barely quicker than he spoke it; a whisper needs its breaths (owner, 26 Dec 2026)
+ORDER = [("h1", .05, "h1b", T_, .45), ("s1p", .60, "s1p", T_, .35), ("s1q", .50, "s1q", T_, .30), ("ws", .22, "wsabaha", 1, 9), ("s1b", .30, "s1r", T_, .45), ("s2", .60, "s2", T_, .30), ("q1", .45, "q21033", 1, 9), ("s3", .45, "s3", T_, .30), ("s4", .65, "s4", T_, .45), ("s5", .65, "s5", T_, .45),
+         ("r1p", .75, "r1p", T_, .35), ("r1q", .45, "r1q", T_, .35), ("r1r", .50, "r1r", T_, .45), ("r1s", .55, "r1s", T_, .30), ("q2", .55, "q21087", 1, 9), ("wk", .55, "wsubhanaka", 1, 9), ("a1", .35, "a1", T_, .30), ("a2", .65, "a2c", T_, .45), ("e1", .65, "e1", T_, .50), ("e2", .50, "e2", T_, .45), ("e3", .60, "e3", T_, .55)]
+CUT = {}
 DROP, LOUD = {}, {}
 QW = {"q1": [.05, .60, 1.16, 1.74], "q2": [.05, .56, .78, 1.56, 1.86, 2.90, 3.58, 4.46, 5.96, 7.40, 8.60, 9.78, 10.06], "ws": [.0], "wk": [.0]}
-def tight(x, keep):
-    q = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, "same")) < 10 ** (-33 / 20); o, cuts, i, n = [], [], 0, len(x); ed = np.flatnonzero(np.diff(np.r_[0, q.astype(int), 0]))
+def loud(x): return np.percentile(np.sqrt(np.convolve(x ** 2, np.ones(960) / 960, "same")), 90)
+def tight(x, keep):                                                                    # shortens only true silence: a whisper fades far below the voice, so the limit follows the line itself
+    q = np.sqrt(np.convolve(x ** 2, np.ones(960) / 960, "same")) < loud(x) * 10 ** (-40 / 20); o, cuts, i, n = [], [], 0, len(x); ed = np.flatnonzero(np.diff(np.r_[0, q.astype(int), 0]))
     for a, b in zip(ed[::2], ed[1::2]):
         if a > 0 and b < n and b - a > (keep + .04) * SR: h = int(keep * SR / 2); o.append(x[i:a + h]); cuts.append((a + h, b - h)); i = b - h
     o.append(x[i:]); f = 96
@@ -29,22 +31,22 @@ for n, gap, src, tempo, keep in ORDER:
     f = os.path.join(V, src); x = load(f + ".mp3", *([f"atempo={tempo}"] if tempo != 1 else [])); WD = [(str(i), s, s + .3) for i, s in enumerate(QW[n])] if n in QW else json.load(open(f + ".words.json"))
     if n in CUT: c0, c1 = CUT[n]; x = x[int(c0 / tempo * SR):int(c1 / tempo * SR)]; WD = [(w, s - c0, e - c0) for w, s, e in WD if c0 <= s < c1]
     if n in DROP: k, a, k2, b = DROP[n]; at_ = lambda w, i: [s for q, s, e in WD if re.sub(r"\W", "", q.lower()) == w][i]; k0, k1 = max(0, at_(k, a) - .06), at_(k2, b) - .06; x = np.r_[x[:int(k0 / tempo * SR)], x[int(k1 / tempo * SR):]]; WD = [(w, s - (k1 - k0) * (s >= k1), e - (k1 - k0) * (s >= k1)) for w, s, e in WD if not k0 <= s < k1]
-    e = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, "same")); on = np.where(e > 10 ** (-38 / 20))[0]; a, b = max(0, on[0] - int(.02 * SR)), min(len(x), on[-1] + int(.08 * SR)); x, cuts = tight(x[a:b].copy(), keep); f = int(.012 * SR) if n[0] != "q" else int(.004 * SR); rm = lambda s: max(0, s - sum((min(v, s * SR) - u) / SR for u, v in cuts if s * SR > u))
+    e = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, "same")); on = np.where(e > loud(x) * 10 ** (-42 / 20))[0]; a, b = max(0, on[0] - int(.04 * SR)), min(len(x), on[-1] + int(.16 * SR)); x, cuts = tight(x[a:b].copy(), keep); f = int(.03 * SR) if n[0] != "q" else int(.004 * SR); rm = lambda s: max(0, s - sum((min(v, s * SR) - u) / SR for u, v in cuts if s * SR > u))
     x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); x *= 10 ** (((-16.5 if n[0] == "q" else -17) - lufs(x)) / 20); 
     for w, i, db in LOUD.get(n, ()): u, v = [(max(0, rm(max(0, s / tempo - a / SR)) - .05), rm(en / tempo - a / SR) + .10) for q, s, en in WD if re.sub(r"\W", "", q.lower()).startswith(w)][i]; g_ = np.interp(np.arange(len(x)) / SR, [u, u + .06, v - .06, v], [0, db, db, 0]); x *= 10 ** (g_ / 20)
     x = x.astype(np.float32); t = np.ceil((t + gap) * FPS - 1e-6) / FPS; L[n] = round(t, 3); W[n] = [(w, float(rm(max(0, s / tempo - a / SR))), float(rm(en / tempo - a / SR))) for w, s, en in WD]; LINES.append((n, x, t)); t += len(x) / SR; E[n] = round(t, 3)
 A2N = 0 if [w for w, *_ in W["a2"]][0].lower() != "and" else 1
 END = np.ceil((t + .8) * FPS) / FPS; snap = lambda v: round(round(v * FPS) / FPS, 4)
 def at(k, key, nth=0): h = [s for w, s, e in W[k] if re.sub(r"[^a-z'0-9]", "", w.lower()).startswith(key)]; assert h, (k, key, W[k]); return round(L[k] + h[nth], 3)
-SHOTS = [("hook", 0), ("glory", L["s1"] - .12), ("swim", L["s1b"] - .10), ("orbit", L["s2"] - .14), ("swimmer", L["s4"] - .14), ("above", L["s5"] - .14), ("whale", L["r1"] - .18), ("dark", at("r1", "darkness") - .14), ("lift", L["wk"] - .18), ("dawn", L["a2"] - .14), ("beauty", L["e1"] - .16), ("drown", at("e1", "now") - .14), ("end", L["e3"] - .16)]
+SHOTS = [("hook", 0), ("glory", L["s1p"] - .20), ("swim", L["s1b"] - .15), ("orbit", L["s2"] - .25), ("swimmer", L["s4"] - .28), ("above", L["s5"] - .28), ("whale", L["r1p"] - .35), ("dark", L["r1r"] - .20), ("lift", L["wk"] - .25), ("dawn", L["a2"] - .28), ("beauty", L["e1"] - .28), ("drown", at("e1", "now") - .14), ("end", L["e3"] - .26)]
 SHOTS = [[k, snap(v)] for k, v in SHOTS]; ST = dict(map(tuple, SHOTS)); AT = {}
 json.dump({"shots": SHOTS, "end": END, "at": AT}, open(os.path.join(OUT, "times.json"), "w"))
 # ---- the words: scene, from, to, rows of (html, size, class, when, how)
 Q1 = ["كُلٌّ", "فِى", "فَلَكٍ", "يَسْبَحُونَ"]; Q2 = ["فَنَادَىٰ", "فِى", "ٱلظُّلُمَـٰتِ", "أَن", "لَّآ", "إِلَـٰهَ", "إِلَّآ", "أَنتَ", "سُبْحَـٰنَكَ", "إِنِّى", "كُنتُ", "مِنَ", "ٱلظَّـٰلِمِينَ"]; q = lambda Q, k, a, b, z: (Q[a:b], z, "q", [str(i) for i in range(a, b)], k); SRC = lambda w, t: (w, 42, "src", t, "")
 SC = [("0", 0, at("h1", "and") - .06, [("I’ve said", 96, "", None, ""), ("سُبْحَانَ ٱللَّه", 210, "ar g", at("h1", "sub"), "pulse"), ("my whole life…", 96, "", at("h1", "my"), "pulse")]),
  ("1", at("h1", "and") - .06, ST["glory"], [("and I only just learned", 80, "", at("h1", "and"), ""), ("what’s HIDDEN", 142, "g", at("h1", "hidden") - .25, "pop"), ("inside it", 110, "", at("h1", "inside"), "")]),
- ("2", ST["glory"], at("s1", "but") - .06, [("We translate it as", 90, "", L["s1"], ""), ("“glory be to Allah”", 104, "", at("s1", "glory"), "")]),
- ("3", at("s1", "but") - .06, ST["swim"], [("But its ROOT", 116, "", at("s1", "but"), ""), ("س  ب  ح", 230, "ar g", at("s1", "root"), "pop"), ("سَبَحَ", 150, "ar", L["ws"], "")]),
+ ("2", ST["glory"], L["s1q"] - .10, [("We translate it as", 90, "", L["s1p"], ""), ("“glory be to Allah”", 104, "", at("s1p", "glory"), "")]),
+ ("3", L["s1q"] - .10, ST["swim"], [("But its ROOT", 116, "", L["s1q"], ""), ("س  ب  ح", 230, "ar g", at("s1q", "root"), "pop"), ("سَبَحَ", 150, "ar", L["ws"], "")]),
  ("4", ST["swim"], ST["orbit"], [("is the Arabic for", 92, "", L["s1b"], ""), ("SWIMMING", 190, "g", at("s1b", "swimming"), "pop"), ("floating", 120, "", at("s1b", "floating"), "")]),
  ("5", ST["orbit"], L["q1"] - .10, [("Allah uses it for", 92, "", L["s2"], ""), ("the SUN", 170, "g", at("s2", "sun") - .15, "pop"), ("and the MOON", 130, "", at("s2", "and"), "")]),
  ("6", L["q1"] - .10, ST["swimmer"], [q(Q1, "q1", 0, 4, 120), SRC("Al-Anbiya 21:33", L["q1"]), ("Each one, floating", 92, "", L["s3"], ""), ("in its ORBIT", 130, "g", at("s3", "in"), "pop")]),
@@ -53,10 +55,10 @@ SC = [("0", 0, at("h1", "and") - .06, [("I’ve said", 96, "", None, ""), ("سُ
  ("9", ST["above"], at("s5", "you’re" if False else "you're") - .06, [("So when you say", 96, "", L["s5"], ""), ("سُبْحَانَ ٱللَّه", 200, "ar g", at("s5", "sub"), "pop")]),
  ("10", at("s5", "you're") - .06, at("s5", "above", 1) - .06, [("you’re saying: Allah is", 82, "", at("s5", "you're"), ""), ("ABOVE", 250, "g", at("s5", "above"), "pop"), ("it all", 130, "", at("s5", "it"), "")]),
  ("11", at("s5", "above", 1) - .06, ST["whale"], [("Above every FLAW", 112, "", at("s5", "above", 1), ""), ("every PROBLEM", 134, "g", at("s5", "every", 1), "pop")]),
- ("12", ST["whale"], at("r1", "inside") - .06, [("Then there’s YUNUS", 104, "", L["r1"], ""), ('<span style="font-size:1.05em">عليه السلام</span>', 84, "ar", at("r1", "peace"), "")]),
- ("13", at("r1", "inside") - .06, ST["dark"], [("Inside the", 104, "", at("r1", "inside"), ""), ("WHALE", 240, "g", at("r1", "whale"), "pop")]),
- ("14", ST["dark"], at("r1", "and") - .06, [("Darkness", 150, "", at("r1", "darkness"), ""), ("upon DARKNESS", 124, "", at("r1", "upon", 1), "")]),
- ("15", at("r1", "and") - .06, L["q2"] - .06, [("And what does", 100, "", at("r1", "and"), ""), ("he SAY?", 210, "g", at("r1", "say") - .15, "pop")]),
+ ("12", ST["whale"], L["r1q"] - .10, [("Then there’s YUNUS", 104, "", L["r1p"], ""), ('<span style="font-size:1.05em">عليه السلام</span>', 84, "ar", at("r1p", "peace"), "")]),
+ ("13", L["r1q"] - .10, ST["dark"], [("Inside the", 104, "", L["r1q"], ""), ("WHALE", 240, "g", at("r1q", "whale"), "pop")]),
+ ("14", ST["dark"], L["r1s"] - .10, [("Darkness", 150, "", L["r1r"], ""), ("upon DARKNESS", 124, "", at("r1r", "upon"), "")]),
+ ("15", L["r1s"] - .10, L["q2"] - .06, [("And what does", 100, "", L["r1s"], ""), ("he SAY?", 210, "g", at("r1s", "say") - .15, "pop")]),
  ("16", L["q2"] - .06, at("q2", "3") - .06, [q(Q2, "q2", 0, 3, 124), SRC("Al-Anbiya 21:87", L["q2"]), ("He called out in the darkness:", 66, "", L["q2"], "")]),
  ("17", at("q2", "3") - .06, at("q2", "9") - .06, [q(Q2, "q2", 3, 9, 92), SRC("Al-Anbiya 21:87", 0), ("“There is no god but You.", 78, "", at("q2", "4"), ""), ("Glory be to You!", 104, "g", at("q2", "8"), "")]),
  ("18", at("q2", "9") - .06, ST["lift"], [q(Q2, "q2", 9, 13, 112), SRC("Al-Anbiya 21:87", 0), ("I was one of the wrongdoers.”", 70, "", at("q2", "9"), "")]),
