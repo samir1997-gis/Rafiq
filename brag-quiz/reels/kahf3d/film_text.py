@@ -13,7 +13,7 @@ def load(f, *af): return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", 
 def lufs(x): return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", subprocess.run(["ffmpeg", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", "ebur128", "-f", "null", "-"], input=np.concatenate([x] * 5).astype(np.float32).tobytes(), capture_output=True).stderr.decode())[-1])
 # line: gap before it, file, tempo (recitation is never sped up), longest pause kept inside it
 VER = os.environ.get("HOOK", "a"); assert VER in "ab"
-ORDER = [*([("h1", .03, "h1", 1.32, .06)] if VER == "a" else [("f1", .03, "f1", 1.18, .06), ("f2", .16, "f2", 1.30, .07)]), ("s1", .20, "s1", 1.26, .08), ("s2", .20, "s2", 1.32, .08), ("s3", .24, "s3", 1.32, .08), ("s4", .20, "s4", 1.30, .10), ("r1", .28, "r1", 1.26, .10), ("q1", .34, "q18010", 1, 9), ("k1", .32, "k1", 1.24, .10),
+ORDER = [*([("h1", .03, "h1", 1.32, .06)] if VER == "a" else [("f1", .03, "f1", 1.18, .06), ("f2", .14, "f2", 1.36, .06)]), ("s1", .20, "s1", 1.26, .08), ("s2", .20, "s2", 1.32, .08), ("s3", .24, "s3", 1.32, .08), ("s4", .20, "s4", 1.30, .10), ("r1", .28, "r1", 1.26, .10), ("q1", .34, "q18010", 1, 9), ("k1", .32, "k1", 1.24, .10),
          ("w", .16, "w2", 1, 9), ("k3", .16, "k1", 1.20, .10), ("k2", .22, "k2", 1.30, .08), ("e1", .24, "e1", 1.28, .08)]
 CUT = {"k1": (0, 1.95), "k3": (3.60, 99)}                                             # Callum's "Al-KAHF" goes: Rafiq's voice says the Arabic
 DROP = {}
@@ -60,7 +60,7 @@ SC = [*HOOKS[VER](),
  ("9", at("s3", "scholars") - .06, ST["deco"], [("Scholars say: they", 92, "", at("s3", "scholars"), ""), ("show you the TRUTH", 100, "", at("s3", "show"), ""), ("FIRST", 220, "g", at("s3", "first"), "pop"), SRC("al-Nawawi on Sahih Muslim 809", at("s3", "scholars"))]),
  ("10", ST["deco"], at("s4", "test") - .30, [("All of this?", 116, "", L["s4"], ""), ("Just DECORATION", 124, "g", at("s4", "just"), "pop"), SRC("Al-Kahf 18:7", at("s4", "just"))]),
  ("11", at("s4", "test") - .30, ST["dust"], [("A TEST", 240, "g", at("s4", "test") - .10, "pop"), SRC("Al-Kahf 18:7", at("s4", "test") - .10)]),
- ("12", ST["dust"], ST["fooled"], [("And one day, Allah", 100, "", at("s4", "and"), ""), ("turns it all to", 100, "", at("s4", "turns"), ""), ("DUST", 270, "rd", at("s4", "dust"), "slam"), SRC("Al-Kahf 18:8", at("s4", "dust"))]),
+ ("12", ST["dust"], ST["young"], [("And one day, Allah", 100, "", at("s4", "and"), ""), ("turns it all to", 100, "", at("s4", "turns"), ""), ("DUST", 270, "rd", at("s4", "dust"), "slam"), SRC("Al-Kahf 18:8", at("s4", "dust"))]),
  ("13", ST["young"], at("r1", "it") - .06, [("But", 110, "", L["r1"], ""), ("WHICH TEN?", 178, "g", at("r1", "which"), "slam")]),
  ("14", at("r1", "it") - .06, ST["dua"], [("It starts with", 92, "", at("r1", "it"), ""), ("a few YOUNG MEN", 114, "g", at("r1", "young") - .3, "pop"), ("running to save", 92, "", at("r1", "running"), ""), ("their FAITH", 130, "", at("r1", "faith") - .2, "")]),
  ("15", ST["dua"], at("q1", "6") - .06, [q(0, 6, 92), SRC("Al-Kahf 18:10", L["q1"]), ("The young men took shelter", 76, "", at("q1", "1"), ""), ("in the cave, and said:", 84, "", at("q1", "5"), "")]),

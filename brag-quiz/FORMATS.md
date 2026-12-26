@@ -86,6 +86,8 @@ kind (quiz, root, salah line, data reel, carousel-to-video, edits where it fits)
       (q4-azim opened blank and most TikTok viewers left at 0:01; on 12 Oct 12 of 23 scheduled videos did the same.)
 - [ ] **Captions checked with TypeSafe** (`tools/typesafe-exp/`).
 - [ ] **Nothing in the top 150 px, logo included** (of 1920): Instagram lays the account name over it (owner, 24 Dec 2026, h13-fakhr).
+- [ ] **The order: hook, build, then the rehook about halfway** (owner, 26 Dec 2026, h15-kahf: "there's no point of hooking and then
+      rehooking them straight away because they haven't even lost their attention yet").
 - [ ] **Captions sit around the middle of the screen, not at the top** (owner, 26 Dec 2026, h14-walad: "peoples eyes don't
       naturally go up, they like to sit around the middle"). Centre the caption block at about 800 to 1,000 px of 1920, and
       compose the scene round it: the subject goes above or below the words, never behind them.
