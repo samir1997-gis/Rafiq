@@ -12,8 +12,8 @@ def load(f, *af): return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", 
 def lufs(x): return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", subprocess.run(["ffmpeg", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", "ebur128", "-f", "null", "-"], input=np.concatenate([x] * 5).astype(np.float32).tobytes(), capture_output=True).stderr.decode())[-1])
 # line: gap before it, file, tempo (recitation is never sped up), longest pause kept inside it
 T_ = 1.22                                                                              # a little quicker than he spoke it; a whisper needs its breaths (owner, 26 Dec 2026)
-ORDER = [("h1", 0.05, "h1b", T_, 0.28), ("s1p", 0.51, "s1p", T_, 0.22), ("s1q", 0.42, "s1q", T_, 0.19), ("ws", 0.22, "wsabaha", 1, 9), ("s1b", 0.3, "s1r", T_, 0.28), ("s2", 0.51, "s2", T_, 0.19), ("q1", 0.38, "q21033", 1, 9), ("s3", 0.38, "s3", T_, 0.19), ("s4", 0.55, "s4", T_, 0.28), ("s5", 0.55, "s5", T_, 0.28),
-         ("r1p", 0.64, "r1p", T_, 0.22), ("r1q", 0.38, "r1q", T_, 0.22), ("r1r", 0.42, "r1r", T_, 0.28), ("r1s", 0.47, "r1s", T_, 0.19), ("q2", 0.47, "q21087", 1, 9), ("wk", 0.47, "wsubhanaka", 1, 9), ("a1", 0.3, "a1", T_, 0.19), ("a2", 0.55, "a2c", T_, 0.28), ("e1", 0.55, "e1", T_, 0.31), ("e2", 0.42, "e2", T_, 0.28), ("e3", 0.51, "e3", T_, 0.34)]
+ORDER = [("h1", 0.05, "h1f", T_, 0.28), ("s1p", 0.51, "s1pf", T_, 0.22), ("s1q", 0.42, "s1q", T_, 0.19), ("ws", 0.22, "wsabahaf", 1, 9), ("s1b", 0.3, "s1r", T_, 0.28), ("s2", 0.51, "s2", T_, 0.19), ("q1", 0.38, "q21033", 1, 9), ("s3", 0.38, "s3", T_, 0.19), ("s4", 0.55, "s4", T_, 0.28), ("s5", 0.55, "s5", T_, 0.28),
+         ("r1p", 0.64, "r1p", T_, 0.22), ("r1q", 0.38, "r1qf", T_, 0.22), ("r1r", 0.42, "r1rf", T_, 0.28), ("r1s", 0.47, "r1s", T_, 0.19), ("q2", 0.47, "q21087", 1, 9), ("wk", 0.47, "wsubhanaka", 1, 9), ("a1", 0.3, "a1", T_, 0.19), ("a2", 0.55, "a2f", T_, 0.28), ("e1", 0.55, "e1", T_, 0.31), ("e2", 0.42, "e2f", T_, 0.28), ("e3", 0.51, "e3f", T_, 0.34)]
 CUT = {}
 DROP, LOUD = {}, {}
 QW = {"q1": [.05, .60, 1.16, 1.74], "q2": [.05, .56, .78, 1.56, 1.86, 2.90, 3.58, 4.46, 5.96, 7.40, 8.60, 9.78, 10.06], "ws": [.0], "wk": [.0]}
