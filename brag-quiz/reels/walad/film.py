@@ -95,12 +95,12 @@ class Mountains:
         s.hot = D.materials.new("rock"); rest = lambda n: n("Attribute", 1, attribute_name="rest")
         def wrap(n, c, r, nm):
             c, r, nm = pbrsnow(n, c, r, nm, .62, .74); dd = n("Attribute", 2, attribute_name="dep"); s.k = n("Value"); s.k.default_value = 0; s.glow = n("Math", operation="MULTIPLY", i={0: n("Math", operation="POWER", i={0: dd, 1: 1.6}), 1: s.k}); return c, r, nm
-        m = pbr("mountain", "rock_face_03", 1 / 46, bump=2.4, vec=rest, wrap=wrap, haze=(260, 1900)); n = N.__new__(N); n.t = m.node_tree; b = [x for x in n.t.nodes if x.type == "BSDF_PRINCIPLED"][0]; b.inputs["Emission Color"].default_value = (1, .33, .08, 1); n.t.links.new(s.glow, b.inputs["Emission Strength"])
+        m = pbr("mountain", "rock_face_03", 1 / 46, bump=2.4, vec=rest, wrap=wrap, haze=(260, 1900)); n = N.__new__(N); n.t = m.node_tree; b = [x for x in n.t.nodes if x.type == "BSDF_PRINCIPLED"][0]; b.inputs["Emission Color"].default_value = (1, .24, .04, 1); n.t.links.new(s.glow, b.inputs["Emission Strength"])
         s.o = mesh("mountains", s.V, np.concatenate([inv, *W]), m); attr(s.o, "rest", s.V, "FLOAT_VECTOR"); attr(s.o, "dep", np.concatenate(dep)); s.last = 0
         s.p = np.hypot(s.C[:, 0] / 260, (s.C[:, 1] - 470) / 330)                        # the middle goes first
     def set(s, crack, fall, glow):
         """crack 0-1: the blocks move apart and shiver; fall: seconds of falling (may stand still)."""
-        s.k.node.outputs[0].default_value = 9 * glow; q = (round(crack, 4), round(fall, 4))
+        s.k.node.outputs[0].default_value = 3.2 * glow; q = (round(crack, 4), round(fall, 4))
         if q == s.last: return
         s.last = q; a = np.clip(crack * 1.9 - s.p * .8, 0, 1); t = np.clip(fall - .55 * s.p - .25 * np.abs(s.r[:, 5]), 0, None); hi = np.clip(s.C[:, 2] / 80, .15, 1)
         off = np.stack([s.r[:, 0] * 8 * a + s.r[:, 0] * 11 * t, s.r[:, 1] * 9 * a - 9 * t, (s.r[:, 2] - .6) * 11 * a - (3 + 21 * t) * t * hi], 1); an = s.r[:, 3:5] * (.035 * a + .16 * t * hi)[:, None]
@@ -113,10 +113,10 @@ class Ground:                                                                   
         for side in (-1, 1):
             u = 230 * np.linspace(0, 1, 330) ** 2.1; U, Y = np.meshgrid(u, y, indexing="ij"); X = side * U * (.15 + .85 * np.minimum(1, Y / 40 + U / 30)) + jag(Y); Z = 1.6 * fbm(X / 30, Y / 30, 4, 70) * sm(4, 60, Y) + .16 * fbm(X / 2.2, Y / 2.2, 4, 71) - .0 ; F = gridq(len(u), len(y)); F = F if side > 0 else F[:, ::-1]
             o = put("mount", mesh("half", np.stack([X, Y, Z], -1).reshape(-1, 3), F, m)); z = np.linspace(0, 1, 14); W = np.stack([np.stack([X[0] + side * (.5 * q * (1 + fbm(y / 2, y * 0 + q * 6, 3, 80))), y, Z[0] - 9 * q ** 1.2], -1) for q in z]); w = put("mount", mesh("wall", W.reshape(-1, 3), gridq(14, len(y)), e)); w.parent = o; s.h.append((o, side))
-        g = D.materials.new("deep"); n = N(g); s.k = n("Value"); out(n, n("Emission", i={"Color": (1, .35, .08, 1), "Strength": s.k})); s.fire = put("mount", mesh("fire", [(-9, 0, -7.5), (9, 0, -7.5), (9, 340, -7.5), (-9, 340, -7.5)], [[0, 1, 2, 3]], g))
+        g = D.materials.new("deep"); n = N(g); s.k = n("Value"); out(n, n("Emission", i={"Color": (1, .26, .04, 1), "Strength": s.k})); s.fire = put("mount", mesh("fire", [(-9, 0, -7.5), (9, 0, -7.5), (9, 340, -7.5), (-9, 340, -7.5)], [[0, 1, 2, 3]], g))
     def set(s, k):
         for o, side in s.h: o.location = (side * 1.05 * k, 0, 0); o.rotation_euler = (0, side * .010 * k, 0)
-        s.k.node.outputs[0].default_value = 9 * k
+        s.k.node.outputs[0].default_value = 2.6 * k
 class Rift:                                                                           # the sky: a tear of light, high and far
     def __init__(s):
         r = np.random.default_rng(12); s.S = []; m = D.materials.new("rift"); n = N(m); s.k = n("Value"); out(n, n("Emission", i={"Color": (1, .66, .28, 1), "Strength": s.k}))
@@ -126,13 +126,14 @@ class Rift:                                                                     
                 q = a + r.normal(0, .55); P.append(P[-1] + 14 * np.array([np.cos(q), np.sin(q)]))
                 if gen < 2 and r.random() < .16: line(P[-1], a + r.choice([-1, 1]) * r.uniform(.5, 1.0), L * r.uniform(.22, .45), w * .5, t0 + (i / n_) * .5, gen + 1)
             s.S.append((np.array(P), w, t0, gen))
-        line((-520, 930), -.20, 1080, 24, 0, 0); s.o = []
-        for P, w, t0, g in s.S: k = len(P); s.o.append(put("mount", mesh("rift", np.zeros((2 * k, 3)), gridq(k, 2), m, False)))
+        line((-520, 930), -.20, 1080, 46, 0, 0); h = D.materials.new("riftglow"); n = N(h); a = n("Attribute", 2, attribute_name="ac"); s.k2 = n("Value"); out(n, n("AddShader", i={0: n("BsdfTransparent"), 1: n("Emission", i={"Color": (1, .45, .12, 1), "Strength": n("Math", operation="MULTIPLY", i={0: s.k2, 1: n("Math", operation="POWER", i={0: n("Math", operation="SUBTRACT", use_clamp=True, i={0: 1.0, 1: n("Math", operation="ABSOLUTE", i={0: a})}), 1: 2.2})})})})); s.H = []; s.o = []
+        for P, w, t0, g in s.S: k = len(P); s.o.append(put("mount", mesh("rift", np.zeros((2 * k, 3)), gridq(k, 2), m, False))); o = put("mount", mesh("riftg", np.zeros((2 * k, 3)), gridq(k, 2), h, False)); attr(o, "ac", np.tile([-1.0, 1.0], k)); s.H.append(o)
     def set(s, k):
         s.k.node.outputs[0].default_value = 3.6 * min(1, k * 3)
-        for o, (P, w, t0, g) in zip(s.o, s.S):
-            show(o, k > t0); n = len(P); u = np.linspace(0, 1, n); T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); f = np.clip((k - t0) * 2.2 - u, 0, 1) * (np.sin(np.pi * (u * .96 + .02)) ** .6) * w * (.8 + .25 * np.sin(np.arange(n) * 1.1)); M = np.stack([-T[:, 1], T[:, 0]], 1); a, b = P + M * f[:, None], P - M * f[:, None] * .6
-            V = np.stack([np.stack([a[:, 0], np.full(n, 1500.0), a[:, 1]], 1), np.stack([b[:, 0], np.full(n, 1500.0), b[:, 1]], 1)], 1).reshape(-1, 3); o.data.vertices.foreach_set("co", V.astype(np.float32).ravel()); o.data.update()
+        s.k2.node.outputs[0].default_value = .9 * min(1, k * 3)
+        for o, hh, (P, w, t0, g) in zip(s.o, s.H, s.S):
+            show(o, k > t0); show(hh, k > t0 and g < 2); n = len(P); u = np.linspace(0, 1, n); T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); f = np.clip((k - t0) * 2.2 - u, 0, 1) * (np.sin(np.pi * (u * .96 + .02)) ** .6) * w * (.8 + .25 * np.sin(np.arange(n) * 1.1)); M = np.stack([-T[:, 1], T[:, 0]], 1); a, b = P + M * f[:, None], P - M * f[:, None] * .6
+            V = np.stack([np.stack([a[:, 0], np.full(n, 1500.0), a[:, 1]], 1), np.stack([b[:, 0], np.full(n, 1500.0), b[:, 1]], 1)], 1).reshape(-1, 3); o.data.vertices.foreach_set("co", V.astype(np.float32).ravel()); o.data.update(); ww = f[:, None] * 2 + 55 * np.clip(f[:, None] / 6, 0, 1); a, b = P + M * ww, P - M * ww; V = np.stack([np.stack([a[:, 0], np.full(n, 1501.0 + g), a[:, 1]], 1), np.stack([b[:, 0], np.full(n, 1501.0 + g), b[:, 1]], 1)], 1).reshape(-1, 3); hh.data.vertices.foreach_set("co", V.astype(np.float32).ravel()); hh.data.update()
 class Dust:                                                                           # soft banks of dust at the feet of the mountains
     def __init__(s):
         s.o = []; r = np.random.default_rng(4)
@@ -140,7 +141,7 @@ class Dust:                                                                     
             m = D.materials.new("dust"); n = N(m); tc = n("TexCoord", 3); a = n("Value"); q = n("TexNoise", i={"Vector": n("Mapping", i={"Vector": tc, "Location": (i * 3.7, 0, 0), "Scale": (1.6, 1, 1.6)}), "Scale": 1.5, "Detail": 7.0, "Roughness": .62}); d = n("VectorMath", 1, operation="LENGTH", i={0: tc}); e = n("MapRange", i={"Value": d, "From Min": .15, "From Max": 1.0, "To Min": 1.0, "To Max": 0.0}); f = n("Math", operation="MULTIPLY", use_clamp=True, i={0: n("Math", operation="MULTIPLY", i={0: e, 1: n("MapRange", i={"Value": q, "From Min": .38, "From Max": .72})}), 1: a})
             out(n, n("MixShader", i={0: f, 1: n("BsdfTransparent"), 2: n("AddShader", i={0: n("BsdfDiffuse", i={"Color": (.52, .43, .36, 1)}), 1: n("Emission", i={"Color": (.30, .17, .10, 1), "Strength": .16})})})); o = put("mount", mesh("dust", [(-1, 0, -1), (1, 0, -1), (1, 0, 1), (-1, 0, 1)], [[0, 1, 2, 3]], m)); o.visible_shadow = False; s.o.append((o, a, r.uniform(-300, 300), r.uniform(290, 560), r.uniform(60, 120), r.uniform(0, .6)))
     def set(s, t):
-        for o, a, x, y, z, t0 in s.o: k = max(0, t - t0); show(o, k > 0); g = z * (.35 + 1.0 * (1 - np.exp(-1.1 * k))); o.location = (x, y, g * .35); o.scale = (g * 1.5, 1, g); a.node.outputs[0].default_value = 1.5 * min(1, k * 1.4)
+        for o, a, x, y, z, t0 in s.o: k = max(0, t - t0); show(o, k > 0); g = z * (.35 + 1.0 * (1 - np.exp(-1.1 * k))); o.location = (x, y, g * .35); o.scale = (g * 1.5, 1, g); a.node.outputs[0].default_value = .8 * min(1, k * 1.4)
 class Rocks:                                                                          # boulders thrown down
     def __init__(s, me):
         r = np.random.default_rng(8); s.o = [(inst("mount", me, 0, 0, 0, r.uniform(1.2, 5)), r.uniform(-170, 170), r.uniform(250, 420), r.uniform(70, 190), r.uniform(-14, 14), r.uniform(-34, -8), r.uniform(0, .9), r.uniform(-4, 4, 3)) for _ in range(70)]
@@ -267,12 +268,12 @@ def village():
         for z in (.45, 1.65): box(bm, s_ * .90, 5.40, z, .05, .72, .10)
     put("village", bm_obj("doors", bm, wd))
     L = {"door": put("village", lamp("door", "AREA", shape="RECTANGLE", size=1.4, size_y=2.2, energy=0, color=(1, .66, .32))), "in": put("village", lamp("in", "POINT", energy=0, color=(1, .62, .28), shadow_soft_size=.25))}; L["door"].location = (0, 7.3, 1.35); L["door"].rotation_euler = (np.pi / 2, 0, np.pi); L["in"].location = (0, 8.0, 1.2); L["door"].visible_camera = False
-    g = D.materials.new("gl"); n = N(g); tc = n("TexCoord", 3); k = n("Value"); e = n("MapRange", interpolation_type="SMOOTHERSTEP", i={"Value": n("VectorMath", 1, operation="LENGTH", i={0: tc}), "From Max": 1.0, "To Min": 1.0, "To Max": 0.0}); out(n, n("AddShader", i={0: n("BsdfTransparent"), 1: n("Emission", i={"Color": (1, .62, .25, 1), "Strength": n("Math", operation="MULTIPLY", i={0: n("Math", operation="POWER", i={0: e, 1: 2.0}), 1: k})})})); L["glow"] = k; o = put("village", mesh("halo", [(-1, 0, -1), (1, 0, -1), (1, 0, 1), (-1, 0, 1)], [[0, 1, 2, 3]], g)); o.location = (0, 7.6, 1.3); o.location = (0, 8.6, 1.4); o.scale = (3.4, 1, 3.4); o.visible_shadow = False
+    g = D.materials.new("gl"); n = N(g); tc = n("TexCoord", 3); k = n("Value"); e = n("MapRange", interpolation_type="SMOOTHERSTEP", i={"Value": n("VectorMath", 1, operation="LENGTH", i={0: tc}), "From Max": 1.0, "To Min": 1.0, "To Max": 0.0}); out(n, n("AddShader", i={0: n("BsdfTransparent"), 1: n("Emission", i={"Color": (1, .62, .25, 1), "Strength": n("Math", operation="MULTIPLY", i={0: n("Math", operation="POWER", i={0: e, 1: 2.0}), 1: k})})})); L["glow"] = k; o = put("village", mesh("halo", [(-1, 0, -1), (1, 0, -1), (1, 0, 1), (-1, 0, 1)], [[0, 1, 2, 3]], g)); o.location = (0, 7.6, 1.3); o.location = (0, 8.6, 1.4); o.scale = (1.9, 1, 2.2); o.visible_shadow = False
     for x_, y_, z_ in ((-3.35, 1.0, 2.6), (3.35, -1.5, 2.5)): l = put("village", lamp("torch", "POINT", energy=42, color=(1, .52, .2), shadow_soft_size=.05)); l.location = (x_, y_, z_); bpy.ops.mesh.primitive_uv_sphere_add(radius=.035, location=(x_, y_, z_)); b = bpy.context.object; b.scale = (1, 1, 1.9); b.data.materials.append(flat("tf", (1, .5, .15), e=60)); b.visible_shadow = False; put("village", b); bm = bmesh.new(); rod(bm, (x_ * 1.13, y_, z_ - .32), (x_, y_, z_ - .04), .028, 8); rod(bm, (x_, y_, z_ - .12), (x_, y_, z_ - .03), .055, 10); put("village", bm_obj("tb", bm, flat("iron", (.03, .03, .03), .5, .8)))
-    crowd = []
-    for i, (x_, y_, s_) in enumerate(((-1.55, 3.6, 1.0), (1.45, 3.8, .97), (-2.35, 2.5, 1.03), (2.35, 2.7, 1.0), (-1.3, 1.55, 1.02), (1.75, 1.35, 1.04), (-2.6, .3, .98), (2.7, .1, 1.0), (-.62, 4.3, .95), (.80, 4.45, .96))):
-        e = put("village", link(D.objects.new("crowd", None))); e.location = (x_, y_, .02); yaw = np.pi / 2 + .5 * np.arctan2(x_, 6.5 - y_) + r.normal(0, .12); e.rotation_euler = (0, 0, yaw); e.scale = (s_,) * 3
-        for o in MAN[1:]: c = link(D.objects.new("c", o.data)); c.matrix_local = o.matrix_local; c.parent = e
+    crowd = []                                                                        # her people: no modern headbands
+    for i, (x_, y_, s_) in enumerate(((-1.55, 3.6, 1.0), (1.45, 3.8, .97), (-2.35, 2.5, 1.03), (2.35, 2.7, 1.0), (1.75, 1.35, 1.04), (-2.6, .3, .98), (2.7, .1, 1.0), (-.62, 4.3, .95), (.80, 4.45, .96))):
+        e = put("village", link(D.objects.new("crowd", None))); e.location = (x_, y_, .02); yaw = np.pi + .5 * np.arctan2(x_, 6.5 - y_) + r.normal(0, .12); e.rotation_euler = (0, 0, yaw); e.scale = (s_,) * 3
+        for o in [o for o in MAN[1:] if o.name not in ("defaultMaterial", "defaultMaterial.001")]: c = link(D.objects.new("c", o.data)); c.matrix_local = o.matrix_local; c.parent = e
         crowd.append((e, yaw, r.uniform(0, 6)))
     return dict(L=L, crowd=crowd)
 # ---- 5. the prayer room
@@ -311,29 +312,29 @@ def scene(shot, t, T, at):
         P["sn"].set(t + dict(hook=0, xmas=40, end=80)[shot]); light("night", 62, 52, 2.6, .26, (.014, .030, .066), (.50, .68, 1), 1.0, (.30, .60, 1.3), 1.2)
         if shot == "hook": man(.12, 2.1); look((mix(.55, .40, k), mix(-3.9, -2.6, k), 1.42), (.25, 10, mix(3.05, 2.85, k)), 30, (.1, 2.1, 1.4), 2.4, t, .010)
         elif shot == "xmas": look((mix(-1.2, -.5, k), mix(6.0, 8.0, k), 1.7), (.5, 24, mix(5.6, 5.0, k)), 34, (0, 17, 3), 2.6, t, .010)
-        else: man(.12, mix(7.0, 9.4, t / T)); look((mix(.2, -.1, k), mix(3.4, 1.2, k), mix(1.5, 3.3, k)), (.1, 14, mix(2.7, 3.5, k)), 30, (.1, 8, 1.4), 3.0, t, .010)
+        else: man(.12, 7.2); look((mix(.2, -.1, k), mix(3.6, -.8, k), mix(1.5, 3.3, k)), (.1, 14, mix(2.7, 3.5, k)), 30, (.1, 8, 1.4), 3.0, t, .010)
     elif g == "mount":
         q = dict(crack=0, fall=0, glow=0, sky=0, earth=0); dk = dict(heavy=mix(.95, .75, k), ask=.72, walad=.66, sky=mix(.6, .42, k), split=.40, fall=.44)[shot]; light("storm", 128, 11, 6.2 * dk, .62 * dk, tuple(np.array((.13, .115, .15)) * dk), (1, .60, .34), 1.15, (.95, .92, 1.1), 1.45)
         cam = ((0, -6, 2.4), (0, 300, 92), 32)
-        if shot == "heavy": u = t - at("mountains"); q.update(crack=.55 * float(eo(u, 1.5)) if u > 0 else 0, glow=2.2 * float(eo(u, 1.0)) if u > 0 else 0); v = t - at("collapse"); q.update(fall=max(0, v) * .8); cam = ((mix(-2, 2, k), mix(-9, -3, k), 2.4), (0, 300, mix(100, 86, k)), 32)
-        elif shot == "ask": cam = ((mix(5, 2, k), -5, 2.2), (30, 300, 96), 34)
+        if shot == "heavy": u = t - at("mountains"); q.update(crack=.55 * float(eo(u, 1.5)) if u > 0 else 0, glow=2.2 * float(eo(u, 1.0)) if u > 0 else 0); v = t - at("collapse"); q["crack"] += .25 * float(eo(v, .6)) if v > 0 else 0; q["glow"] += .9 * float(eo(v, .5)) if v > 0 else 0; e = float(eo(t, T)); cam = ((mix(-3, 1, e), mix(-5, -1, e), 2.4), (0, 300, mix(104, 92, e)), mix(26, 37, e))
+        elif shot == "ask": cam = ((mix(-4, -1, k), mix(-5, -3, k), 2.2), (0, 300, 96), mix(33, 36, k))
         elif shot == "walad": u = t - at("walad"); q.update(crack=.32 * float(eo(u, .7)) if u > 0 else 0, glow=1.6 * float(eo(u, .6)) if u > 0 else 0); cam = ((2, mix(-5, -2, k), 2.2), (0, 300, 94), 34)
         elif shot == "sky": u = t - at("tears"); q.update(crack=.35, glow=1.3, sky=float(eo(u, 1.6)) if u > 0 else 0); cam = ((-3, -4, 2.0), (0, 300, mix(125, 150, k)), 32)
-        elif shot == "split": u = t - at("splits"); q.update(crack=.45, glow=1.8, sky=1, earth=float(eo(u, 1.3)) if u > 0 else 0); cam = ((.2, mix(-2.4, -1.0, k), mix(3.6, 4.2, k)), (0, 60, mix(9, 12, k)), 28)
-        else: u = t - at("crashing") + .35; h = at("hold"); f = min(u, h - at("crashing") + .35) if u > 0 else 0; f = f if u < h - at("crashing") + .35 else f + .10 * (1 - np.exp(-4 * (t - h))); q.update(crack=mix(.5, 1, eo(t, 1.0)), glow=2.6, sky=1, earth=1, fall=f * .56); cam = ((mix(0, .6, k), mix(-4, 2, k), mix(2.8, 5.0, k)), (0, 300, mix(92, 100, k)), 30)
-        P["M"].set(q["crack"], q["fall"], q["glow"]); P["g"].set(q["earth"]); P["rf"].set(q["sky"]); P["du"].set(q["fall"] * 1.2); P["rk"].set(q["fall"] * 1.1); hold = shot == "fall" and t > at("hold"); j = .05 * min(1, q["fall"] * 2) * (0 if hold else 1) + .02 * (shot == "split" and q["earth"] > 0 and q["earth"] < 1); p, a, mm = cam; look((p[0] + j * np.sin(t * 61), p[1], p[2] + j * np.sin(t * 73)), a, mm, (0, 200, 40), 8, t, .012)
+        elif shot == "split": u = t - at("splits"); q.update(crack=.45, glow=1.8, earth=float(eo(u, 1.3)) if u > 0 else 0); cam = ((.2, mix(-2.4, -1.0, k), mix(3.6, 4.2, k)), (0, 60, mix(9, 12, k)), 28)
+        else: u = t - at("crashing") + .35; h = at("hold"); f = min(u, h - at("crashing") + .35) if u > 0 else 0; f = f if u < h - at("crashing") + .35 else f + .10 * (1 - np.exp(-4 * (t - h))); q.update(crack=mix(.5, 1, eo(t, 1.0)), glow=2.6, earth=1, fall=f * .56); cam = ((mix(0, .6, k), mix(-4, 2, k), mix(2.8, 5.0, k)), (0, 300, mix(92, 100, k)), 30)
+        P["M"].set(q["crack"], q["fall"], q["glow"]); P["g"].set(q["earth"]); P["rf"].set(q["sky"]); P["du"].set(q["fall"] * 1.2); P["rk"].set(q["fall"] * 1.9); hold = shot == "fall" and t > at("hold"); j = .05 * min(1, q["fall"] * 2) * (0 if hold else 1) + .02 * (shot == "split" and q["earth"] > 0 and q["earth"] < 1); p, a, mm = cam; look((p[0] + j * np.sin(t * 61), p[1], p[2] + j * np.sin(t * 73)), a, mm, (0, 200, 40), 8, t, .012)
     elif g == "valley":
         P["flow"].inputs["Location"].default_value = (0, -.45 * (t + 7), .15 * t)
         for o, p0, t0, d in P["fall"]:
             z = t - at("be") - t0 * .8 if shot == "be" else (9 if shot == "servant" else -1); gz = float(P["hz"](np.array(p0[0] + d[0] * 2), np.array(p0[1] + d[1] * 2))) + .05; o.location = (p0[0] + d[0] * min(z, 1) * 2, p0[1] + d[1] * min(z, 1) * 2, max(gz, p0[2] - 4.4 * z * z)) if z > 0 else tuple(p0)
-        if shot == "palm": light("rise", 140, 9, 1.6, .32, (.10, .14, .21), (1, .72, .48), .9, (.62, .80, 1.2), 1.1); look((mix(1.15, .75, k), mix(-3.6, -2.3, k), mix(1.05, 1.25, k)), (-.05, 6, mix(3.5, 3.6, k)), 27, (-.9, 5.2, 2.5), 4, t, .008)
-        elif shot == "be": f = float(eo(t - at("be"), 1.2)) if t > at("be") else 0; light("rise", 140, mix(9, 14, f), mix(1.6, 6.5, f), mix(.32, .85, f), (.34, .33, .33), (1, .76, .46), 1.1, tuple(mix(np.array((.62, .80, 1.2)), np.array((1.05, 1, .95)), f)), 1.1); look((mix(.75, .55, k), mix(1.6, 2.2, k), mix(.95, 1.1, k)), (-.75, 5.6, mix(4.3, 4.0, k)), 30, (-.6, 5.2, 4), 3, t, .008)
+        if shot == "palm": light("rise", 140, 12, 4.2, .62, (.20, .25, .33), (1, .72, .48), 1.0, (.78, .90, 1.15), 1.1); look((mix(1.15, .75, k), mix(-3.6, -2.3, k), mix(1.05, 1.25, k)), (-.05, 6, mix(3.5, 3.6, k)), 27, (-.9, 5.2, 2.5), 4, t, .008)
+        elif shot == "be": f = float(eo(t - at("be"), 1.2)) if t > at("be") else 0; light("rise", 140, mix(12, 14, f), mix(2.6, 7.5, f), mix(.42, .95, f), (.34, .33, .33), (1, .76, .46), 1.1, tuple(mix(np.array((.62, .80, 1.2)), np.array((1.05, 1, .95)), f)), 1.1); look((mix(.75, .55, k), mix(1.6, 2.2, k), mix(.95, 1.1, k)), (-.75, 5.6, mix(4.3, 4.0, k)), 30, (-.6, 5.2, 4), 3, t, .008)
         else: light("rise", 66, 13, mix(5, 7, k), mix(.75, .95, k), (.42, .38, .33), (1, .76, .46), 1.15, (1.05, 1, .95), 1.15); look((mix(1.6, 1.9, k), mix(-4.2, -5.6, k), mix(1.3, 2.7, k)), (.4, 8, mix(3.6, 4.6, k)), 27, (-.9, 5.2, 2.5), 5, t, .008)
     elif g == "village":
-        L = P["L"]; q = dict(carry=.16, crowd=.30, speaks=.30, first=1.0)[shot]
-        if shot == "speaks": u = t - at("speaks"); q = mix(.30, 1.25, float(eo(u, .5))) if u > 0 else .30
-        if shot == "first": q = mix(1.25, .9, k)
-        L["door"].data.energy = 420 * q; L["in"].data.energy = 120 * q; L["glow"].node.outputs[0].default_value = 1.15 * q; light("night", 215, 34, 1.8, .24, (.03, .035, .05), (.5, .66, 1), 1.0, (.4, .66, 1.2), 1.1)
+        L = P["L"]; q = dict(carry=.22, crowd=.26, speaks=.12, first=1.0)[shot]
+        if shot == "speaks": u = t - at("speaks"); q = mix(.12, 1.6, float(eo(u, .45))) if u > 0 else .12
+        if shot == "first": q = mix(1.6, 1.1, k)
+        L["door"].data.energy = 420 * q; L["in"].data.energy = 120 * q; L["glow"].node.outputs[0].default_value = 2.4 * q; light("night", 215, 34, 3.4, .34, (.03, .035, .05), (.5, .66, 1), 1.0, (.4, .66, 1.2), 1.1)
         for i, (e, yaw, ph) in enumerate(P["crowd"]): show(e, shot != "carry"); e.rotation_euler = (.012 * np.sin(1.3 * t + ph), .012 * np.sin(1.1 * t + 2 * ph), yaw + .05 * np.sin(.9 * t + ph)); 
         if shot == "carry": look((mix(-.5, .0, k), mix(-6.4, -4.4, k), 1.55), (.1, 6, mix(2.75, 2.55, k)), 30, (0, 5, 1.5), 3.2, t, .016)
         elif shot == "crowd": look((mix(.9, .5, k), mix(-3.2, -2.3, k), 1.75), (0, 6, mix(2.8, 2.65, k)), 30, (0, 4, 1.5), 3.2, t, .008)
