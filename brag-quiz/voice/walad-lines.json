@@ -32,14 +32,14 @@
   "voice": "N2lVS1w4EtoT3dr4eOWO",
   "model": "eleven_v3",
   "stability": 0.0,
-  "text": "[storytelling, soft] Go back to a palm tree. Maryam is alone, about to give birth. Her baby has no father. Allah simply said... Be."
+  "text": "[storytelling, soft] Maryam is alone, about to give birth. Her baby has no father. Allah had simply said... Be."
  },
  {
   "file": "s1b",
   "voice": "N2lVS1w4EtoT3dr4eOWO",
   "model": "eleven_v3",
   "stability": 0.5,
-  "text": "[storytelling, soft] Go back to a palm tree. Maryam is alone, about to give birth. Her baby has no father. Allah simply said... Be."
+  "text": "[storytelling, soft] Maryam is alone, about to give birth. Her baby has no father. Allah had simply said... Be."
  },
  {
   "file": "s2",
@@ -74,28 +74,14 @@
   "voice": "N2lVS1w4EtoT3dr4eOWO",
   "model": "eleven_v3",
   "stability": 0.0,
-  "text": "[serious] His first words? Not \"I'm God.\" Not \"I'm His son.\""
+  "text": "[serious] The first thing he tells them?"
  },
  {
   "file": "s4b",
   "voice": "N2lVS1w4EtoT3dr4eOWO",
   "model": "eleven_v3",
   "stability": 0.5,
-  "text": "[serious] His first words? Not \"I'm God.\" Not \"I'm His son.\""
- },
- {
-  "file": "s5",
-  "voice": "N2lVS1w4EtoT3dr4eOWO",
-  "model": "eleven_v3",
-  "stability": 0.0,
-  "text": "[warm, amazed] I am the SERVANT of Allah."
- },
- {
-  "file": "s5b",
-  "voice": "N2lVS1w4EtoT3dr4eOWO",
-  "model": "eleven_v3",
-  "stability": 0.5,
-  "text": "[warm, amazed] I am the SERVANT of Allah."
+  "text": "[serious] The first thing he tells them?"
  },
  {
   "file": "w0",
@@ -112,46 +98,32 @@
   "text": "[curious] So what's that heavy word?"
  },
  {
-  "file": "w1",
-  "voice": "N2lVS1w4EtoT3dr4eOWO",
-  "model": "eleven_v3",
-  "stability": 0.0,
-  "text": "[serious] A child. A SON."
- },
- {
-  "file": "w1b",
-  "voice": "N2lVS1w4EtoT3dr4eOWO",
-  "model": "eleven_v3",
-  "stability": 0.5,
-  "text": "[serious] A child. A SON."
- },
- {
   "file": "a1",
   "voice": "N2lVS1w4EtoT3dr4eOWO",
   "model": "eleven_v3",
   "stability": 0.0,
-  "text": "[serious, building] Say Allah has a son... and the sky almost TEARS. The earth almost SPLITS. And the mountains almost come crashing DOWN."
+  "text": "[serious, building] When people say Allah has a SON... the sky almost TEARS. The earth almost SPLITS. And the mountains almost come crashing DOWN."
  },
  {
   "file": "a1b",
   "voice": "N2lVS1w4EtoT3dr4eOWO",
   "model": "eleven_v3",
   "stability": 0.5,
-  "text": "[serious, building] Say Allah has a son... and the sky almost TEARS. The earth almost SPLITS. And the mountains almost come crashing DOWN."
+  "text": "[serious, building] When people say Allah has a SON... the sky almost TEARS. The earth almost SPLITS. And the mountains almost come crashing DOWN."
  },
  {
   "file": "m1",
   "voice": "N2lVS1w4EtoT3dr4eOWO",
   "model": "eleven_v3",
   "stability": 0.0,
-  "text": "[curious] And Christmas, in Arabic?"
+  "text": "[calm, respectful] To Christians, Christmas marks the birth of God's SON."
  },
  {
   "file": "m1b",
   "voice": "N2lVS1w4EtoT3dr4eOWO",
   "model": "eleven_v3",
   "stability": 0.5,
-  "text": "[curious] And Christmas, in Arabic?"
+  "text": "[calm, respectful] To Christians, Christmas marks the birth of God's SON."
  },
  {
   "file": "m2",
@@ -182,20 +154,6 @@
   "text": "[warm] And you already know Allah's answer by heart."
  },
  {
-  "file": "m4",
-  "voice": "N2lVS1w4EtoT3dr4eOWO",
-  "model": "eleven_v3",
-  "stability": 0.0,
-  "text": "[calm, certain] He has no child. And He was never born."
- },
- {
-  "file": "m4b",
-  "voice": "N2lVS1w4EtoT3dr4eOWO",
-  "model": "eleven_v3",
-  "stability": 0.5,
-  "text": "[calm, certain] He has no child. And He was never born."
- },
- {
   "file": "e1",
   "voice": "N2lVS1w4EtoT3dr4eOWO",
   "model": "eleven_v3",
@@ -214,14 +172,14 @@
   "voice": "N2lVS1w4EtoT3dr4eOWO",
   "model": "eleven_v3",
   "stability": 0.0,
-  "text": "[warm, inviting] So what were his first words? Comment them below!"
+  "text": "[warm, inviting] So what was the first thing he told them? Comment below!"
  },
  {
   "file": "e2b",
   "voice": "N2lVS1w4EtoT3dr4eOWO",
   "model": "eleven_v3",
   "stability": 0.5,
-  "text": "[warm, inviting] So what were his first words? Comment them below!"
+  "text": "[warm, inviting] So what was the first thing he told them? Comment below!"
  },
  {
   "file": "walad",
@@ -229,13 +187,6 @@
   "model": "eleven_multilingual_v2",
   "stability": 0.6,
   "text": "وَلَدْ."
- },
- {
-  "file": "milad",
-  "voice": "Ywuz3KyW2N5pqKNpwcCL",
-  "model": "eleven_multilingual_v2",
-  "stability": 0.6,
-  "text": "عِيدُ الْمِيلَادْ."
  },
  {
   "file": "q19030",

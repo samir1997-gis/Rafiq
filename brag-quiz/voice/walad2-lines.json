@@ -1,0 +1,72 @@
+[
+ {
+  "file": "s1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[storytelling, soft] Maryam is alone, about to give birth. Her baby has no father. Allah had simply said... Be."
+ },
+ {
+  "file": "s1b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[storytelling, soft] Maryam is alone, about to give birth. Her baby has no father. Allah had simply said... Be."
+ },
+ {
+  "file": "s4",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[serious] The first thing he tells them?"
+ },
+ {
+  "file": "s4b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[serious] The first thing he tells them?"
+ },
+ {
+  "file": "a1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[serious, building] When people say Allah has a SON... the sky almost TEARS. The earth almost SPLITS. And the mountains almost come crashing DOWN."
+ },
+ {
+  "file": "a1b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[serious, building] When people say Allah has a SON... the sky almost TEARS. The earth almost SPLITS. And the mountains almost come crashing DOWN."
+ },
+ {
+  "file": "m1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[calm, respectful] To Christians, Christmas marks the birth of God's SON."
+ },
+ {
+  "file": "m1b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[calm, respectful] To Christians, Christmas marks the birth of God's SON."
+ },
+ {
+  "file": "e2",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[warm, inviting] So what was the first thing he told them? Comment below!"
+ },
+ {
+  "file": "e2b",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[warm, inviting] So what was the first thing he told them? Comment below!"
+ }
+]
