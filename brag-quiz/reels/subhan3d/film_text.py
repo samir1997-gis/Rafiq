@@ -12,7 +12,7 @@ def load(f, *af): return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", 
 def lufs(x): return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", subprocess.run(["ffmpeg", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", "ebur128", "-f", "null", "-"], input=np.concatenate([x] * 5).astype(np.float32).tobytes(), capture_output=True).stderr.decode())[-1])
 # line: gap before it, file, tempo (recitation is never sped up), longest pause kept inside it
 ORDER = [("h1", 0.03, "h1b", 1.28, 0.13), ("s1", 0.21, "s1", 1.35, 0.08), ("ws", 0.12, "wsabaha", 1, 9), ("s1b", 0.11, "s1", 1.33, 0.1), ("s2", 0.2, "s2", 1.33, 0.07), ("q1", 0.22, "q21033", 1, 9), ("s3", 0.18, "s3", 1.28, 0.07), ("s4", 0.21, "s4", 1.3, 0.12), ("s5", 0.21, "s5", 1.35, 0.12),
-         ("r1", 0.28, "r1", 1.3, 0.16), ("q2", 0.27, "q21087", 1, 9), ("wk", 0.27, "wsubhanaka", 1, 9), ("a1", 0.14, "a1", 1.28, 0.06), ("a2", 0.24, os.environ.get("A2", "a2"), 1.28, 0.13), ("e1", 0.24, "e1", 1.3, 0.14), ("e2", 0.18, "e2", 1.28, 0.13), ("e3", 0.24, "e3", 1.22, 0.18)]
+         ("r1", 0.28, "r1", 1.3, 0.16), ("q2", 0.27, "q21087", 1, 9), ("wk", 0.27, "wsubhanaka", 1, 9), ("a1", 0.14, "a1", 1.28, 0.06), ("a2", 0.24, "a2c", 1.28, 0.13), ("e1", 0.24, "e1", 1.3, 0.14), ("e2", 0.18, "e2", 1.28, 0.13), ("e3", 0.24, "e3", 1.22, 0.18)]
 CUT = {"s1": (0, 6.12), "s1b": (6.12, 99)}                                             # "its root… سَبَحَ …is the Arabic for swimming": Rafiq's voice says the Arabic
 DROP, LOUD = {}, {}
 QW = {"q1": [.05, .60, 1.16, 1.74], "q2": [.05, .56, .78, 1.56, 1.86, 2.90, 3.58, 4.46, 5.96, 7.40, 8.60, 9.78, 10.06], "ws": [.0], "wk": [.0]}
@@ -61,7 +61,7 @@ SC = [("0", 0, at("h1", "and") - .06, [("I’ve said", 96, "", None, ""), ("سُ
  ("17", at("q2", "3") - .06, at("q2", "9") - .06, [q(Q2, "q2", 3, 9, 92), SRC("Al-Anbiya 21:87", 0), ("“There is no god but You.", 78, "", at("q2", "4"), ""), ("Glory be to You!", 104, "g", at("q2", "8"), "")]),
  ("18", at("q2", "9") - .06, ST["lift"], [q(Q2, "q2", 9, 13, 112), SRC("Al-Anbiya 21:87", 0), ("I was one of the wrongdoers.”", 70, "", at("q2", "9"), "")]),
  ("19", ST["lift"], ST["dawn"], [("سُبْحَانَكَ", 230, "ar g", L["wk"], "pop"), ("You are ABOVE this", 104, "", L["a1"], "")]),
- ("20", ST["dawn"], at("a2", "and", A2N) - .06, [("Allah", 130, "", L["a2"], ""), ("ANSWERED him", 134, "g", at("a2", "answered"), "pop"), SRC("Al-Anbiya 21:88", at("a2", "answered"))]),
+ ("20", ST["dawn"], at("a2", "and", A2N) - .06, [("So Allah", 130, "", L["a2"], ""), ("ANSWERED him", 134, "g", at("a2", "answered"), "pop"), SRC("Al-Anbiya 21:88", at("a2", "answered"))]),
  ("21", at("a2", "and", A2N) - .06, ST["beauty"], [("And that is how", 92, "", at("a2", "and", A2N), ""), ("We SAVE", 200, "g", at("a2", "we"), "pop"), ("the believers", 112, "", at("a2", "the", -1), ""), SRC("Al-Anbiya 21:88", at("a2", "and", A2N))]),
  ("22", ST["beauty"], ST["drown"], [("I used to say it when I saw", 74, "", L["e1"], ""), ("something BEAUTIFUL", 94, "g", at("e1", "something"), "pop")]),
  ("23", ST["drown"], L["e2"] - .08, [("Now I say it", 104, "", at("e1", "now"), ""), ("when I’m", 100, "", at("e1", "when", 1), ""), ("DROWNING", 186, "rd", at("e1", "drowning"), "pop")]),
