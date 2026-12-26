@@ -96,5 +96,12 @@
   "model": "eleven_v3",
   "stability": 0.5,
   "text": "[intrigued] But WHICH ten? [hushed, storytelling] It starts with a few young men... running to save their faith."
+ },
+ {
+  "file": "p1",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "[warm, sincere] Who came to your mind just now? Make sure THEY know these ten too."
  }
 ]
