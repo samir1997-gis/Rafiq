@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.pat
 V = os.path.join(ROOT, "brag-quiz/voice/kahf3d"); CREAM, GOLD, INK, RED = "#FFF6E2", "#F4C04E", "#14232A", "#F0553C"
 MID = 850                                                                             # the middle of every block of words, of 1920
 def load(f, *af): return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f, *(["-af", ",".join(af)] if af else []), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).copy()
-def lufs(x): return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", subprocess.run(["ffmpeg", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", "ebur128", "-f", "null", "-"], input=np.concatenate([x] * 5).tobytes(), capture_output=True).stderr.decode())[-1])
+def lufs(x): return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", subprocess.run(["ffmpeg", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", "ebur128", "-f", "null", "-"], input=np.concatenate([x] * 5).astype(np.float32).tobytes(), capture_output=True).stderr.decode())[-1])
 # line: gap before it, file, tempo (recitation is never sped up), longest pause kept inside it
 ORDER = [("h1", .03, "h1", 1.32, .06), ("s1", .20, "s1", 1.26, .08), ("s2", .20, "s2", 1.32, .08), ("s3", .24, "s3", 1.32, .08), ("s4", .20, "s4", 1.30, .10), ("s5", .28, "s5", 1.28, .08), ("q1", .34, "q18010", 1, 9), ("k1", .32, "k1", 1.24, .10),
          ("k2", .22, "k2", 1.30, .08), ("e1", .24, "e1", 1.28, .08)]
@@ -55,7 +55,7 @@ SC = [("0", 0, at("h1", "which") - .05, [(f"The Prophet {SAW} left us", 82, "", 
  ("12", ST["dust"], ST["fooled"], [("And one day, Allah", 100, "", at("s4", "and"), ""), ("turns it all to", 100, "", at("s4", "turns"), ""), ("DUST", 270, "rd", at("s4", "dust"), "slam"), SRC("Al-Kahf 18:8", at("s4", "dust"))]),
  ("13", ST["fooled"], at("s5", "do") - .06, [("And when everyone", 100, "", L["s5"], ""), ("around you is", 100, "", at("s5", "around"), ""), ("FOOLED?", 210, "rd", at("s5", "fooled"), "pop")]),
  ("14", at("s5", "do") - .06, ST["dua"], [("Do what these", 100, "", at("s5", "do"), ""), ("YOUNG MEN did", 126, "g", at("s5", "young"), "pop")]),
- ("15", ST["dua"], at("q1", "6") - .06, [q(0, 6, 92), SRC("Al-Kahf 18:10", L["q1"]), ("The young men took shelter", 88, "", at("q1", "1"), ""), ("in the cave, and said:", 92, "", at("q1", "5"), "")]),
+ ("15", ST["dua"], at("q1", "6") - .06, [q(0, 6, 92), SRC("Al-Kahf 18:10", L["q1"]), ("The young men took shelter", 76, "", at("q1", "1"), ""), ("in the cave, and said:", 84, "", at("q1", "5"), "")]),
  ("16", at("q1", "6") - .06, at("q1", "11") - .06, [q(6, 11, 112), SRC("Al-Kahf 18:10", 0), ("“Our Lord, give us", 100, "", at("q1", "6"), ""), ("MERCY from You", 116, "g", at("q1", "9"), "")]),
  ("17", at("q1", "11") - .06, ST["kahf"], [q(11, 16, 112), SRC("Al-Kahf 18:10", 0), ("and guide us rightly", 100, "", at("q1", "11"), ""), ("in our affair.”", 100, "", at("q1", "13"), "")]),
  ("18", ST["kahf"], at("k1", "al") - .06, [("Did you hear", 116, "", L["k1"], ""), ("THE ANSWER?", 142, "g", at("k1", "answer") - .15, "pop")]),
@@ -123,7 +123,7 @@ def sound():
         if k[0] == "q": quiet[max(0, i - int(.05 * SR)):i + len(x)] = 0
     m = int(.12 * SR); quiet = np.convolve(quiet, np.ones(m) / m, "same").astype(np.float32)
     for f, t0, v, d in snds: x = load(f); x = x[:int(d * SR)] if d else x; m = min(len(x), 2400); x[-m:] *= np.linspace(1, 0, m); i = int(t0 * SR); j = min(len(fx), i + len(x)); fx[i:j] += x[:j - i] * v * .55
-    rn = np.random.default_rng(1).normal(0, 1, n).astype(np.float32); rn = (rn - np.convolve(rn, np.ones(24) / 24, "same")) * np.interp(np.arange(n) / SR, [RN[0], RN[0] + .25, RN[1] - .5, RN[1]], [0, .016, .016, 0]).astype(np.float32); bed = rn + np.resize(load(os.path.join(ROOT, "brag-output-v6/composition/assets/sfx-gen/fountain.mp3")), n) * .05 + np.resize(load(os.path.join(ROOT, "brag-quiz/sfx/soft/wind.wav")), n) * .11; y = vo[:n] + fx[:n] * quiet[:n] + bed * quiet[:n]; f = int(.3 * SR); y[-f:] *= np.linspace(1, 0, f)
+    rn = np.random.default_rng(1).normal(0, 1, n).astype(np.float32); rn = (rn - np.convolve(rn, np.ones(24) / 24, "same")) * np.interp(np.arange(n) / SR, [RN[0], RN[0] + .25, RN[1] - .5, RN[1]], [0, .016, .016, 0]).astype(np.float32); bed = rn.astype(np.float32) + np.resize(load(os.path.join(ROOT, "brag-output-v6/composition/assets/sfx-gen/fountain.mp3")), n) * .05 + np.resize(load(os.path.join(ROOT, "brag-quiz/sfx/soft/wind.wav")), n) * .11; y = vo[:n] + fx[:n] * quiet[:n] + bed * quiet[:n]; f = int(.3 * SR); y[-f:] *= np.linspace(1, 0, f)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"volume={-15.7 - lufs(y):.2f}dB,alimiter=limit=0.84:level=false:attack=3:release=60", "-ar", str(SR), "-ac", "2", os.path.join(OUT, "audio.wav")], input=y.astype(np.float32).tobytes(), check=True)
 if __name__ == "__main__" and "--join" in sys.argv:
     from concurrent.futures import ProcessPoolExecutor

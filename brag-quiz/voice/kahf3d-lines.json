@@ -61,5 +61,19 @@
   "model": "eleven_v3",
   "stability": 0.5,
   "text": "[friendly] How many do you know already? Comment your number, zero to ten!"
+ },
+ {
+  "file": "w1",
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "text": "الْكَهْف."
+ },
+ {
+  "file": "w2",
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "model": "eleven_multilingual_v2",
+  "stability": 0.5,
+  "text": "الْكَهْف."
  }
 ]
