@@ -103,5 +103,19 @@
   "model": "eleven_multilingual_v2",
   "stability": 0.5,
   "text": "سُبْحَانَكَ."
+ },
+ {
+  "file": "a2b",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[whispering] Allah... answered him. [whispering, warm] And that is how We save the believers."
+ },
+ {
+  "file": "a2c",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[whispering, warm] So Allah answered him. [whispering] And that is how We save the believers."
  }
 ]
