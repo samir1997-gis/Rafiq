@@ -1,0 +1,107 @@
+[
+ {
+  "file": "h1",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[whispering] I've said SubhanAllah my whole life... [whispering] and I only just learned what's hidden inside it."
+ },
+ {
+  "file": "h1b",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[whispering] I've said SubhanAllah my whole life... [whispering, intrigued] and I only just learned what's hidden inside it."
+ },
+ {
+  "file": "s1",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[whispering] We translate it as 'glory be to Allah'. [whispering] But its root is the Arabic for SWIMMING. Floating."
+ },
+ {
+  "file": "s2",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[whispering] Allah uses it for the sun... and the moon."
+ },
+ {
+  "file": "s3",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[whispering] Each one, floating in its orbit."
+ },
+ {
+  "file": "s4",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[whispering] Picture a swimmer. There's water all around him... [whispering] but he stays above it."
+ },
+ {
+  "file": "s5",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[whispering] So when you say SubhanAllah, you're saying: Allah is ABOVE it all. [whispering] Above every flaw. Above every problem."
+ },
+ {
+  "file": "r1",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[whispering] Then there's Yunus, peace be upon him. [whispering, slowly] Inside the whale. Darkness, upon darkness. [whispering] And what does he say?"
+ },
+ {
+  "file": "a1",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[whispering] You are above this."
+ },
+ {
+  "file": "a2",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[whispering] And Allah answered him. [whispering, warm] And that is how We save the believers."
+ },
+ {
+  "file": "e1",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[whispering] I used to say SubhanAllah when I saw something beautiful. [whispering, slowly] Now I say it when I'm drowning."
+ },
+ {
+  "file": "e2",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[whispering] When the problem feels bigger than me. [whispering] When I can't see a way out."
+ },
+ {
+  "file": "e3",
+  "voice": "fVuWNAenroiPw4RbRYuE",
+  "model": "eleven_v3",
+  "stability": 0.0,
+  "text": "[barely audible whisper] He's above it. SubhanAllah."
+ },
+ {
+  "file": "wsabaha",
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "model": "eleven_multilingual_v2",
+  "stability": 0.5,
+  "text": "سَبَحَ."
+ },
+ {
+  "file": "wsubhanaka",
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "model": "eleven_multilingual_v2",
+  "stability": 0.5,
+  "text": "سُبْحَانَكَ."
+ }
+]
