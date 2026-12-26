@@ -84,7 +84,7 @@ def cave():
         e = put("cave", link(D.objects.new("youth", None))); e.scale = (s_,) * 3
         for o in [o for o in W.MAN[1:] if o.name not in ("defaultMaterial", "defaultMaterial.001")]: c = link(D.objects.new("c", o.data)); c.matrix_local = o.matrix_local; c.parent = e
         men.append((e, x_, y0, 1.7 * i))
-    W.far("cave", -10, .7); ours = {q for L in W.G.values() for o in L for q in (o, *o.children_recursive)} | W.KEEP
+    ours = {q for L in W.G.values() for o in L for q in (o, *o.children_recursive)} | W.KEEP
     for o in [o for o in sc.objects if o not in ours and o.type in ("MESH", "EMPTY")]: print("stray", o.name); D.objects.remove(o)   # a model's own object, left where it was loaded
     return dict(lan=lan, IN=IN, glow=k.node, men=men, hz=hz)
 def set_cave(P, t, lit, inside, walk=None):
