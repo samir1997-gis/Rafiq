@@ -14,6 +14,11 @@ ALT = [("share2", " ".join(x for _, x in S[:4]), "Someone you know is going unde
 M = [*S[:4], ("REHOOK", "But there's ONE du'a with SubhanAllah inside it. The Prophet, peace be upon him, said: no Muslim ever calls on Allah with it... except that Allah ANSWERS him."), ("share", "Someone you know needs it tonight. Send it to them."), ("whale", "It was first said in the darkest place on earth. Under the night. Under the sea. Inside a WHALE."),
      S[6], S[7], S[8], ("end", "So... what are you asking Allah for? Say it now. And comment ameen, for everyone else asking tonight.")]      # the promise moved to the middle: rehook, and the reason to share
 if "2" in sys.argv: S, H, ALT = M, {}, []
+# the owner, 26 Dec 2026: keep to the reference's script, since it worked. Its beats, order and length, in our own wording.
+R = [("hook", "I've said SubhanAllah my whole life... and I only just learned what's hidden inside it."), ("glory", "We translate it as 'glory be to Allah'. But its root, sabaha, is the Arabic for swimming. Floating."), ("orbit", "Allah uses it for the sun and the moon. [21:33 recited] Each one, floating in its orbit."),
+     ("swimmer", "Picture a swimmer. There's water all around him... but he stays above it."), ("above", "So when you say SubhanAllah, you're saying: Allah is above it all. Above every flaw. Above every problem."), ("REHOOK", "Then there's Yunus, peace be upon him. Inside the whale. Darkness upon darkness. And what does he say?"),
+     ("dua", "[the du'a of 21:87 recited, translation on screen] SubhanaK. You are above this."), ("answer", "And Allah answered him. And that is how We save the believers."), ("turn", "I used to say SubhanAllah when I saw something beautiful. Now I say it when I'm drowning."), ("end", "When the problem feels bigger than me. When I can't see a way out. He's above it. SubhanAllah.")]
+if "3" in sys.argv: S, H, ALT = R, {}, []
 if __name__ == "__main__":
     rows = [(k, "(first line)", v) for k, v in H.items()] + [(n, " ".join(x for _, x in S[:i]), l) for i, (n, l) in enumerate(S)] + ALT; r = run([(a, b, w) for _, a, b in rows for w in WHO]); assert len(r) == 3 * len(rows)
     for i, (n, _, l) in enumerate(rows): print(f"{n:8}", {q: round(sum(x[q]["score"] for x in r[i * 3:i * 3 + 3]) / 3, 2) for q in Q}, l[:60])
