@@ -25,6 +25,8 @@ Posts are for reach and engagement first; follows bring people to the site over 
 **Final, 23 Dec 2026 (#403):** `tawakkul-final` (40.7 s), the same story as a realistic film, remade from the first reel's trial figures (`scripts/tawakkul.md`). **Post `tawakkul-final-stop`** (42.1 s): the same film with the hook that won the trial, "STOP! That might NOT be tawakkul!" (skip rate 39.5% against 51.2% for "NEVER confuse…"). What the figures showed: flat word cards and a slow lead-in lose people at 3-8 s, and "Send this to…" loses them at the end; the story holds. The length is the owner's exception to 20-35 s; see how it holds before changing the rule.
 
 **Made 26 Dec 2026 (#406):** `h14-walad`, "Muslims love Jesus. So why don't we celebrate his birthday?", the birth of ʿĪsā and the mountains of Maryam 19:88-91 told round one word, وَلَد (`reels/walad/`; the credits in its `CREDITS.md` go in the caption).
+
+**Made 26 Dec 2026 (#408):** `h15-kahf`, the ten ayat and the Dajjal, remade from `k1-kahf` (89.1% skip), one film with two hooks (`reels/kahf3d/`; the credits in its `CREDITS.md` go in the caption): `h15-kahf-fight` "Are you prepared to FIGHT the Dajjal?" (59 s, the owner's) and `h15-kahf-prophet` "The Prophet ﷺ left us TEN ayat" (56 s). Full quality on Drive (Rafiq videos). Post as trial reels on different days, same hour, and compare skip and share rates.
 **Made 24 Dec 2026 (#404):** `h13-fakhr`, "Don't be proud of your wealth", Shaykh Ibn ʿUthaymīn's words over the tawakkul desert; each thing he names crumbles on its word (`reels/fakhr/`; the credits in its `CREDITS.md` go in the caption).
 **Made 23 Dec 2026 (#405):** six captioned clips of Fajr in Makkah, at-Tawbah 9:64-72 (`reels/makkah-fajr/`); the clips are on Drive only.
 
