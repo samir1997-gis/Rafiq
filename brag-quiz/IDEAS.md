@@ -27,6 +27,8 @@ Posts are for reach and engagement first; follows bring people to the site over 
 **Made 26 Dec 2026 (#406):** `h14-walad`, "Muslims love Jesus. So why don't we celebrate his birthday?", the birth of ʿĪsā and the mountains of Maryam 19:88-91 told round one word, وَلَد (`reels/walad/`; the credits in its `CREDITS.md` go in the caption).
 
 **Made 26 Dec 2026 (#408):** `h15-kahf`, the ten ayat and the Dajjal, remade from `k1-kahf` (89.1% skip), one film with two hooks (`reels/kahf3d/`; the credits in its `CREDITS.md` go in the caption): `h15-kahf-fight` "Are you prepared to FIGHT the Dajjal?" (59 s, the owner's) and `h15-kahf-prophet` "The Prophet ﷺ left us TEN ayat" (56 s). Full quality on Drive (Rafiq videos). Post as trial reels on different days, same hour, and compare skip and share rates.
+
+**Made 27 Dec 2026 (#410):** `h16-subhan`, "I've said SubhanAllah my whole life, and I only just learned what's hidden inside it" (84 s): س ب ح, swimming, and Yunus's call, on the beats of a taalam.institute reel the owner sent, in the whispered ElevenLabs voice (`reels/subhan3d/`; the credits in its `CREDITS.md` go in the caption). A whisper needs its breaths: about half a second between sentences, tempo no higher than 1.22, and silence trimmed against the line's own level, never a fixed one. Full quality on Drive (Rafiq videos).
 **Made 24 Dec 2026 (#404):** `h13-fakhr`, "Don't be proud of your wealth", Shaykh Ibn ʿUthaymīn's words over the tawakkul desert; each thing he names crumbles on its word (`reels/fakhr/`; the credits in its `CREDITS.md` go in the caption).
 **Made 23 Dec 2026 (#405):** six captioned clips of Fajr in Makkah, at-Tawbah 9:64-72 (`reels/makkah-fajr/`); the clips are on Drive only.
 
