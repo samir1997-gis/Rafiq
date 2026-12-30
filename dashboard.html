@@ -395,8 +395,8 @@ function paintHome(){
   <a href="settings.html"><span class="ti">إِعْدادات</span>Settings</a>
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="auth.js?v=13"></script>
-<script src="plan.js?v=20261104store"></script>
+<script src="auth.js?v=14"></script>
+<script src="plan.js?v=20261230book"></script>
 <script src="reminders.js?v=3"></script>
 <script>addEventListener("load", () => { if(window.RafiqReminders) RafiqReminders.prompt(document.getElementById("remPrompt")); });</script>
 <script>
@@ -408,8 +408,8 @@ function paintHome(){
     const s = P.state();
     if(P.BETA || !el){ if(el) el.innerHTML = ''; return; }
     if(s.kind === 'trial' && s.team) el.innerHTML = '';
-    else if(s.kind === 'trial') el.innerHTML = `<div class="pstrip${s.daysLeft<=2?' soon':''}"><span>Free week · <b>${s.daysLeft} day${s.daysLeft===1?'':'s'}</b> left</span><a href="plans.html">See plans</a></div>`;
-    else if(s.kind === 'ended') el.innerHTML = `<div class="pstrip ended"><div class="t">Your free week has ended</div>
+    else if(s.kind === 'trial') el.innerHTML = `<div class="pstrip${s.daysLeft<=2?' soon':''}"><span>${s.book?'Free until Eid':'Free week'} · <b>${s.daysLeft} day${s.daysLeft===1?'':'s'}</b> left</span><a href="plans.html">See plans</a></div>`;
+    else if(s.kind === 'ended') el.innerHTML = `<div class="pstrip ended"><div class="t">Your ${s.freeName} has ended</div>
       <p>Choose a plan to carry on from where you are. Your progress, streak and words are all saved.</p><a class="cont" href="plans.html">Choose a plan</a></div>`;
     else el.innerHTML = '';
   }

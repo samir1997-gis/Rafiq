@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get("BASE", "http://localhost:8765/")
 CHROME = "/opt/pw-browsers/chromium-1194/chrome-linux/chrome"
-PUBLIC = ["index.html", "login.html", "privacy.html", "help.html", "reset-password.html", "terms.html"]   # plans.html needs sign-in
+PUBLIC = ["index.html", "login.html", "privacy.html", "help.html", "reset-password.html", "terms.html", "ramadan.html"]   # plans.html needs sign-in
 # third-party noise we can't fix from here (offline CDNs, analytics, Supabase with no session)
 IGNORE = ("Failed to load resource", "net::ERR", "cloudflareinsights", "supabase", "Supabase", "favicon")   # the visits beacon only reports from rafiq-arabic.com
 

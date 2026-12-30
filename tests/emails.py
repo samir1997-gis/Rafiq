@@ -23,7 +23,7 @@ def render():
     shutil.copy(os.path.join(ROOT, "supabase/functions/_shared/sub-info.ts"), d)
     open(os.path.join(d, "common.ts"), "w").write("export const SITE = 'https://rafiq-arabic.com';\n")
     open(os.path.join(d, "run.ts"), "w").write(
-        "import { welcome, trialSoon, trialLast, trialEnded, subscribed, cancelled, ownerAlert, text } from './emails.ts';\n"
+        "import { welcome, bookFree, trialSoon, trialLast, trialEnded, subscribed, cancelled, ownerAlert, text } from './emails.ts';\n"
         "import { subInfo, onCancel } from './sub-info.ts';\n"
         "const end = new Date('2026-10-08T09:00:00Z');\n"
         # a subscription in the free week, older API shape; and one charged at once, newer shape (period on the item)
@@ -33,6 +33,7 @@ def render():
         "  items: { data: [{ current_period_end: 2, price: { lookup_key: 'rafiq_complete_yearly', unit_amount: 7999, recurring: { interval: 'year' } } }] } };\n"
         "const a = subInfo(oldSub), b = subInfo(newSub);\n"
         "const all = { welcome: welcome('Sam Ali', end), soon: trialSoon('Sam', end), last: trialLast(null), ended: trialEnded('Sam'),\n"
+        "  bWelcome: welcome('Sam', end, 'x'), bMonth: bookFree('Sam', end), bSoon: trialSoon('Sam', end, 'x'), bLast: trialLast('Sam', 'x'), bEnded: trialEnded('Sam', 'x'),\n"
         "  subTrial: subscribed('Sam', a.plan, a.interval, a.pence, a.firstCharge), subNow: subscribed('Sam', b.plan, b.interval, b.pence, b.firstCharge) };\n"
         # cancelling (#182): invoices paid N days before 'now'
         "const now = Date.parse('2026-11-10T12:00:00Z'), ago = (d) => Math.floor((now - d * 864e5) / 1000);\n"
@@ -69,8 +70,8 @@ def sql_part():
 SETUP = """
 create schema auth; create schema net;
 create role anon; create role authenticated;
-create table auth.users (id uuid primary key, email text, created_at timestamptz default now(), email_confirmed_at timestamptz);
-create function auth.uid() returns uuid language sql as 'select null::uuid';
+create table auth.users (id uuid primary key, email text, created_at timestamptz default now(), email_confirmed_at timestamptz, raw_user_meta_data jsonb);
+create function auth.uid() returns uuid language sql as 'select nullif(current_setting(''t.uid'', true), '''')::uuid';
 create table net.calls (url text, body jsonb);
 create function net.http_post(url text, body jsonb, params jsonb, headers jsonb) returns bigint
   language sql as 'insert into net.calls values (url, body) returning 1';
@@ -86,6 +87,8 @@ def main():
     ok.append(("ended: progress saved, Choose a plan → plans.html, refund line",
                "saved" in e["html"] and "https://rafiq-arabic.com/plans.html" in e["html"] and "14 days" in e["html"]))
     ok.append(("ended and 2-days-left: Complete lists Your salah", all("<b>Your salah</b> in full" in m[k]["html"] for k in ("ended", "soon"))))
+    ok.append(("free until Eid with the book: every email says so, never week, with its date", all("free week" not in m[k]["subject"] + m[k]["html"] and "free Ramadan access" in m[k]["html"] for k in ("bWelcome", "bSoon", "bLast", "bEnded"))
+               and m["bMonth"]["subject"] == "Rafiq is yours, free until Eid" and "Thursday 8 October" in m["bMonth"]["html"] and "Thursday 8 October" in m["bWelcome"]["html"]))
     a, b = info["a"], info["b"]
     ok.append(("subscription read: free week, Essentials monthly £6.99, first charge at the week's end " + str(a),
                a["plan"] == "essentials" and a["interval"] == "month" and a["pence"] == 699 and a["firstCharge"].startswith("2026-10-17T23")))
@@ -94,7 +97,7 @@ def main():
     st, sn = m["subTrial"], m["subNow"]
     ok.append(("thank you, in the free week: " + repr(st["subject"]),
                st["subject"] == "Thank you for subscribing to Rafiq Essentials" and "paid monthly" in st["html"] and "£6.99</b> a month" in st["html"]
-               and "Sunday 18 October" in st["html"] and "free week ends" in st["html"] and "Settings → Your plan" in st["html"]))
+               and "Sunday 18 October" in st["html"] and "free time ends" in st["html"] and "Settings → Your plan" in st["html"]))
     ok.append(("thank you, charged at once: yearly, £79.99, taken today",
                "paid yearly" in sn["html"] and "£79.99</b> a year" in sn["html"] and "has been taken today" in sn["html"]))
     c = info["cancel"]
@@ -148,6 +151,30 @@ def main():
         ok.append(("…confirmed: welcome asked for", calls()[-1] == {"kind": "welcome", "user_id": e1} and len(calls()) == 2))
         psql(f"update auth.users set email_confirmed_at = now() + interval '1 minute' where id in ('{g}', '{e1}')")
         ok.append(("confirming again: no second welcome", len(calls()) == 2))
+        # free until Eid with the book (claim_book): the end of 10 March 2027, however early; nothing after it
+        ok.append(("book: free to the end of 10 March 2027", psql("select private.book_ends() at time zone 'Europe/London'") == "2027-03-10 23:59:00"))
+        # the clock can't be moved, so Eid is: a year ahead of today for the claims, then into the past
+        eid = lambda t: psql(f"create or replace function private.book_ends() returns timestamptz language sql stable as $$ select date_trunc('day', now()) + interval '{t}' $$")
+        eid("300 days")
+        k = "00000000-0000-0000-0000-00000000000c"
+        psql(f"insert into auth.users (id, email, raw_user_meta_data) values ('{k}', 'k@example.com', '{{\"book\": true}}')")
+        full = lambda u: psql(f"select trial_ends_at = private.book_ends() from public.billing where user_id = '{u}'")
+        ok.append(("book: an email sign-up from the code is free until Eid; others have the week", full(k) == "t" and psql(f"select book_claimed_at is null from public.billing where user_id = '{e1}'") == "t"))
+        claim_as = lambda u: psql(f"set t.uid = '{u}'; set role authenticated; select public.claim_book()")
+        psql("grant usage on schema auth to authenticated")
+        psql(f"update public.billing set trial_ends_at = now() - interval '60 days', trial_ended_sent_at = now() where user_id = '{g}'")
+        claim_as(g)
+        ok.append(("book: an old account whose week ended is free until Eid, its reminders start again, and one email", full(g) == "t"
+                   and psql(f"select trial_ended_sent_at is null from public.billing where user_id = '{g}'") == "t" and calls()[-1] == {"kind": "book", "user_id": g}))
+        psql(f"update public.billing set trial_ends_at = now() - interval '1 day' where user_id = '{g}'"); n0 = len(calls()); claim_as(g)
+        ok.append(("book: scanning again after it ends gives nothing more", psql(f"select trial_ends_at < now() from public.billing where user_id = '{g}'") == "t" and len(calls()) == n0))
+        psql(f"update public.billing set trial_ends_at = '2036-01-01' where user_id = '{e1}'"); claim_as(e1)
+        ok.append(("book: never shortens what an account already has", psql(f"select trial_ends_at::date from public.billing where user_id = '{e1}'") == "2036-01-01"))
+        eid("-1 day"); h = "00000000-0000-0000-0000-00000000000d"
+        psql(f"insert into auth.users (id, email, raw_user_meta_data) values ('{h}', 'h@example.com', '{{\"book\": true}}')"); n1 = len(calls()); claim_as(h)
+        ok.append(("book: after Eid, the ordinary week and nothing claimed", psql(f"select (trial_ends_at::date - now()::date) || ' ' || (book_claimed_at is null) from public.billing where user_id = '{h}'") == "7 true" and len(calls()) == n1))
+        no = lambda q: subprocess.run(pg + ["psql", "-h", d, "-p", "54330", "-d", "postgres", "-v", "ON_ERROR_STOP=1", "-c", q], capture_output=True).returncode != 0
+        ok.append(("book: not without signing in", no("set role anon; select public.claim_book()") and no("set role authenticated; select public.claim_book()")))
         # the webhook's claim: update … where col is null or col <> id, returning; a repeat of the same event claims nothing
         claim = lambda col, id: psql(f"update public.billing set {col} = '{id}' where user_id = '{g}' and ({col} is null or {col} <> '{id}') returning user_id").split("\n")[0].replace("UPDATE 0", "")
         ok.append(("thank-you email: the first event claims it, the same event again doesn't, a new subscription does",

@@ -362,6 +362,7 @@ async function goIn(wait){
       if (!r.error && !(r.data && r.data.onboarded)) dest = 'onboarding.html';
     }
   } catch(_) {}
+  if (BOOK !== null && dest === 'dashboard.html') dest = 'ramadan.html?day=' + BOOK;
   await shown;
   window.location.href = dest;
 }
@@ -498,6 +499,9 @@ function fieldErr(input, text){
   e.textContent = text; input.focus(); shake();
 }
 function clearErr(f){ f.classList.remove('bad'); const e = f.querySelector('.ferr'); if(e) e.remove(); }
+// came from the book's code (ramadan.html): the new account is free until Eid, and an existing one goes back to that day
+let BOOK = null; try { BOOK = localStorage.getItem('rafiq_book'); } catch(_) {}
+if (BOOK !== null) document.querySelector('.freewk').textContent = 'Free until Eid with your book. No card, nothing to cancel.';
 // where they first came from (source.js), kept with the new account for the funnel (#186)
 function firstSource(){ try { return JSON.parse(localStorage.getItem('rafiq_src')) || null; } catch(_) { return null; } }
 form.addEventListener('input', (e)=>{ const f = e.target.closest('.field.bad'); if(f) clearErr(f); });
@@ -705,7 +709,7 @@ form.addEventListener('submit', async (e)=>{
       tap('create');
       const { data, error } = await sb.auth.signUp({
         email, password: pw,
-        options: { data: { name: name || null, source: firstSource() }, emailRedirectTo: NATIVE ? APP_BACK : pageUrl('login.html') }
+        options: { data: { name: name || null, source: firstSource(), book: BOOK !== null || undefined }, emailRedirectTo: NATIVE ? APP_BACK : pageUrl('login.html') }
       });
       if(error){ showMsg(friendly(error)); done(); shake(); return; }
       // If email confirmation is OFF, a session exists now → go straight in.

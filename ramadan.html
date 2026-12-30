@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- The page every code in "Understand Your Salah" (book/) opens. Signed out: create an account, Rafiq is free until Eid
+     (10 March 2027, however early they scan; claim_book in backend.sql, plan.js. After Eid: the ordinary free week). Signed in: ?day=N plays that
+     day's line. The codes are printed, so this address and ?day= must never change. -->
+<script>try{ if(!localStorage.getItem('rafiq_src')) localStorage.setItem('rafiq_src', JSON.stringify({ src:'book', at:new Date().toISOString().slice(0,10) })); }catch(_){}</script>
+<script src="theme.js?v=2"></script>
+<script src="pwa.js?v=3"></script>
+<script>(function(){var t;try{t=localStorage.getItem('rafiq_team')}catch(_){}if(t||!/(^|\.)rafiq-arabic\.com$/.test(location.hostname))return;var b=document.createElement('script');b.defer=true;b.src='https://static.cloudflareinsights.com/beacon.min.js';b.setAttribute('data-cf-beacon','{"token": "f18a63c922fa4e15952e791d19df7b06"}');document.head.appendChild(b)})()</script>
+<title>Understand Your Salah: the 30-day Ramadan challenge — Rafiq</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Karla:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=904">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F1ECE0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1B1815">
+<meta name="color-scheme" content="light dark">
+<style>
+body{padding-bottom:0}
+main{max-width:520px;margin:0 auto;padding:26px 20px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--ink-soft)}
+.top a{color:var(--verdigris);text-decoration:none;font-weight:700}
+h1{font-size:clamp(26px,7vw,34px);line-height:1.12;margin:26px 0 10px}
+main>p{color:var(--ink-soft);margin:0 0 18px;line-height:1.55}
+.b{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:12px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:700 16px var(--ui,inherit);text-decoration:none;margin:10px 0;cursor:pointer}
+.b.go{background:var(--verdigris);border-color:var(--verdigris);color:var(--paper)}
+.what{list-style:none;padding:0;margin:0 0 20px}.what li{padding:11px 0;border-bottom:1px solid var(--rule);line-height:1.45}
+.free{border:1px solid var(--verdigris);border-radius:12px;padding:12px 14px;font-size:14.5px;margin:18px 0;line-height:1.5}
+.ln{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:18px 16px;margin:12px 0;text-align:center}
+.ln .ar{font-family:var(--ar);direction:rtl;font-size:clamp(25px,7.4vw,34px);line-height:1.9;font-weight:600}
+.ln .ar.speaking{color:var(--verdigris)}
+.ln p{margin:6px 0 12px}
+.ln .b{margin:0}
+.fine{font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><b>Rafiq</b><span id="who"></span></div>
+  <div id="book"><p style="margin-top:30px">Loading…</p></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="auth.js?v=14"></script>
+<script src="plan.js?v=20261230book"></script>
+<script src="audio.js?v=905"></script>
+<script src="salah-data.js?v=1"></script>
+<script src="salah-timings.js?v=1"></script>
+<script src="salah.js?v=8"></script>
+<script>
+/* What each of the 30 days teaches: [part, first line, last line]; the days follow PLAN in book/content.py. */
+const DAYS = { 1:[['takbir',0,0]], 2:[['ruku',0,0]], 3:[['sujud',0,0]], 4:[['sujud',1,1]], 5:[['rising',0,0]], 6:[['rising',1,1]],
+  8:[['refuge',0,0]], 9:[['fatiha1',0,0]], 10:[['fatiha1',1,1]], 11:[['fatiha1',2,3]], 12:[['fatiha2',0,0]], 13:[['fatiha2',1,1]], 14:[['fatiha2',2,3]],
+  16:[['tashahhud',0,0]], 17:[['tashahhud',1,1]], 18:[['tashahhud',2,2]], 19:[['tashahhud',3,3]], 20:[['opening',0,0]], 21:[['salawat',0,1]], 22:[['salawat',2,3]], 23:[['taslim',0,0]],
+  25:[['ikhlas',0,3]], 26:[['falaq',0,4]], 27:[['nas',0,5]], 28:[['kawthar',0,2]], 29:[['nasr',0,2]] };
+const span = (a, b) => Object.keys(DAYS).filter(d => d >= a && d <= b).flatMap(d => DAYS[d]);
+DAYS[7] = span(1, 6); DAYS[15] = span(8, 14); DAYS[24] = span(16, 23);     // the reviews
+const day = Math.min(30, Math.max(0, parseInt(new URLSearchParams(location.search).get('day'), 10) || 0));
+const el = document.getElementById('book'), S = RafiqSalah, P = RafiqPlan;
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const appLink = IOS ? '<a class="b" href="https://apps.apple.com/app/rafiq-arabic/id6843005265">Get the iPhone app, then sign in</a>' : '';
+
+function signedOut(){
+  const open = Date.now() < P.EID;
+  if(open) P.bookPending(day);
+  el.innerHTML = `<h1>${open ? 'Your book comes with Rafiq, free until Eid' : 'Hear every line of your book in Rafiq'}</h1>
+    <p>Create a free account${day ? ` to hear Day ${day}` : ''}. No card, and nothing to cancel.</p>
+    <a class="b go" href="login.html?mode=signup">Create my free account</a>
+    <a class="b" href="login.html">I already have an account</a>
+    <ul class="what"><li><b>Hear every line</b> in your book, said clearly</li><li><b>Practise the words</b> of your salah, with reviews so they stay</li><li><b>The full Arabic course</b>, from the letters up</li></ul>
+    <p class="fine">Everything in Rafiq is free ${open ? `until Eid (${P.dateText(P.EID)})` : 'for 7 days'}. After that, choose a plan if you want to carry on.</p>`;
+}
+function signedIn(){
+  const s = P.state();
+  document.getElementById('who').innerHTML = '<a href="dashboard.html">Open Rafiq</a>';
+  if(!P.tier()){
+    if(!s.book && Date.now() < P.EID){ el.innerHTML = '<h1>We couldn’t add your free access just now</h1><p>Check your connection and try again.</p><button class="b go" type="button" onclick="location.reload()">Try again</button>'; return; }
+    el.innerHTML = `<h1>Your ${s.freeName} has ended</h1><p>Your words, progress and streak are saved. Choose a plan to keep hearing the lines and carry on learning.</p><a class="b go" href="plans.html">See plans</a>`;
+    return;
+  }
+  const free = s.kind === 'trial' && s.book && !s.team ? `<div class="free">Everything in Rafiq is free for you until Eid, <b>${P.dateText(s.trialEndsAt)}</b>.</div>`
+    : s.kind === 'trial' && !s.team && Date.now() < P.EID ? '<div class="free">We couldn’t make Rafiq free until Eid just now. Your account still works, and we’ll try again next time you open Rafiq.</div>' : '';
+  if(!DAYS[day]){
+    el.innerHTML = `<h1>${day === 30 ? 'Day 30: pray it all' : 'You’re ready to begin'}</h1>
+      <p>${day === 30 ? 'Follow the whole prayer, line by line, and notice how much you understand.' : 'Scan the code on each day’s page to hear that day’s line. Stay signed in, so it opens straight away.'}</p>
+      <a class="b go" href="${day === 30 ? 'learn.html?salah=prayalong' : '?day=1'}">${day === 30 ? 'Pray along' : 'Hear Day 1'}</a>${appLink}${free}`;
+    return;
+  }
+  const lines = DAYS[day].flatMap(([p, a, b]) => S.part(p).lines.slice(a, b + 1));
+  el.innerHTML = `<h1>Day ${day}${[7, 15, 24].includes(day) ? ': review' : ''}</h1><p>Listen, then say it out loud.</p>` +
+    lines.map((l, i) => `<div class="ln"><div class="ar" lang="ar">${S.esc(l.ar || l.words.map(w => w.ar).join(' '))}</div><p>${S.esc(l.en)}</p><button class="b go" type="button" data-i="${i}">Play</button></div>`).join('') +
+    `<a class="b" href="salah.html">Practise the words in Rafiq</a>${appLink}${free}`;
+  el.onclick = async e => {
+    const b = e.target.closest('[data-i]'); if(!b) return;
+    const l = lines[b.dataset.i], ar = b.parentNode.querySelector('.ar');
+    if(!l.ref) return RQ.speak(l.ar, ar);
+    if(S.needsRecitation([l])) await S.ready();            // the Quran is only ever a real reciter, never a made voice
+    const r = S.recitation(l);
+    if(r && r.url) RQ.speak(l.ar, ar, null, { src:r.url }); else b.textContent = 'The recitation can’t be reached. Tap to try again';
+  };
+  if(lines.some(l => l.ref)) S.ready().catch(() => {});    // ready before the first tap, which iPhone needs
+}
+(async () => {
+  const { data } = sb ? await sb.auth.getSession() : {};
+  if(!data || !data.session) return signedOut();
+  if(!await requireLogin()) return;
+  await P.claimBook(day);
+  signedIn();
+})();
+</script>
+</body>
+</html>
