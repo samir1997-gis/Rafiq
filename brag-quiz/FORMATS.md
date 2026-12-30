@@ -15,6 +15,21 @@ What didn't work, so don't make more without a new idea: timed challenges on eve
 ## NEVER the pastel page (owner, 10 Nov 2026)
 "I hate this colourful background… Scrap it. Don't ever use this again." The pastel page (`pastel()` in `build_formula.py`: soft colour blobs and bobbing doodles, used by the story-of-a-word videos h1-h4, u1, h11) is banned for every new video and carousel. **The rule now: motion graphics, in our colour scheme, light (cream `#F1ECE0`, ink `#17262B`) or dark (the graphics' deep teal `#14232a`, gold `#E9B949`), realistic and modern** (textured, lit, with depth and real movement, as `reels/scripts-gfx` a_makkah / a_drag / a_burn / a_boulder), never flat doodles on pastel.
 
+## Every script, every format: hook → lock-in → body → rehook → body → CTA (owner, 19 Dec 2026)
+Applies to every video and every script, animated or filmed: quizzes, word stories, salah lines, talking heads. From the audit
+(`AUDIT-2026-12.md`: 80-89% swiped in 3 s on the long reels) and a format that works across niches.
+1. **Hook (0-2 s):** a number, a deadline, a story or a surprising claim about THIS video's payoff, said and big mid-screen on frame 0.
+   Never a general reminder ("don't have regret"), never a hook reused within a month. Test 3-6 with TypeSafe.
+2. **Lock-in (2-5 s):** one line saying what they get if they stay ("By the end you'll know…", "Stay for the second one…").
+3. **Body 1:** the one idea, shown, not only said (the Arabic on screen, word by word).
+4. **Rehook (~10-15 s):** one line that restarts curiosity ("But the Prophet ﷺ answered it in two words…").
+5. **Body 2:** the payoff. (A third body block only if the video is long; aim for 20-35 s.)
+6. **CTA that fits the video:**
+   - **4 in 5 (pure content):** one action for reach: comment one word or a score ("Which one are you? Comment…"), share with someone
+     specific, save, or follow ("Follow for one Arabic word a day"). No app, no link.
+   - **1 in 5 (the app):** an aligned lead magnet: the free thing IS the video's topic ("Comment 20 and I'll send you the 20 words").
+     Best once comment-keyword DMs are automatic (#389).
+
 ## The standard for EVERY video (owner, 12 Oct 2026; confirmed 15 Oct: it works, make ONLY this from now on)
 Reference: **`g4-past-i`** (#254) (`g4()` → `change()` + `hook_in()` in `build_formula.py`). Proof: g4 had the best hold of any quiz
 (42.7% still watching at 3 s vs 36-37%), 9.9 s average watch vs 6-7 s, 2.2k views on day 1. Every video we make from now on, of any
