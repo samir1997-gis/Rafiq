@@ -17,18 +17,19 @@ LOGO = '<span class="logo"><i>ر</i><em></em></span>'
 pages = []
 def page(html, cls="", foot=True):
     n = len(pages)
-    pages.append(f'<section class="pg {cls} {"L" if n % 2 == 0 else "R"}">{html}' + (f'<div class="ft"><span>Understand Your Salah</span><b>{n}</b></div>' if foot and n else "") + "</section>")
+    pages.append(f'<section class="pg {cls} {"L" if n % 2 == 0 else "R"}">{html}' + (f'<div class="ft"><span>30-day Ramadan challenge</span><b>{n}</b></div>' if foot and n else "") + "</section>")
 
 # ---- cover
 page(f'''<div class="arch"></div><div class="cb">{LOGO}<span>Rafiq Arabic</span></div>
-<div class="ctag">A 30-day Ramadan workbook</div><h1>Understand<br><i>Your Salah</i></h1>
+<div class="c30"><b>30</b><div><span>DAY</span></div></div><div class="crib">Ramadan Challenge</div>
+<h1>Understand<br>Your Salah</h1>
 <div class="cl" dir="rtl"><div><b lang="ar">سُبْحانَ</b><span dir="ltr">glory be to</span></div><div><b lang="ar">رَبِّيَ</b><span dir="ltr">my Lord</span></div><div><b lang="ar">الْأَعْلى</b><span dir="ltr">the Most High</span></div></div>
-<p class="cs">One line a day. Ten minutes a day.<br>Know what you&rsquo;re saying to Allah.</p>''', "cover", False)
+<p class="cs">One line a day. 10 minutes a day.<br>Know what you&rsquo;re saying to Allah.</p>''', "cover", False)
 # ---- 1: this book belongs to
 page(f'''<div class="mid"><div class="bis" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><p class="soft">In the name of Allah, the Most Gracious, the Most Merciful</p>
-<div class="own"><label>This book belongs to</label><div class="ln"></div><label>I started on</label><div class="ln"></div><label>I want to understand my salah because</label><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>''')
+<div class="own"><label>This book belongs to</label><div class="ln"></div><label>I started my 30-day challenge on</label><div class="ln"></div><label>I want to understand my salah because</label><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>''')
 # ---- 2: how it works
-page(f'''<div class="k">Start here</div><h2>You already know the words.<br><i>Now learn what they mean.</i></h2>
+page(f'''<div class="k">The 30-day Ramadan challenge</div><h2>You already know the words.<br><i>Now learn what they mean.</i></h2>
 <p>You say the same lines in every prayer. This book takes them one at a time, starting with the ones you say most, until you understand the whole salah.</p>
 <div class="big3"><div><b>30</b><span>days, one line<br>most days</span></div><div><b>10</b><span>minutes<br>a day</span></div><div><b>0</b><span>grammar books<br>needed</span></div></div>
 <h3>Every day has two pages</h3>
@@ -58,7 +59,7 @@ for w, t, ds in PLAN:
     for x in ds: d += 1; H += f'<span class="{"rv" if x in ("Review", "Pray it all") else ""}"><em>{d}</em>{x}</span>'
     H += "</div></div>"
 assert d == 30
-page(f'<div class="k">Your 30 days</div><h2>Colour in each day <i>as you finish it</i></h2>{H}'
+page(f'<div class="k">The 30-day Ramadan challenge</div><h2>Colour in each day <i>as you finish it</i></h2>{H}'
      '<div class="goal"><div><b>45%</b><span>after Day 7</span></div><div><b>75%</b><span>after Day 15</span></div><div><b>100%</b><span>after Day 24</span></div></div>'
      '<p class="fine">How much of what you say in a four-rak&lsquo;ah prayer you&rsquo;ll have learnt, by Rafiq&rsquo;s count of 425 words. It doesn&rsquo;t include the surah after Al-Fatiha.</p>')
 # ---- days 1-6: learn (left), do (right)
@@ -101,7 +102,7 @@ page('<div class="k">Answers</div><h2>Week 1</h2><div class="ans">' + "".join(
     '<div class="tip"><b>Next: Al-Fatiha.</b> You say it in every rak&lsquo;ah. By Day 15 you&rsquo;ll understand every word of it.</div>')
 
 face = lambda fam, f, w=400, st="normal": f'@font-face{{font-family:"{fam}";src:url("file://{HERE}/fonts/{f}");font-weight:{w};font-style:{st}}}'
-css = "".join([face("K", "karla-latin-400-normal.woff2"), face("K", "karla-latin-500-normal.woff2", 500), face("K", "karla-latin-700-normal.woff2", 700), face("S", "instrument-serif-latin-400-normal.woff2"),
+css = "".join([face("F", "fredoka-latin-600-normal.woff2", 600), face("F", "fredoka-latin-700-normal.woff2", 700), face("K", "karla-latin-400-normal.woff2"), face("K", "karla-latin-500-normal.woff2", 500), face("K", "karla-latin-700-normal.woff2", 700), face("S", "instrument-serif-latin-400-normal.woff2"),
     face("S", "instrument-serif-latin-400-italic.woff2", 400, "italic"), face("N", "noto-naskh-arabic-arabic-500-normal.woff2", 500), face("N", "noto-naskh-arabic-arabic-700-normal.woff2", 700), face("P", "ibm-plex-sans-arabic-arabic-700-normal.woff2", 700)]) + open(os.path.join(HERE, "book.css")).read()
 open(os.path.join(OUT, "book.html"), "w").write(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Understand Your Salah</title><style>{css}</style>{"".join(pages)}</html>')
 JS = """const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage();await p.goto('file://%s/book.html');await p.evaluate(()=>document.fonts.ready);
