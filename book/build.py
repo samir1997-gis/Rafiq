@@ -21,7 +21,7 @@ def page(html, cls="", foot=True):
 
 # ---- cover
 page(f'''<div class="arch"></div><div class="cb">{LOGO}<span>Rafiq Arabic</span></div>
-<div class="c30"><b>30</b><div><span>DAY</span></div></div><div class="crib">Ramadan Challenge</div>
+<div class="c30"><b>30</b><div>Day<br>Ramadan<br>Challenge</div></div>
 <h1>Understand<br>Your Salah</h1>
 <div class="cl" dir="rtl"><div><b lang="ar">سُبْحانَ</b><span dir="ltr">glory be to</span></div><div><b lang="ar">رَبِّيَ</b><span dir="ltr">my Lord</span></div><div><b lang="ar">الْأَعْلى</b><span dir="ltr">the Most High</span></div></div>
 <p class="cs">One line a day. 10 minutes a day.<br>Know what you&rsquo;re saying to Allah.</p>''', "cover", False)
@@ -39,7 +39,7 @@ page(f'''<div class="k">The 30-day Ramadan challenge</div><h2>You already know t
 <div class="tip"><b>Missed a day?</b> Carry on from where you stopped. The book works in any month.</div>
 <p class="fine">Some lines have more than one authentic wording. If yours is different, keep praying the way you were taught.</p>''')
 # ---- 3: get Rafiq
-page(f'''<div class="k">Before Day 1</div><h2>Get Rafiq, <i>so you can hear every line</i></h2>
+page(f'''<div class="k">Before Day 1</div><h2>Get Rafiq,<br><i>so you can hear every line</i></h2>
 <p>Rafiq is the Arabic app that goes with this book. You&rsquo;ll hear each line said clearly, practise the words and see how much of your salah you understand.</p>
 <div class="get"><div class="qr">{qr(GET)}</div><div><div class="gk">Scan with your phone&rsquo;s camera</div><p>It opens the right place for your phone.</p><p class="or">or type</p><div class="url">rafiq-arabic.com</div></div></div>
 <div class="ways"><div><h4>iPhone or iPad</h4><p>The code opens the App Store. Tap <b>Get</b>. You can also search the App Store for <b>Rafiq Arabic</b>.</p></div>
@@ -59,7 +59,7 @@ for w, t, ds in PLAN:
     for x in ds: d += 1; H += f'<span class="{"rv" if x in ("Review", "Pray it all") else ""}"><em>{d}</em>{x}</span>'
     H += "</div></div>"
 assert d == 30
-page(f'<div class="k">The 30-day Ramadan challenge</div><h2>Colour in each day <i>as you finish it</i></h2>{H}'
+page(f'<div class="k">The 30-day Ramadan challenge</div><h2>Tick off each day <i>as you finish it</i></h2>{H}'
      '<div class="goal"><div><b>45%</b><span>after Day 7</span></div><div><b>75%</b><span>after Day 15</span></div><div><b>100%</b><span>after Day 24</span></div></div>'
      '<p class="fine">How much of what you say in a four-rak&lsquo;ah prayer you&rsquo;ll have learnt, by Rafiq&rsquo;s count of 425 words. It doesn&rsquo;t include the surah after Al-Fatiha.</p>')
 # ---- days 1-6: learn (left), do (right)
@@ -102,7 +102,7 @@ page('<div class="k">Answers</div><h2>Week 1</h2><div class="ans">' + "".join(
     '<div class="tip"><b>Next: Al-Fatiha.</b> You say it in every rak&lsquo;ah. By Day 15 you&rsquo;ll understand every word of it.</div>')
 
 face = lambda fam, f, w=400, st="normal": f'@font-face{{font-family:"{fam}";src:url("file://{HERE}/fonts/{f}");font-weight:{w};font-style:{st}}}'
-css = "".join([face("F", "fredoka-latin-600-normal.woff2", 600), face("F", "fredoka-latin-700-normal.woff2", 700), face("K", "karla-latin-400-normal.woff2"), face("K", "karla-latin-500-normal.woff2", 500), face("K", "karla-latin-700-normal.woff2", 700), face("S", "instrument-serif-latin-400-normal.woff2"),
+css = "".join([face("F", "bricolage-grotesque-latin-600-normal.woff2", 600), face("F", "bricolage-grotesque-latin-800-normal.woff2", 700), face("K", "karla-latin-400-normal.woff2"), face("K", "karla-latin-500-normal.woff2", 500), face("K", "karla-latin-700-normal.woff2", 700), face("S", "instrument-serif-latin-400-normal.woff2"),
     face("S", "instrument-serif-latin-400-italic.woff2", 400, "italic"), face("N", "noto-naskh-arabic-arabic-500-normal.woff2", 500), face("N", "noto-naskh-arabic-arabic-700-normal.woff2", 700), face("P", "ibm-plex-sans-arabic-arabic-700-normal.woff2", 700)]) + open(os.path.join(HERE, "book.css")).read()
 open(os.path.join(OUT, "book.html"), "w").write(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Understand Your Salah</title><style>{css}</style>{"".join(pages)}</html>')
 JS = """const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage();await p.goto('file://%s/book.html');await p.evaluate(()=>document.fonts.ready);
