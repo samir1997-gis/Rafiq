@@ -1,0 +1,217 @@
+[
+ {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "file": "h1",
+  "text": "The FIRST question in your grave... starts with ONE of these five words."
+ },
+ {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "file": "w1",
+  "text": "Who."
+ },
+ {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "file": "w2",
+  "text": "What."
+ },
+ {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "file": "w3",
+  "text": "Where."
+ },
+ {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "file": "w4",
+  "text": "When."
+ },
+ {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "file": "w5",
+  "text": "Why."
+ },
+ {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "file": "g1",
+  "text": "Which one do you think it is? Comment your guess, before I tell you."
+ },
+ {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "file": "u1",
+  "text": "Now watch them work."
+ },
+ {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "file": "e1",
+  "text": "Who is this?"
+ },
+ {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "file": "e2",
+  "text": "What is this?"
+ },
+ {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "file": "e3",
+  "text": "Where is the mosque?"
+ },
+ {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "file": "e4",
+  "text": "When is the prayer?"
+ },
+ {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "file": "e5",
+  "text": "Why are you learning Arabic?"
+ },
+ {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "file": "r1",
+  "text": "So... which one comes first?"
+ },
+ {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "file": "p1",
+  "text": "Who is your Lord?"
+ },
+ {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "file": "p2",
+  "text": "May Allah keep us firm... when we're asked."
+ },
+ {
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "stability": 0.6,
+  "style": 0.1,
+  "speed": 0.9,
+  "file": "man-hadha",
+  "text": "مَنْ هَذا؟"
+ },
+ {
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "stability": 0.6,
+  "style": 0.1,
+  "speed": 0.9,
+  "file": "ma",
+  "text": "ما."
+ },
+ {
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "stability": 0.6,
+  "style": 0.1,
+  "speed": 0.9,
+  "file": "ma-hadha",
+  "text": "ما هَذا؟"
+ },
+ {
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "stability": 0.6,
+  "style": 0.1,
+  "speed": 0.9,
+  "file": "ayna-masjid",
+  "text": "أَيْنَ الْمَسْجِدُ؟"
+ },
+ {
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "stability": 0.6,
+  "style": 0.1,
+  "speed": 0.9,
+  "file": "mata-salah",
+  "text": "مَتى الصَّلاةُ؟"
+ },
+ {
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "stability": 0.6,
+  "style": 0.1,
+  "speed": 0.9,
+  "file": "man-rabbuka",
+  "text": "مَنْ رَبُّكَ؟"
+ },
+ {
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "stability": 0.6,
+  "style": 0.1,
+  "speed": 0.9,
+  "file": "man",
+  "text": "مَنْ؟"
+ },
+ {
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "stability": 0.6,
+  "style": 0.1,
+  "speed": 0.9,
+  "file": "ayna",
+  "text": "أَيْنَ؟"
+ },
+ {
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "stability": 0.6,
+  "style": 0.1,
+  "speed": 0.9,
+  "file": "mata",
+  "text": "مَتى؟"
+ },
+ {
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "stability": 0.6,
+  "style": 0.1,
+  "speed": 0.9,
+  "file": "limadha",
+  "text": "لِماذا؟"
+ },
+ {
+  "voice": "Ywuz3KyW2N5pqKNpwcCL",
+  "stability": 0.6,
+  "style": 0.1,
+  "speed": 0.9,
+  "file": "limadha-tadrusu",
+  "text": "لِماذا تَدْرُسُ الْعَرَبِيَّةَ؟"
+ }
+]
