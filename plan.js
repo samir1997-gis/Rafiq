@@ -13,6 +13,9 @@
    TypeSafe: tools/typesafe-exp/trial_model.py). Then lessons ask for a plan, but
    Home, Progress and the word list stay open, so nothing feels lost.
 
+   Buyers of "Understand Your Salah" (book/) are free until Eid al-Fitr instead, however early they
+   scan (private.book_ends in backend.sql). Every code in the book opens ramadan.html, which calls claimBook().
+
    The account's row in Supabase's `billing` table is the truth (written only by
    the server: supabase/functions). It's cached in localStorage so pages can
    decide straight away, and refreshed on every page.
@@ -32,6 +35,7 @@
   const priceLine = plan => inApp() ? '' : `${PRICES[plan].yearly} a year or ${PRICES[plan].monthly} a month.`;
   const PAYING = ['active','trialing','past_due'];
   const CACHE = 'rafiq_billing';
+  const BOOK = 'rafiq_book', EID = new Date('2027-03-10T23:59:00Z');   // the same moment as private.book_ends
   const KEY = 'rafiq_checks';
   const DAY = 86400000;
   const today = () => new Date().toISOString().slice(0,10);
@@ -48,7 +52,8 @@
     if(!row) return {kind:'unknown'};
     const s = { plan:row.plan, status:row.status, interval:row.interval, trialEndsAt:row.trial_ends_at ? new Date(row.trial_ends_at) : null,
                 periodEnd:row.current_period_end ? new Date(row.current_period_end) : null, cancelAtPeriodEnd:!!row.cancel_at_period_end,
-                hasCustomer:!!row.stripe_customer_id, source:row.source || 'stripe' };   // source: stripe | apple | google (#345)
+                hasCustomer:!!row.stripe_customer_id, source:row.source || 'stripe',
+                book:!!row.book_claimed_at, freeName:row.book_claimed_at ? 'free Ramadan access' : 'free week' };   // source: stripe | apple | google (#345)
     if(row.plan && PAYING.includes(row.status)) return {...s, kind:'paid'};
     const left = s.trialEndsAt ? s.trialEndsAt - Date.now() : -1;
     if(left > 0) return {...s, kind:'trial', daysLeft:Math.ceil(left / DAY), team:left > 366 * DAY};
@@ -81,6 +86,9 @@
     loading = (async () => {
       if(typeof sb==='undefined' || !sb || typeof currentUserId!=='function') return state();
       const uid = await currentUserId(); if(!uid) return state();
+      // came from the book and isn't free until Eid yet: kept until the server says yes (it gives it once per account)
+      let book = null; try{ book = localStorage.getItem(BOOK); }catch(_){}
+      if(book !== null){ const r = await sb.rpc('claim_book'); if(!r.error) try{ localStorage.removeItem(BOOK); }catch(_){} }
       const { data, error } = await sb.from('billing').select('*').eq('user_id', uid).maybeSingle();
       if(!error){
         row = data || null;
@@ -90,6 +98,15 @@
       return state();
     })().finally(() => { loading = null; });   // shares one request between callers, then fetches fresh next time
     return loading;
+  }
+
+  /* Free until Eid with the book. bookPending(day): remembered while they create an account or sign in (login.html);
+     claimBook(day): signed in, ask for it now. Resolves to state(). */
+  const bookPending = day => { try{ localStorage.setItem(BOOK, String(day || 0)); }catch(_){} };
+  async function claimBook(day){
+    if(loading) await loading;
+    if(!(row && row.book_claimed_at) && Date.now() < EID) bookPending(day);
+    return fetchRow();
   }
 
   /* Server actions (supabase/functions): billing checkout/portal/cancel/resume, account delete. */
@@ -138,5 +155,5 @@
     document.body.appendChild(d);
   }
   const dateText = d => d ? d.toLocaleDateString('en-GB', { day:'numeric', month:'long', year: d.getFullYear()!==new Date().getFullYear() ? 'numeric' : undefined }) : '';
-  window.RafiqPlan = { BETA, ESSENTIALS_CHECKS, PRICES, priceLine, tier, isComplete, checksLeft, useCheck, requirePlan, state, load, call, dateText };
+  window.RafiqPlan = { BETA, ESSENTIALS_CHECKS, PRICES, priceLine, tier, isComplete, checksLeft, useCheck, requirePlan, state, load, EID, bookPending, claimBook, call, dateText };
 })();

@@ -34,7 +34,10 @@ export const text = (html: string) => html.replace(/<li>/g, '• ').replace(/<br
 
 const endDay = (d: Date) => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/London' });
 
-export function welcome(name: string | null | undefined, trialEnds: Date) {
+// 'free week', or 'free Ramadan access' (until Eid) for buyers of the book (billing.book_claimed_at)
+const freeName = (book?: unknown) => book ? 'free Ramadan access' : 'free week';
+
+export function welcome(name: string | null | undefined, trialEnds: Date, book?: unknown) {
   return { subject: 'Welcome to Rafiq – here’s how to get started', html: frame(
     `<p style="margin:0 0 14px">${hi(name)}</p>` +
     p('Welcome to Rafiq. We’re glad you’re here. A few things will help you get the most from your first week.') +
@@ -48,7 +51,7 @@ export function welcome(name: string | null | undefined, trialEnds: Date) {
     p('Words come back for review just as you’re likely to forget them. Doing your reviews is what makes them stay. Missed a day? Just carry on.') +
     h('4. Explore Practise when you want more') +
     p('Verbs, joining words, a spelling bee, everyday essentials (numbers, days, months, colours) and real-life scenes are all in <b>Practise</b>.') +
-    h('Your free week') +
+    h(`Your ${freeName(book)}`) +
     p(`You have every part of Rafiq free until <b>${endDay(trialEnds)}</b>. No card needed. Before it ends, you can choose a plan to keep going. Your progress is always kept.`) +
     btn('Continue learning', `${SITE}/login.html`) +
     p('Tip: add Rafiq to your phone’s home screen so it opens like an app.') +
@@ -60,10 +63,20 @@ export function welcome(name: string | null | undefined, trialEnds: Date) {
 const PLANS = `<ul style="margin:0 0 20px;padding-left:20px"><li><b>Essentials</b> £6.99 a month or £49.99 a year: the whole course, reviews, audio and practice, and the 20 words you say most in salah</li>` +
   `<li><b>Complete</b> £11.99 a month or £79.99 a year: everything, plus <b>Your salah</b> in full (every word of the prayer and 10 short surahs, with Pray along), the conversation partner, unlimited smart checks, real-life scenes and the weak-spots review</li></ul>`;
 
-export function trialSoon(name: string | null | undefined, trialEnds: Date) {
-  return { subject: 'Your free week of Rafiq ends in 2 days', html: frame(
+// free until Eid, added by the book's code to an account that already existed (or signed up with Google or Apple)
+export function bookFree(name: string | null | undefined, trialEnds: Date) {
+  return { subject: 'Rafiq is yours, free until Eid', html: frame(
     `<p style="margin:0 0 14px">${hi(name)}</p>` +
-    p(`Your free week ends on <b>${endDay(trialEnds)}</b>. To keep learning after that, choose a plan. It takes a minute, and you can cancel any time.`) +
+    p(`Thank you for buying <b>Understand Your Salah</b>. Everything in Rafiq is free for you until Eid, <b>${endDay(trialEnds)}</b>. No card needed.`) +
+    p('Scan the code on each day’s page to hear that day’s line, then practise the words in <b>Your salah</b>.') +
+    btn('Open Your salah', `${SITE}/salah.html`) + p(support) +
+    `<p style="margin:0 0 22px">JazakAllahu khayran,<br>The Rafiq team</p>`) };
+}
+
+export function trialSoon(name: string | null | undefined, trialEnds: Date, book?: unknown) {
+  return { subject: `Your ${freeName(book)}${book ? ' to' : ' of'} Rafiq ends in 2 days`, html: frame(
+    `<p style="margin:0 0 14px">${hi(name)}</p>` +
+    p(`Your ${freeName(book)} ends on <b>${endDay(trialEnds)}</b>. To keep learning after that, choose a plan. It takes a minute, and you can cancel any time.`) +
     h('Two plans') +
     PLANS +
     btn('Choose a plan', `${SITE}/plans.html`) +
@@ -71,19 +84,19 @@ export function trialSoon(name: string | null | undefined, trialEnds: Date) {
     `<p style="margin:0 0 22px">The Rafiq team</p>`) };
 }
 
-export function trialLast(name: string | null | undefined) {
-  return { subject: 'Last day of your free week', html: frame(
+export function trialLast(name: string | null | undefined, book?: unknown) {
+  return { subject: `Last day of your ${freeName(book)}`, html: frame(
     `<p style="margin:0 0 14px">${hi(name)}</p>` +
-    p('Today is the last day of your free week. Choose a plan to carry on from where you are. Everything you’ve learned is saved.') +
+    p(`Today is the last day of your ${freeName(book)}. Choose a plan to carry on from where you are. Everything you’ve learned is saved.`) +
     btn('Choose a plan', `${SITE}/plans.html`) + p(support) +
     `<p style="margin:0 0 22px">The Rafiq team</p>`) };
 }
 
 // the day after the free week ends (#177): once, not paying
-export function trialEnded(name: string | null | undefined) {
-  return { subject: 'Your free week of Rafiq has ended', html: frame(
+export function trialEnded(name: string | null | undefined, book?: unknown) {
+  return { subject: `Your ${freeName(book)}${book ? ' to' : ' of'} Rafiq has ended`, html: frame(
     `<p style="margin:0 0 14px">${hi(name)}</p>` +
-    p('Your free week has ended. Everything you’ve learned is saved: your words, your progress and your streak are waiting where you left them.') +
+    p(`Your ${freeName(book)} has ended. Everything you’ve learned is saved: your words, your progress and your streak are waiting where you left them.`) +
     p('To carry on with your lessons and your salah, choose a plan. It takes a minute, and you can cancel any time.') +
     PLANS +
     btn('Choose a plan', `${SITE}/plans.html`) +
@@ -99,7 +112,7 @@ const every = (interval: string) => interval === 'year' ? 'year' : 'month';
 // as soon as someone subscribes, whenever that is
 export function subscribed(name: string | null | undefined, plan: 'essentials' | 'complete', interval: string, pence: number, firstCharge: Date | null) {
   const per = every(interval), when = firstCharge
-    ? `Your first payment of <b>${money(pence)}</b> will be taken on <b>${endDay(firstCharge)}</b>, when your free week ends. Until then, everything stays free.`
+    ? `Your first payment of <b>${money(pence)}</b> will be taken on <b>${endDay(firstCharge)}</b>, when your free time ends. Until then, everything stays free.`
     : `Your first payment of <b>${money(pence)}</b> has been taken today.`;
   return { subject: `Thank you for subscribing to ${NAMES[plan]}`, html: frame(
     `<p style="margin:0 0 14px">${hi(name)}</p>` +
@@ -133,8 +146,8 @@ export function ownerAlert(event: 'bought' | 'cancelled', who: { email: string; 
 export function cancelled(name: string | null | undefined, plan: 'essentials' | 'complete', kind: 'free' | 'refund' | 'keep',
                           o: { until?: Date | null; pence?: number; askRefund?: boolean } = {}) {
   const body = kind === 'free'
-    ? p(`You’ve cancelled <b>${NAMES[plan]}</b> during your free week, so <b>you won’t be charged</b>.`) +
-      (o.until ? p(`You can keep using everything until <b>${endDay(o.until)}</b>, when your free week ends.`) : '')
+    ? p(`You’ve cancelled <b>${NAMES[plan]}</b> during your free time, so <b>you won’t be charged</b>.`) +
+      (o.until ? p(`You can keep using everything until <b>${endDay(o.until)}</b>, when your free time ends.`) : '')
     : kind === 'refund'
     ? p(`You’ve cancelled <b>${NAMES[plan]}</b>, and because it was within 14 days of your payment, we’ve <b>refunded ${money(o.pence || 0)}</b> in full. It usually shows on your statement within 5–10 working days.`) +
       p('Your plan has ended. Your progress, words and streak are saved if you ever come back.')

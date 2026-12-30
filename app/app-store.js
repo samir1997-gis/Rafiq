@@ -98,7 +98,7 @@
       b.disabled = !pr || (s.kind === 'paid');
     });
     const status = document.getElementById('status');
-    if(status && s.kind === 'trial' && !s.team) status.innerHTML = `Your free week ends on <b>${P.dateText(s.trialEndsAt)}</b> (${s.daysLeft} day${s.daysLeft === 1 ? '' : 's'} left).`;   // the website's line about the first payment is Stripe's
+    if(status && s.kind === 'trial' && !s.team) status.innerHTML = `Your ${s.freeName} ends on <b>${P.dateText(s.trialEndsAt)}</b> (${s.daysLeft} day${s.daysLeft === 1 ? '' : 's'} left).`;   // the website's line about the first payment is Stripe's
     if(status && s.kind === 'paid') status.innerHTML = s.source === 'stripe'
       ? `You're on <b>${NAME[s.plan]}</b>, bought on rafiq-arabic.com: change or cancel it there.`
       : `You're on <b>${NAME[s.plan]}</b>, bought through ${s.source === 'apple' ? 'the App Store' : 'Google Play'}. <a href="#" id="spManage">Manage it</a>`;

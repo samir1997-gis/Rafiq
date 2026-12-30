@@ -9,8 +9,8 @@ from door import door
 from content import A, DAYS, SHARE, QUIZ, PLAN
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); OUT = os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True)
 SITE = "https://rafiq-arabic.com"
-GET = SITE + "/app/?utm_source=book"                               # iPhone → the App Store, everything else → the website
-DAY_URL = SITE + "/salah.html?utm_source=book&day={}"              # needs sign-in and the free week or Complete: change here if the book gets its own audio page
+GET = SITE + "/ramadan.html"                                       # create an account: Rafiq free until Eid
+DAY_URL = SITE + "/ramadan.html?day={}"                            # that day's line (ramadan.html). Printed: never change these addresses
 PARTS = {p["id"]: p for p in json.loads(subprocess.check_output(["node", "-e",
     'eval(require("fs").readFileSync("salah-data.js","utf8").replace("const SALAH","global.SALAH"));console.log(JSON.stringify(SALAH.parts))'], cwd=ROOT))}
 qr = lambda u: segno.make(u, error="m", micro=False).svg_inline(border=0, dark="#17262B", omitsize=True)
@@ -42,13 +42,13 @@ page(f'''<div class="k">The 30-day Ramadan challenge</div><h2>You already know t
 # ---- 3: get Rafiq
 page(f'''<div class="k">Before Day 1</div><h2>Get Rafiq,<br><i>so you can hear every line</i></h2>
 <p>Rafiq is the Arabic app that goes with this book. You&rsquo;ll hear each line said clearly, practise the words and see how much of your salah you understand.</p>
-<div class="get"><div class="qr">{qr(GET)}</div><div><div class="gk">Scan with your phone&rsquo;s camera</div><p>It opens the right place for your phone.</p><p class="or">or type</p><div class="url">rafiq-arabic.com</div></div></div>
-<div class="ways"><div><h4>iPhone or iPad</h4><p>The code opens the App Store. Tap <b>Get</b>. You can also search the App Store for <b>Rafiq Arabic</b>.</p></div>
-<div><h4>Android</h4><p>Use Rafiq in your browser. Open the site in Chrome, tap the menu <b>&#8942;</b>, then <b>Add to Home screen</b>.</p></div>
-<div><h4>Computer</h4><p>Go to <b>rafiq-arabic.com</b> and use the same account as on your phone.</p></div></div>
+<div class="get"><div class="qr">{qr(GET)}</div><div><div class="gk">Scan to get Rafiq free until Eid</div><p>It comes with this book. No card needed.</p><p class="or">or type</p><div class="url">rafiq-arabic.com/ramadan</div></div></div>
 <h3>Set it up in two minutes</h3>
-<ol class="steps two"><li><b>Try the first lesson.</b></li><li><b>Create your account</b> with your email.</li><li><b>Open &ldquo;Your salah&rdquo;.</b></li><li><b>Stay signed in,</b> so each day&rsquo;s code opens straight away.</li></ol>
-<div class="tip"><b>Your first 7 days are free.</b> After that, a plan keeps the full salah section open. This book works on its own too.</div>''')
+<ol class="steps two"><li><b>Scan the code</b> with your phone&rsquo;s camera.</li><li><b>Create your free account</b> on the page that opens.</li><li><b>Add Rafiq to your phone</b> (below).</li><li><b>Stay signed in,</b> so each day&rsquo;s code opens straight away.</li></ol>
+<div class="ways"><div><h4>iPhone or iPad</h4><p>Get <b>Rafiq Arabic</b> from the App Store, then sign in with the same account.</p></div>
+<div><h4>Android</h4><p>Open the site in Chrome, tap the menu <b>&#8942;</b>, then <b>Add to Home screen</b>.</p></div>
+<div><h4>Computer</h4><p>Go to <b>rafiq-arabic.com</b> and sign in with the same account.</p></div></div>
+<div class="tip"><b>Everything in Rafiq is free until Eid</b> (10 March 2027), however early you start. After that, choose a plan if you want to carry on. This book works on its own too.</div>''')
 # ---- 4: the first quiz
 page('<div class="k">Before you begin</div><h2>What do you understand <i>today?</i></h2><p>Write what each line means. Leave it blank if you don&rsquo;t know. You&rsquo;ll do this again on Day 30.</p><div class="qz">'
      + "".join(f'<div><b>{i}</b><span lang="ar" dir="rtl">{a}</span><i></i></div>' for i, (a, _) in enumerate(QUIZ, 1))

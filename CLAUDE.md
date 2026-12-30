@@ -51,6 +51,7 @@ what you make into its "Already made" list.
 - Signed out after time away (30 days, a day on a shared device; sent to sign-in with a message; Log out unchanged): `... -- python3 tests/idle_signout.py` (same server command as the smoke test).
 - The end of a lesson says what comes back tomorrow: `... -- python3 tests/tomorrow_note.py` (same server command as the smoke test).
 - The reminder prompt on Home in a browser (asked once from the second study day; an email reminder; not after "No reminders"): `... -- python3 tests/reminder_prompt.py` (same server command as the smoke test).
+- The book's free access until Eid (every code in `book/` opens `ramadan.html`: account, free to 10 March 2027, claimed once, each day's lines; the codes are printed, so its address and `?day=` never change): `... -- python3 tests/book_free.py` (same server command as the smoke test).
 - The first lesson before the account (a guest does the lesson, then creates an account to keep it; it counts after sign-up): `... -- python3 tests/guest_lesson.py` (same server command as the smoke test).
 - Landing page (compact tiles, hover and tap, scroll-in, reduced motion): `... -- python3 tests/landing.py` (same server command as the smoke test).
 - Owner dashboard (admin.html: tiles, visits per day, referrers, countries, sign-ups by source; non-admins kept out): `... -- python3 tests/admin_page.py` (same server command as the smoke test).
