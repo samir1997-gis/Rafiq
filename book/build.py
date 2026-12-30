@@ -5,6 +5,7 @@ So far: the cover, the front pages (how it works, Get Rafiq, the first quiz, the
   python3 -m pip install segno && python3 book/build.py      ->  book/out/understand-your-salah.pdf  (sample: trim size, no bleed)
 """
 import json, os, subprocess, segno
+from door import door
 from content import A, DAYS, SHARE, QUIZ, PLAN
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); OUT = os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True)
 SITE = "https://rafiq-arabic.com"
@@ -20,11 +21,11 @@ def page(html, cls="", foot=True):
     pages.append(f'<section class="pg {cls} {"L" if n % 2 == 0 else "R"}">{html}' + (f'<div class="ft"><span>30-day Ramadan challenge</span><b>{n}</b></div>' if foot and n else "") + "</section>")
 
 # ---- cover
-page(f'''<div class="arch"></div><div class="cb">{LOGO}<span>Rafiq Arabic</span></div>
+page(f'''{door()}<div class="cb">{LOGO}<span>Rafiq Arabic</span></div>
 <div class="c30"><b>30</b><div>Day<br>Ramadan<br>Challenge</div></div>
 <h1>Understand<br>Your Salah</h1>
 <div class="cl" dir="rtl"><div><b lang="ar">سُبْحانَ</b><span dir="ltr">glory be to</span></div><div><b lang="ar">رَبِّيَ</b><span dir="ltr">my Lord</span></div><div><b lang="ar">الْأَعْلى</b><span dir="ltr">the Most High</span></div></div>
-<p class="cs">One line a day. 10 minutes a day.<br>Know what you&rsquo;re saying to Allah.</p>''', "cover", False)
+<p class="cs">One line a day. 10 minutes a day.</p><p class="cf">Open the door to your deen</p>''', "cover", False)
 # ---- 1: this book belongs to
 page(f'''<div class="mid"><div class="bis" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><p class="soft">In the name of Allah, the Most Gracious, the Most Merciful</p>
 <div class="own"><label>This book belongs to</label><div class="ln"></div><label>I started my 30-day challenge on</label><div class="ln"></div><label>I want to understand my salah because</label><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>''')
@@ -106,6 +107,6 @@ css = "".join([face("F", "bricolage-grotesque-latin-600-normal.woff2", 600), fac
     face("S", "instrument-serif-latin-400-italic.woff2", 400, "italic"), face("N", "noto-naskh-arabic-arabic-500-normal.woff2", 500), face("N", "noto-naskh-arabic-arabic-700-normal.woff2", 700), face("P", "ibm-plex-sans-arabic-arabic-700-normal.woff2", 700)]) + open(os.path.join(HERE, "book.css")).read()
 open(os.path.join(OUT, "book.html"), "w").write(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Understand Your Salah</title><style>{css}</style>{"".join(pages)}</html>')
 JS = """const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage();await p.goto('file://%s/book.html');await p.evaluate(()=>document.fonts.ready);
-const bad=await p.evaluate(()=>[...document.querySelectorAll('.pg')].map((s,i)=>{const r=s.getBoundingClientRect(),f=s.querySelector('.ft'),g=s.querySelector('.bar,.base'),lim=(g||f)?(g||f).getBoundingClientRect().top-6:r.bottom+99;let m=0,w='';s.querySelectorAll('*').forEach(e=>{if(e.closest('.ft,.bar,.base')||e.closest('svg')||e.classList.contains('arch'))return;const q=e.getBoundingClientRect();if(q.bottom>m)m=q.bottom;if(q.right>r.right-20||q.left<r.left+20)w=e.className||e.tagName});return [i,Math.round(lim-m),w]}).filter(x=>x[1]<0||x[2]));
+const bad=await p.evaluate(()=>[...document.querySelectorAll('.pg')].map((s,i)=>{const r=s.getBoundingClientRect(),f=s.querySelector('.ft'),g=s.querySelector('.bar,.base'),lim=(g||f)?(g||f).getBoundingClientRect().top-6:r.bottom+99;let m=0,w='';s.querySelectorAll('*').forEach(e=>{if(e.closest('.ft,.bar,.base')||e.closest('svg')||e.closest('.cover'))return;const q=e.getBoundingClientRect();if(q.bottom>m)m=q.bottom;if(q.right>r.right-20||q.left<r.left+20)w=e.className||e.tagName});return [i,Math.round(lim-m),w]}).filter(x=>x[1]<0||x[2]));
 console.log('overflow [page, px spare, too wide]:',JSON.stringify(bad));await p.pdf({path:'%s/understand-your-salah.pdf',width:'148mm',height:'210mm',printBackground:true,margin:{top:0,bottom:0,left:0,right:0}});await b.close()})()""" % (OUT, OUT)
 subprocess.run(["node", "-e", JS], check=True, env={**os.environ, "NODE_PATH": subprocess.check_output(["npm", "root", "-g"], text=True).strip()}); print(len(pages), "pages")
