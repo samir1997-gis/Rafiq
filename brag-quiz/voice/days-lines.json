@@ -1,0 +1,97 @@
+[
+ {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "stability": 0.5,
+  "file": "h1",
+  "text": "[confident, curious] In the next THIRTY seconds... you'll know every day of the week in Arabic."
+ },
+ {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "file": "a1",
+  "text": "You only have to count to five."
+ },
+ {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "file": "d1",
+  "text": "Sunday."
+ },
+ {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "file": "d2",
+  "text": "Monday."
+ },
+ {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "file": "d3",
+  "text": "Tuesday."
+ },
+ {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "file": "d4",
+  "text": "Wednesday."
+ },
+ {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "file": "d5",
+  "text": "Thursday."
+ },
+ {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "file": "q1",
+  "text": "But two days have no number. Guess which two."
+ },
+ {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "file": "f1",
+  "text": "Friday. The day we GATHER."
+ },
+ {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "file": "s1",
+  "text": "Saturday. From a root that means... to stop."
+ },
+ {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "file": "r1",
+  "text": "Now say them with me."
+ },
+ {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "stability": 0.35,
+  "style": 0.45,
+  "speed": 1.08,
+  "file": "e1",
+  "text": "Which day were you born on? Comment it, in Arabic."
+ }
+]
