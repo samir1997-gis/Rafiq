@@ -5,7 +5,7 @@ The cover, the front pages (how it works, Get Rafiq, the first quiz, the 30 days
   python3 -m pip install segno && python3 book/build.py      ->  book/out/understand-your-salah.pdf  (sample: trim size, no bleed)
 """
 import json, os, re, subprocess, unicodedata, segno
-from door import door
+from door import door, wall
 from content import A, DAYS, REVIEWS, QUIZ, PLAN, MAP, PIECES
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); OUT = os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True)
 SITE = "https://rafiq-arabic.com"
@@ -172,13 +172,30 @@ page(f'''<div class="k">After Ramadan</div><h2>You know your salah.<br><i>Now ke
 <ol class="steps"><li><b>Keep one line a day.</b> Choose one line of your salah each morning and think about it in all five prayers.</li><li><b>Review your words in Rafiq.</b> They come back just as you&rsquo;re about to forget them.</li>
 <li><b>Learn more short surahs.</b> Five more are waiting in Your salah.</li><li><b>Start speaking and reading.</b> The course goes from the first letter to real conversations.</li></ol>
 <div class="get"><div class="qr">{qr(GET)}</div><div><div class="gk">Carry on with Rafiq</div><p>Free until Eid 2027 with this book. After that, choose a plan if you want to keep learning. Your progress is saved either way.</p><p class="or">or type</p><div class="url">rafiq-arabic.com/ramadan</div></div></div>
-<div class="tip"><b>Did this book help?</b> Tell one person about it, and leave a review where you bought it. It helps someone else understand their salah.</div>''')
+<div class="tip"><b>Did this book help?</b> Tell one person about it, and leave a review where you bought it. It helps someone else understand their salah.</div>
+<p class="imp">&copy; 2027 Rafiq Arabic. All rights reserved. Please don&rsquo;t copy or share these pages.<br>Qur&rsquo;an text: Tanzil Project (tanzil.net), Creative Commons Attribution 3.0. The English gives the meaning only and doesn&rsquo;t replace the Arabic.</p>''', "tail")
 
 face = lambda fam, f, w=400, st="normal": f'@font-face{{font-family:"{fam}";src:url("file://{HERE}/fonts/{f}");font-weight:{w};font-style:{st}}}'
 css = "".join([face("F", "bricolage-grotesque-latin-600-normal.woff2", 600), face("F", "bricolage-grotesque-latin-800-normal.woff2", 700), face("K", "karla-latin-400-normal.woff2"), face("K", "karla-latin-500-normal.woff2", 500), face("K", "karla-latin-700-normal.woff2", 700), face("S", "instrument-serif-latin-400-normal.woff2"),
     face("S", "instrument-serif-latin-400-italic.woff2", 400, "italic"), face("N", "noto-naskh-arabic-arabic-500-normal.woff2", 500), face("N", "noto-naskh-arabic-arabic-700-normal.woff2", 700), face("P", "ibm-plex-sans-arabic-arabic-700-normal.woff2", 700)]) + open(os.path.join(HERE, "book.css")).read()
-open(os.path.join(OUT, "book.html"), "w").write(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Understand Your Salah</title><style>{css}</style>{"".join(pages)}</html>')
-JS = """const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage();await p.goto('file://%s/book.html');await p.evaluate(()=>document.fonts.ready);
-const bad=await p.evaluate(()=>[...document.querySelectorAll('.pg')].map((s,i)=>{const r=s.getBoundingClientRect(),f=s.querySelector('.ft'),g=s.querySelector('.bar,.base'),lim=(g||f)?(g||f).getBoundingClientRect().top-6:r.bottom+99;let m=0,w='';s.querySelectorAll('*').forEach(e=>{if(e.closest('.ft,.bar,.base')||e.closest('svg')||e.closest('.cover'))return;const q=e.getBoundingClientRect();if(q.bottom>m)m=q.bottom;if(q.right>r.right-20||q.left<r.left+20)w=e.className||e.tagName});return [i,Math.round(lim-m),w]}).filter(x=>x[1]<0||x[2]));
-console.log('overflow [page, px spare, too wide]:',JSON.stringify(bad));await p.pdf({path:'%s/understand-your-salah.pdf',width:'148mm',height:'210mm',printBackground:true,margin:{top:0,bottom:0,left:0,right:0}});await b.close()})()""" % (OUT, OUT)
-subprocess.run(["node", "-e", JS], check=True, env={**os.environ, "NODE_PATH": subprocess.check_output(["npm", "root", "-g"], text=True).strip()}); print(len(pages), "pages")
+doc = lambda body, extra="": f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Understand Your Salah</title><style>{css}{extra}</style>{body}</html>'
+# ---- for the printer (Amazon KDP, A5, standard colour on white): the inside without the cover, and the cover in one piece (back, spine, front)
+BLEED, SPINE = 3.2, round((len(pages) - 1) * 0.002252 * 25.4, 2)     # KDP: 0.125 in all round; 0.002252 in a page. No words on the spine under 80 pages
+CW, CH = round(2 * 148 + SPINE + 2 * BLEED, 2), 210 + 2 * BLEED
+mini = lambda n: f'<div class="mini">{pages[n]}</div>'
+back = f"""<section class="bk">{wall()}<h2>You say it every day.<br><i>Do you know what it means?</i></h2>
+<p>Most of us learnt the words of the prayer long before we learnt their meaning. In 30 days, one line at a time, you&rsquo;ll understand everything you say, from the first Allahu akbar to the salam.</p>
+<div class="minis">{mini(10)}{mini(11)}</div>
+<ul><li>Every word explained, in plain English</li><li>Trace it, write it and bring it back</li><li>For adults and children</li><li>No Arabic needed: every line is written in English letters too</li></ul>
+<div class="bf"><div>{LOGO}<p><b>Comes with Rafiq,<br>free until Eid 2027</b>Scan the codes inside to<br>hear every line.</p></div><div class="bar13"></div></div></section>"""
+cover = f'<div class="wrap">{back}<div class="fr">{pages[0]}</div></div>'
+COVER_CSS = f"""@page{{size:{CW}mm {CH}mm;margin:0}}.wrap{{position:relative;width:{CW}mm;height:{CH}mm;overflow:hidden;background:#0F2B29}}.fr,.bk{{position:absolute;top:{BLEED}mm;width:148mm;height:210mm}}.bk{{left:{BLEED}mm}}.fr{{left:{round(BLEED + 148 + SPINE, 2)}mm}}
+.wrap .pg.cover{{overflow:visible;box-shadow:none;page-break-after:auto}}.door{{overflow:visible}}"""
+JOBS = []
+for name, html, w, h in (("understand-your-salah", doc("".join(pages)), 148, 210), ("print-inside", doc("".join(pages[1:])), 148, 210), ("print-cover", doc(cover, COVER_CSS), CW, CH)):
+    open(f"{OUT}/{name}.html", "w").write(html); JOBS.append([name, w, h])
+JS = """const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();await Promise.all(%s.map(async([n,w,h])=>{const p=await b.newPage();await p.goto('file://%s/'+n+'.html');await p.evaluate(()=>document.fonts.ready);
+if(n==='understand-your-salah'){const bad=await p.evaluate(()=>[...document.querySelectorAll('.pg')].map((s,i)=>{const r=s.getBoundingClientRect(),f=s.querySelector('.ft'),g=s.querySelector('.bar,.base'),lim=(g||f)?(g||f).getBoundingClientRect().top-6:r.bottom+99;let m=0,w='';s.querySelectorAll('*').forEach(e=>{if(e.closest('.ft,.bar,.base')||e.closest('svg')||e.closest('.cover'))return;const q=e.getBoundingClientRect();if(q.bottom>m)m=q.bottom;if(q.right>r.right-20||q.left<r.left+20)w=e.className||e.tagName});return [i,Math.round(lim-m),w]}).filter(x=>x[1]<0||x[2]));
+console.log('overflow [page, px spare, too wide]:',JSON.stringify(bad));}
+await p.pdf({path:'%s/'+n+'.pdf',width:w+'mm',height:h+'mm',printBackground:true,margin:{top:0,bottom:0,left:0,right:0}})}));await b.close()})()""" % (json.dumps(JOBS), OUT, OUT)
+subprocess.run(["node", "-e", JS], check=True, env={**os.environ, "NODE_PATH": subprocess.check_output(["npm", "root", "-g"], text=True).strip()}); print(len(pages), "pages; cover", CW, "x", CH, "mm, spine", SPINE)

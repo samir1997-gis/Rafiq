@@ -32,7 +32,11 @@ def door():
         f'<radialGradient id="lit" gradientUnits="userSpaceOnUse" cx="74" cy="112" r="92"><stop offset="0" stop-color="#FFFBF0"/><stop offset=".55" stop-color="#FFF1CC"/><stop offset="1" stop-color="#F2CE7E"/></radialGradient>'
         f'<radialGradient id="halo" gradientUnits="userSpaceOnUse" cx="74" cy="95" r="118"><stop offset="0" stop-color="#3B8272"/><stop offset=".55" stop-color="#1C4A43"/><stop offset="1" stop-color="#0F2B29"/></radialGradient>'
         f'<linearGradient id="spill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FBE3A6"/><stop offset="1" stop-color="#C99F45"/></linearGradient></defs>'
-        f'<rect x="-3" y="-3" width="154" height="216" fill="url(#halo)"/><rect x="-3" y="{FLOOR}" width="154" height="30" fill="#0B2220"/>'
-        f'<polygon points="{L},{FLOOR} {R},{FLOOR} 141,213 7,213" fill="url(#spill)"/>'
+        f'<rect x="-6" y="-4" width="158" height="218" fill="url(#halo)"/><rect x="-6" y="{FLOOR}" width="158" height="27" fill="#0B2220"/>'
+        f'<polygon points="{L},{FLOOR} {R},{FLOOR} 141.7,214 6.3,214" fill="url(#spill)"/>'
         f'<path d="{arch(2.6)}" fill="none" stroke="#E9C46A" stroke-width=".5" opacity=".7"/><path d="{arch(0)}Z" fill="url(#lit)"/><path d="{arch(0)}" fill="none" stroke="#E9C46A" stroke-width="1.3"/>'
         f'{side(-1, 0)}{side(1, 1)}</svg>')
+
+def wall():
+    """The same wall and floor with no door, for the back of the printed cover."""
+    return (f'<svg class="door" viewBox="0 0 148 210"><rect x="-4" y="-4" width="152.1" height="218" fill="url(#halo)"/><rect x="-4" y="{FLOOR}" width="152.1" height="27" fill="#0B2220"/></svg>')

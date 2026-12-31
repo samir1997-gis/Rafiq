@@ -1,5 +1,5 @@
 """The words of "Understand Your Salah" (owner, 30 Dec 2026). The prayer lines, meanings and word meanings are the app's (salah-data.js, still
-"awaiting teacher review"); the notes, transliterations and exercises are drafts. NOTHING here goes to print until a teacher has checked it."""
+"awaiting teacher review"); the notes, transliterations and exercises are drafts. The owner's teacher checked the book (31 Dec 2026); any change to the Arabic, meanings or notes after that needs checking again."""
 A = lambda s: f'<span class="a" lang="ar" dir="rtl">{s}</span>'
 
 # the share learnt (build.py's SHARE) = how much of what you say in a four-rak'ah prayer (425 words, the app's count) is in the lines learnt so far
