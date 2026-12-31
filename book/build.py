@@ -189,10 +189,14 @@ back = f"""<section class="bk">{wall()}<h2>You say it every day.<br><i>Do you kn
 <ul><li>Every word explained, in plain English</li><li>Trace it, write it and bring it back</li><li>For adults and children</li><li>No Arabic needed: every line is written in English letters too</li></ul>
 <div class="bf"><div>{LOGO}<p><b>Comes with Rafiq,<br>free until Eid 2027</b>Scan the codes inside to<br>hear every line.</p></div><div class="bar13"></div></div></section>"""
 cover = f'<div class="wrap">{back}<div class="fr">{pages[0]}</div></div>'
+# Amazon's: no limited-time offer (its rules for listings), and no white box (it prints its own around the barcode, not quite where ours is)
+amazon = cover
+for a, b in (('Comes with Rafiq, free until Eid 2027', 'Hear every line in the Rafiq app'), ('Comes with Rafiq,<br>free until Eid 2027', 'Hear every line<br>in the Rafiq app'), ('Scan the codes inside to<br>hear every line.', 'Scan the codes inside<br>to listen.'), ('<div class="bar13"></div>', '')):
+    assert a in amazon, a; amazon = amazon.replace(a, b)
 COVER_CSS = f"""@page{{size:{CW}mm {CH}mm;margin:0}}.wrap{{position:relative;width:{CW}mm;height:{CH}mm;overflow:hidden;background:#0F2B29}}.fr,.bk{{position:absolute;top:{BLEED}mm;width:148mm;height:210mm}}.bk{{left:{BLEED}mm}}.fr{{left:{round(BLEED + 148 + SPINE, 2)}mm}}
 .wrap .pg.cover{{overflow:visible;box-shadow:none;page-break-after:auto}}.door{{overflow:visible}}"""
 JOBS = []
-for name, html, w, h in (("understand-your-salah", doc("".join(pages)), 148, 210), ("print-inside", doc("".join(pages[1:])), 148, 210), ("print-cover", doc(cover, COVER_CSS), CW, CH)):
+for name, html, w, h in (("understand-your-salah", doc("".join(pages)), 148, 210), ("print-inside", doc("".join(pages[1:])), 148, 210), ("print-cover", doc(cover, COVER_CSS), CW, CH), ("print-cover-amazon", doc(amazon, COVER_CSS), CW, CH)):
     open(f"{OUT}/{name}.html", "w").write(html); JOBS.append([name, w, h])
 JS = """const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();await Promise.all(%s.map(async([n,w,h])=>{const p=await b.newPage();await p.goto('file://%s/'+n+'.html');await p.evaluate(()=>document.fonts.ready);
 if(n==='understand-your-salah'){const bad=await p.evaluate(()=>[...document.querySelectorAll('.pg')].map((s,i)=>{const r=s.getBoundingClientRect(),f=s.querySelector('.ft'),g=s.querySelector('.bar,.base'),lim=(g||f)?(g||f).getBoundingClientRect().top-6:r.bottom+99;let m=0,w='';s.querySelectorAll('*').forEach(e=>{if(e.closest('.ft,.bar,.base')||e.closest('svg')||e.closest('.cover'))return;const q=e.getBoundingClientRect();if(q.bottom>m)m=q.bottom;if(q.right>r.right-20||q.left<r.left+20)w=e.className||e.tagName});return [i,Math.round(lim-m),w]}).filter(x=>x[1]<0||x[2]));
