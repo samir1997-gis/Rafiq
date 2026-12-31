@@ -1,4 +1,4 @@
-# Shukr, for the end of the year: Samir on camera (~75 s; ~55 s without the rows marked *cut*) (#420)
+# Shukr, for the end of the year: Samir on camera (~90 s with the ayah; ~70 s without the row marked *cut*) (#420)
 
 Hook tested with TypeSafe (`tools/typesafe-exp/shukr_hook.py`): this one 2.04 stay / 1.86 sincere; "Saying Alhamdulillah isn't shukr" 1.25 / 0.55 (sounds like it puts the dhikr down).
 Question held open: does it show? Rehook halfway. The comment and share reasons sit in the middle, before the ayah.
