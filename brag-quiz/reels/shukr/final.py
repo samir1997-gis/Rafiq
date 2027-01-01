@@ -17,24 +17,16 @@ BOX = {"192": [(HA, "The Prophet ﷺ said", "grateful to Allah", .1), (AY, "Alla
  "193": [(HA, "because the Prophet ﷺ", "hasn't thanked Allah", .1), (AY, "But Allah said", "give you more", .1)], "194": [],
  "195": [(AB, "He said should I", "@", .35)], "196": [(AY, "He said @", "give you more", .15)], "197": [(AY, "worthy or deserving", "give you more", .1)],
  "A": [(RT, "shukr But", "But the Arabs used it", .1), (HA, "because the Prophet ﷺ", "thankful to Allah I'm", .0), (AY, "Because Allah says", "give you more", .1)],
- "B": [(CO, "for all the blessings", "during 2026", 1.45), (RT, "shukr which", "a blessing you've received", .0), (HA, "The Prophet ﷺ said", "thankful to Allah So", .0), (AY, "Because Allah says", "give you more", .1)]}
+ "B": [(CO, "for all the blessings", "during 2026", 1.45), (RT, "shukr which", "a blessing you've received", .0), (HA, "because the Prophet ﷺ", "thankful to Allah So", .0), (AY, "Because Allah says", "increase you", .25)]}
 HOOK = {"192": (3.0, [["DON’T PLAN", 170, 0], ["2027 YET", 250, 1]], False), "193": (None, [["YOU PRAYED ALL YEAR", 112, 0], ["AND STILL DIDN’T", 120, 0], ["THANK ALLAH", 184, 1]], False),
  "194": (None, [["STOP SAYING", 180, 0], ["ALHAMDULILLAH", 148, 1]], False), "195": (None, [["AN ANIMAL", 205, 1], ["IS MORE GRATEFUL", 130, 0], ["THAN YOU", 190, 0]], False),
- "196": (None, [["YOU DON’T DESERVE", 124, 0], ["A BETTER 2027", 160, 1]], False), "197": (None, [["YOU DON’T DESERVE", 124, 0], ["A BETTER 2027", 160, 1]], False)}
+ "196": (None, [["YOU DON’T DESERVE", 124, 0], ["A BETTER 2027", 160, 1]], False), "197": (None, [["YOU DON’T DESERVE", 124, 0], ["A BETTER 2027", 160, 1]], False),
+ "A": (None, [["AN ANIMAL", 205, 1], ["IS MORE GRATEFUL", 130, 0], ["THAN YOU", 190, 0]], False), "B": (None, [["STOP", 200, 0], ["PLANNING 2027", 158, 1]], False)}
 def config(n):
-    D = f"{W}/{n}"; F = json.load(open(f"{D}/keep.json")); END = sum(b - a for a, b in F) / 30; starts = []; t = 0
-    for a, b in F: starts.append(t); t += (b - a) / 30
-    def T(c):                                            # a time in cut.mov → in the tight cut
-        for (a, b), s in zip(F, starts):
-            if c < a / 30: return s
-            if c <= b / 30: return s + c - a / 30
-        return END
-    if n in "AB":
-        POS = []; q = 0
-        for src, s, f in chunks(n): k = round(f / FPS * 30); POS.append((src, s, s + k / 30, q)); q += k / 30
-        at = lambda c, x: min((max(0, a - x, x - b), t0 + min(max(x, a), b) - a) for src, a, b, t0 in POS if src == c)[1]
-        AR = [(T(at(*((("200", 144.5) if n == "A" else ("201", 100.45))))), T(at(*(("200", 147.5) if n == "A" else ("201", 103.0)))))]
-    else: m = tmap(n); AR = [(T(m(c, a)), T(m(c, b))) for c, a, b, *_ in OLD[n]["arab"]]
+    D = f"{W}/{n}"; F = json.load(open(f"{D}/keep.json")); END = sum(b - a for a, b in F) / 30; S = []; t = 0
+    for (c, a, b), (f0, f1) in zip(json.load(open(f"{D}/pieces.json")), F): S.append((c, a, b, t)); t += (f1 - f0) / 30
+    T = lambda c, x: min((max(0, a - x, x - b), t0 + min(max(x, a), b) - a) for q, a, b, t0 in S if q == c)[1]      # a time in the raw clip → in the cut
+    AR = [(T(c, a), T(c, b)) for c, a, b, *_ in (OLD[n]["arab"] if n not in "AB" else [("200", 144.4, 147.1)] if n == "A" else [("201", 100.4, 102.35)])]
     L = words(n, W, cw=json.load(open(f"{D}/tw.json")), skip=AR); flat = [w for l in L for w in l]
     N = lambda w: re.sub(r"[^a-z0-9@]", "", w.lower().replace("shukur", "shukr")); seq = [(N(w["w"]), w["s"], w["e"]) for w in flat if N(w["w"])]
     for a, b in AR: seq.append(("@", a, b))
@@ -51,16 +43,12 @@ def config(n):
     if n in HOOK:
         u, lines, both = HOOK[n]
         if u is None:                                    # the caption lines start after the hook is said: that's when the hook text goes
-            u = flat[0]["s"] - .02
+            u = flat[0]["s"] - .02 if n not in "AB" else seq[find({"A": "And before you skip", "B": "But how many of"}[n])[0]][1] - .02
         C["hookt"] = [round(u, 2), 930 if len(lines) == 2 else 900, lines]; hid = 0 if both else u
-    else:
-        u = seq[find({"A": "And before you skip", "B": "You know the more"}[n])[0]][1]; C["flicks"] = [[0, round(u - .05, 2), {"A": "AN ANIMAL\nIS MORE GRATEFUL\nTHAN YOU", "B": "STOP\nPLANNING 2027"}[n], {"A": 122, "B": 138}[n]]]; hid = u - .06 if n == "A" else 0
-        if n == "B":                                     # two glances down mid-sentence: covered by a flicker with the point on it
-            C["flicks"] += [[5.88, 6.66, "WHAT YOU\nWANT", 190], [14.84, 15.5, "THANK HIM", 205]]; P[0][0] = 15.5
+    if n in "AB":                                        # big words behind his head, no flicker (owner, 1 Jan 2027: "random flicker effects in random places")
         s = lambda p, q: [round(seq[find(p)[0]][1] - .05, 2), round(seq[find(q)[1]][2] + .1, 2)]
         C["titles"] = {"A": lambda: [[*s("He allowed you to", "housed you for 365 days"), "", "365 DAYS", 250], [*s("Send this video", "being there for you"), "", "THANK THEM", 215]],
                        "B": lambda: [[*s("taken five minutes", "sit down with Allah"), "", "5 MINUTES", 245], [*s("Send this video", "proper thank you"), "", "THANK THEM", 215]]}[n]()
-        C["punch"] = [[round(seq[find(p)[0]][1], 2), round(seq[find(p)[0]][2], 2)] for p in {"A": ["explain", "grows", "lowest", "somebody"], "B": ["asking", "showing", "lowest", "everything"]}[n]]
     C["sections"] = [[0, C["end"]]]; caps = []; L = [l for l in L if l[0]["s"] >= hid - .03]
     for i, l in enumerate(L):
         nx = L[i + 1][0]["s"] if i + 1 < len(L) else END; e = nx if nx - l[-1]["e"] < .5 else l[-1]["e"] + .3
@@ -75,8 +63,10 @@ def mux(n):
     CL = "highpass=f=70,afftdn=nr=12:nf=-60:tn=1,acompressor=threshold=0.07:ratio=3:attack=5:release=120"; LIM = "alimiter=limit=0.82:level=false:attack=3:release=60"; g = 0.0
     for _ in range(4):                                   # the limiter takes a little off: measure, correct, until it is -14
         lu = float(re.findall(r"I:\s+(-[\d.]+) LUFS", subprocess.run(["ffmpeg","-hide_banner","-i",f"{D}/t48.wav","-af",f"{CL},volume={g:.1f}dB,{LIM},ebur128","-f","null","-"],capture_output=True,text=True).stderr)[-1]); g += -14.1 - lu
-    ev = [(max(0, t - .05), v) for p in C["panels"] for t, v in ((p[0], .3), (p[1] - .4, .2))]; ins = sum([["-i", wh] for _ in ev], [])
-    fc = f"[0:v][1:v]overlay=0:0:format=auto,format=yuv420p[v];[0:a]{CL},volume={g:.1f}dB,{LIM}[vo];" + "".join(f"[{i+2}:a]aresample=48000,pan=mono|c0=c0,volume={v},adelay={int(t*1000)}[w{i}];" for i, (t, v) in enumerate(ev)) + "[vo]" + "".join(f"[w{i}]" for i in range(len(ev))) + f"amix=inputs={len(ev)+1}:normalize=0:duration=first,alimiter=limit=0.84:level=false[a]"
-    subprocess.run(["ffmpeg","-v","error","-y","-i",f"{D}/base.mov","-framerate","30","-i",f"{D}/front/%05d.png",*ins,"-filter_complex",fc,"-map","[v]","-map","[a]","-c:v","libx264","-crf","12","-preset","medium","-c:a","aac","-b:a","320k","-movflags","+faststart",f"{D}/final.tmp.mp4"],check=True)
+    ev = [(max(0, t - .05), v) for p in C["panels"] + C["titles"] for t, v in ((p[0], .13), (p[1] - .4, .09))]; ins = sum([["-i", wh] for _ in ev], [])
+    ex = []; bg = "[0:v]null[bb];"
+    if C["titles"]: q = len(ev) + 2; ex = ["-framerate","30","-i",f"{D}/back/%05d.png","-framerate","30","-i",f"{D}/mask/%05d.png"]; bg = f"[0:v]split[v0][v1];[v0][{q}:v]overlay=0:0:format=auto[b0];[{q+1}:v]format=gray[m];[v1][m]alphamerge[fg];[b0][fg]overlay=0:0:format=auto[bb];"
+    fc = bg + f"[bb][1:v]overlay=0:0:format=auto,format=yuv420p[v];[0:a]{CL},volume={g:.1f}dB,{LIM}[vo];" + "".join(f"[{i+2}:a]aresample=48000,pan=mono|c0=c0,volume={v},adelay={int(t*1000)}[w{i}];" for i, (t, v) in enumerate(ev)) + "[vo]" + "".join(f"[w{i}]" for i in range(len(ev))) + f"amix=inputs={len(ev)+1}:normalize=0:duration=first,alimiter=limit=0.84:level=false[a]"
+    subprocess.run(["ffmpeg","-v","error","-y","-i",f"{D}/base.mov","-framerate","30","-i",f"{D}/front/%05d.png",*ins,*ex,"-filter_complex",fc,"-map","[v]","-map","[a]","-c:v","libx264","-crf","12","-preset","medium","-c:a","aac","-b:a","320k","-movflags","+faststart",f"{D}/final.tmp.mp4"],check=True)
     os.replace(f"{D}/final.tmp.mp4", f"{D}/final.mp4"); print(n, "done")
 for n in sys.argv[3:]: {"config": config, "mux": mux}[step](n)

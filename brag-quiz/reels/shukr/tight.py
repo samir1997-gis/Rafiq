@@ -74,9 +74,17 @@ def plan(n, W):
     S2 = speech(o); gaps = [round(b[0] - a[1], 2) for a, b in zip(S2, S2[1:])]; miss = [round(j, 1) for j in J if not any(abs(j - l[0]) < 1.2 and l[2] == "join" for l in log)]
     print(f"{n}: {END:.1f} → {len(o)/16000:.1f} s, {len(F)} pieces; longest gaps left {sorted(gaps)[-6:]}; joins with no gap found {miss}; head down while speaking at {left}")
 TRIM = {"194": [(1034, 1027), (1066, 1069)], "196": [(1356, 1349), (1359, 1361)], "197": [(2275, 2269)]}   # a cut's frame → where it goes instead
-# eyes still coming up from the phone as he starts to speak: (time in the tight cut, frames). The sound stays; the picture starts that many frames in
-# and runs slower until it has caught up (within a second), so the shot opens with his eyes on the lens
-LIFT = {"192": [(33.53, 8)], "196": [(10.37, 10), (31.5, 4), (34.8, 10)], "197": [], "A": [(17.63, 9), (39.9, 3), (44.63, 7), (59.97, 9)], "B": [(31.57, 9), (37.43, 6), (61.6, 7), (68.47, 5)]}
+def glances(n, W):
+    """Per piece: how many frames at its start his eyes are still coming up from the phone, and at its end his head is already going down
+    (gaze.json: 10 a second, head pitch, yaw, eyes down, lids). The sound is never touched: only the picture is led in later or out earlier."""
+    F = json.load(open(f"{W}/{n}/keep.json")); g = np.array([[np.nan] * 4 if v[0] is None else v[:4] for v in json.load(open(f"{W}/{n}/gaze.json"))], float); md = np.nanmedian(g, 0); o = []
+    for a, b in F:
+        k = np.arange(a, b); q = np.stack([np.interp(k / 3, np.arange(len(g)), np.nan_to_num(g[:, c], nan=md[c])) for c in range(4)], 1); m = np.median(q, 0)
+        bad = (q[:, 3] > md[3] + .22) | (q[:, 0] > max(m[0], md[0]) + 7) | (q[:, 2] > md[2] + .2); out = (q[:, 3] > md[3] + .25) & (q[:, 0] > m[0] + 4) | (q[:, 0] > m[0] + 14); N = len(k); s = e = 0
+        while s < min(7, N // 4) and bad[s]: s += 1
+        while e < min(5, N // 4) and out[N - 1 - e]: e += 1
+        o.append((s + 1 if s > 1 else 0, e + 1 if e > 1 else 0))
+    return o
 def cut(n, W):
     """The pieces joined: the camera's drifting colour (green, then purple) evened out by the wall behind him, so a join doesn't show as a colour
     jump; every other piece a touch closer (8%), so a join reads as a new shot, not a skip."""
@@ -93,14 +101,13 @@ def cut(n, W):
         Z.append(1.08 if z else 1.0); t += (b - a) / 30
     json.dump(Z, open(f"{W}/{n}/zoom.json", "w"))
     cv2.setNumThreads(2); dec = subprocess.Popen(["ffmpeg","-v","error","-i",f"{W}/{n}/cut.mov","-vf","fps=30","-f","rawvideo","-pix_fmt","rgb24","-"], stdout=subprocess.PIPE, bufsize=w*h*3)
-    enc = subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s","1080x1920","-r","30","-i","-","-c:v","libx264","-crf","14","-preset","veryfast","-g","30","-pix_fmt","yuv420p",f"{W}/{n}/tight_v.mp4"], stdin=subprocess.PIPE)
-    want = {}; t = 0                                     # source frame → (zoom, how many times to write it)
-    for i, (a, b) in enumerate(F):
-        d = next((d for x, d in LIFT.get(n, []) if abs(x - t) < .05), 0); M = min(3 * d, b - a)
-        for j in range(b - a):
-            f = a + d + int(j * (M - d) / M) if d and j < M else a + j
+    enc = subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s","1080x1920","-r","30","-i","-","-c:v","libx264","-crf","11","-preset","veryfast","-g","30","-pix_fmt","yuv420p",f"{W}/{n}/tight_v.mp4"], stdin=subprocess.PIPE)
+    want = {}; GL = glances(n, W); print(n, "picture led in/out:", [(i, *q) for i, q in enumerate(GL) if any(q)])
+    for i, ((a, b), (d, u)) in enumerate(zip(F, GL)):    # source frame → (zoom, how many times to write it)
+        N = b - a; M = min(3 * d, N // 2); Q = min(3 * u, N // 2)
+        for j in range(N):
+            f = a + d + int(j * (M - d) / M) if d and j < M else b - 1 - u - int((N - 1 - j) * (Q - u) / Q) if u and j >= N - Q else a + j
             want[f] = (Z[i], want.get(f, (0, 0))[1] + 1)
-        t += (b - a) / 30
     i = 0; x = np.arange(256)
     while i < F[-1][1]:
         buf = dec.stdout.read(w * h * 3)
