@@ -95,6 +95,8 @@ kind (quiz, root, salah line, data reel, carousel-to-video, edits where it fits)
       compose the scene round it: the subject goes above or below the words, never behind them.
 - [ ] **The claim is checked against sources, not just the voice**: grammar against the Arabic (m1 said mashallah is "for the past"
       because شاءَ is past tense, but إِنْ شاءَ اللهُ has the same past form), anything religious against the hadith or tafsir, cited on screen.
+- [ ] **The hook is bold** (owner, 1 Jan 2027: "you always tend to play it too safe… not always exactly true but something you clarify later on. Sometimes controversial. Have shock factor").
+      The video clarifies it. The shock is about us, never a false statement about what Allah or the Prophet ﷺ said.
 - [ ] **A spoken hook** (owner, 12 Oct 2026): a bold, curiosity-first opening line ("Most people learn Arabic for years before they
       notice this trick"), on screen from frame 0 and spoken in the hook voice, **Callum** (`N2lVS1w4EtoT3dr4eOWO`, ElevenLabs);
       the Rafiq voice stays for the Arabic. The line can tease, the video must pay it off. `change(..., hook=(words, marks, mp3))` (`hook_in`) in

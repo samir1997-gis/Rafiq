@@ -25,3 +25,14 @@ Question held open: does it show? Rehook halfway. The comment and share reasons 
 - دابّة شكور: Lane's Lexicon ("a beast that fattens upon little fodder… as though thankful for that small benefit"), Asās al-Balāgha, al-Ṣiḥāḥ, Lisān al-ʿArab / Tāj al-ʿArūs ("its shukr is its growth showing"). They call it a figurative use, so say "they used it for", not "it originally means".
 - Feet swelling: al-Bukhārī 4836-4837, 6471; Muslim 2820. Thanking people: Abū Dāwūd 4811.
 - Avoid telling people to pray or fast specially for New Year's night: it invites a bidʿah argument and isn't the point.
+
+## The owner's direction (1 Jan 2027): an honest reel in the car, and bold hooks
+"Hooks need to be bold, not always exactly true but something you clarify later on. Sometimes controversial. Have shock factor." Text on screen / said / the line that clarifies it:
+- STOP saying Alhamdulillah / "Stop saying alhamdulillah." / "…if you're only saying it. Shukr is meant to show."
+- An animal is more grateful than you / "An animal is more grateful than you." / dābbah shakūr: a little food, and it shows.
+- You prayed all year and STILL didn't thank Allah / "You prayed all year, and you still didn't thank Allah." / Abu Dawud 4811: whoever doesn't thank the people.
+- You don't deserve a better 2027 / "You don't deserve a better 2027. And neither do I." / nobody earned 2026 either, it was given; 14:7.
+- Delete your 2027 goals / "Delete your goals for 2027." / "…until you've done this first."
+- Allah doesn't owe you a better year / the same / 14:7: but He's promised more to the thankful.
+- You're ungrateful. So am I. / the same / "I got to the end of 2026 and hadn't thanked Him for…"
+The one limit: shock about us, never a false statement about what Allah or the Prophet ﷺ said or accepts.
