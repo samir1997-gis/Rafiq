@@ -18,3 +18,5 @@ chain for all eight, effects well under it, crf 12). `tight.py plan` is the old 
 - Full-screen cards (`goals`) cover two shots in the recuts: a 0.9 s look at the phone (8, 0:50) and a shot that opens turned away (7, 0:20).
 - `reel.py layers` skips frames already drawn: clear `front/` and `back/` after any change to the cut or the captions.
 - The masters are on the owner's Drive: Rafiq videos / Shukr, 1 to 8.
+- **Video 9, the best-of** (#423): `best.py WORK all` stitches the strongest lines of 194, 193 and 196 (order chosen in `tools/typesafe-exp/shukr_best_script.py`),
+  then `reel.py layers` and `final.py WORK mux best`.
