@@ -77,6 +77,6 @@ def mux(n):
         lu = float(re.findall(r"I:\s+(-[\d.]+) LUFS", subprocess.run(["ffmpeg","-hide_banner","-i",f"{D}/t48.wav","-af",f"{CL},volume={g:.1f}dB,{LIM},ebur128","-f","null","-"],capture_output=True,text=True).stderr)[-1]); g += -14.1 - lu
     ev = [(max(0, t - .05), v) for p in C["panels"] for t, v in ((p[0], .3), (p[1] - .4, .2))]; ins = sum([["-i", wh] for _ in ev], [])
     fc = f"[0:v][1:v]overlay=0:0:format=auto,format=yuv420p[v];[0:a]{CL},volume={g:.1f}dB,{LIM}[vo];" + "".join(f"[{i+2}:a]aresample=48000,pan=mono|c0=c0,volume={v},adelay={int(t*1000)}[w{i}];" for i, (t, v) in enumerate(ev)) + "[vo]" + "".join(f"[w{i}]" for i in range(len(ev))) + f"amix=inputs={len(ev)+1}:normalize=0:duration=first,alimiter=limit=0.84:level=false[a]"
-    subprocess.run(["ffmpeg","-v","error","-y","-i",f"{D}/base.mov","-framerate","30","-i",f"{D}/front/%05d.png",*ins,"-filter_complex",fc,"-map","[v]","-map","[a]","-c:v","libx264","-crf","19","-preset","medium","-maxrate","9M","-bufsize","18M","-c:a","aac","-b:a","192k","-movflags","+faststart",f"{D}/final.tmp.mp4"],check=True)
+    subprocess.run(["ffmpeg","-v","error","-y","-i",f"{D}/base.mov","-framerate","30","-i",f"{D}/front/%05d.png",*ins,"-filter_complex",fc,"-map","[v]","-map","[a]","-c:v","libx264","-crf","12","-preset","medium","-c:a","aac","-b:a","320k","-movflags","+faststart",f"{D}/final.tmp.mp4"],check=True)
     os.replace(f"{D}/final.tmp.mp4", f"{D}/final.mp4"); print(n, "done")
 for n in sys.argv[3:]: {"config": config, "mux": mux}[step](n)

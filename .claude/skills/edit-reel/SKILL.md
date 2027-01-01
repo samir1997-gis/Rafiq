@@ -19,7 +19,9 @@ and `brag-quiz/VIDEO-STYLE.md` first. Don't change the method unless the owner a
    - **Split frame:** one, if the script has a list or a "how".
 4. Run `zoom`, `masks`, `layers` and `mix`. Check stills at the hook, each title, the steps and the end, and
    measure the loudness: about -14.5 LUFS, true peak under -0.5 dBFS.
-5. Send the reel to the owner with a short note, and write a caption by the posting rule in `brag-quiz/IDEAS.md`.
+5. **Put the full-quality master on the owner's Drive, every time, without being asked** (owner, 1 Jan 2027): run `mix` with `full` (crf 12, no
+   bitrate cap), then `python3 tools/drive-upload.py --sub "Name of the batch" <files>`, and give the link. The chat copy is only a preview.
+6. Send the reel to the owner with a short note, and write a caption by the posting rule in `brag-quiz/IDEAS.md`.
    Check the caption with TypeSafe.
 
 ## Cuts, glances and the ayah box (owner, 1 Jan 2027: a batch was sent back for these)
