@@ -41,6 +41,9 @@ def config(n):
     if n == "B":                                         # he looks down at the phone here for 0.9 s: a goals list, written and crossed off on his words
         i, j = find("isn't by planning and writing down your goals"); a = seq[i][1]; w = seq[i + 4][1]; z = seq[j][2]
         P.append([round(a - .12, 2), round(z + .22, 2), "goals", dict(title="MY 2027 GOALS", cap_top=1455, items=[[x, round(a + .2 + .3 * k, 2), round(w + .22 * k, 2)] for k, x in enumerate(["Get fit", "Earn more", "Travel more", "Read more"])])]); P.sort()
+    if n == "A":                                         # this line opens on his head turned away, hand at his mouth: two lines to read instead
+        i, j = find("it means it's not just saying you're grateful for something it's showing it through your actions")
+        P.append([round(seq[i][1] - .36, 2), round(seq[j][2] + .2, 2), "goals", dict(title="REAL SHUKR IS…", cap_top=1455, items=[["Not just saying it", round(seq[i + 4][1], 2), 999], ["Showing it", round(seq[i + 11][1], 2), 999]])]); P.sort()
     for a, b in zip(P, P[1:]): a[1] = min(a[1], b[0])
     C = dict(end=round(END, 2), split=None, steps=[], titles=[], title_top=135, cap_top=1090, ftitle_top=1000, flicks=[], punch=[], panels=P, broll=dict(split=[], flick=[f"self{k}" for k in range(6)]))
     if n in HOOK:
