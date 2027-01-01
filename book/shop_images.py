@@ -8,7 +8,7 @@ P={
 "2-what-you-get":('<div class="pg d"><h1>Understand every line<br><em>of your salah</em></h1><div class="c" style="left:110px;top:500px">'+B%(620,"perspective(2600px) rotateY(16deg)")+'</div><div class="l"><p><b>30</b>days, one line<br>most days</p><p><b>10</b>minutes a day</p><p><b>74</b>full-colour pages</p><p><b>0</b>Arabic needed<br>to start</p></div></div>'),
 "3-every-word":('<div class="pg p"><h1>Every word <em>explained</em></h1><div class="sheet" style="top:330px;left:170px;width:1260px;height:1340px"><img src="h10.jpg" style="width:1260px"></div></div>'),
 "4-write-it":('<div class="pg d"><h1>Trace it. Write it.<br><em>Remember it.</em></h1><div class="sheet" style="top:470px;left:190px;width:1220px;height:1230px"><img src="h11.jpg" style="width:1220px"></div></div>'),
-"5-the-30-days":('<div class="pg p"><h1 style="font-size:104px">Your whole prayer <em>in 30 days</em></h1><div class="sheet" style="top:310px;left:210px;width:1180px;height:1215px"><img src="t5.jpg" style="width:1180px;margin-top:-100px"></div></div>'),
+"5-the-30-days":('<div class="pg p"><h1 style="font-size:104px">Your whole prayer <em>in 30 days</em></h1><div class="sheet" style="top:310px;left:210px;width:1180px;height:1188px"><img src="t5.jpg" style="width:1180px;margin-top:-100px"></div></div>'),
 "6-certificate":('<div class="pg d"><h1>Finish it, and<br><em>see how far you’ve come</em></h1><div class="sheet" style="top:470px;left:330px;width:940px;height:1400px"><img src="t67.jpg" style="width:940px"></div></div>'),
 }
 css="""@font-face{font-family:Br;font-weight:800;src:url(bricolage-grotesque-latin-800-normal.woff2)}@font-face{font-family:Br;font-weight:600;src:url(bricolage-grotesque-latin-600-normal.woff2)}*{margin:0;box-sizing:border-box}
