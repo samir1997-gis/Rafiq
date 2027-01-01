@@ -18,7 +18,7 @@ BOX = {"192": [(HA, "The Prophet ﷺ said", "grateful to Allah", .1), (AY, "Alla
  "195": [(AB, "He said should I", "@", .35)], "196": [(AY, "He said @", "give you more", .15)], "197": [(AY, "worthy or deserving", "give you more", .1)],
  "A": [(RT, "shukr But", "But the Arabs used it", .1), (HA, "because the Prophet ﷺ", "thankful to Allah I'm", .0), (AY, "Because Allah says", "give you more", .1)],
  "B": [(CO, "for all the blessings", "during 2026", 1.45), (RT, "shukr which", "a blessing you've received", .0), (HA, "The Prophet ﷺ said", "thankful to Allah So", .0), (AY, "Because Allah says", "give you more", .1)]}
-HOOK = {"192": (3.0, [["DON’T PLAN", 170, 0], ["2027 YET", 250, 1]], True), "193": (None, [["YOU PRAYED ALL YEAR", 112, 0], ["AND STILL DIDN’T", 120, 0], ["THANK ALLAH", 184, 1]], False),
+HOOK = {"192": (3.0, [["DON’T PLAN", 170, 0], ["2027 YET", 250, 1]], False), "193": (None, [["YOU PRAYED ALL YEAR", 112, 0], ["AND STILL DIDN’T", 120, 0], ["THANK ALLAH", 184, 1]], False),
  "194": (None, [["STOP SAYING", 180, 0], ["ALHAMDULILLAH", 148, 1]], False), "195": (None, [["AN ANIMAL", 205, 1], ["IS MORE GRATEFUL", 130, 0], ["THAN YOU", 190, 0]], False),
  "196": (None, [["YOU DON’T DESERVE", 124, 0], ["A BETTER 2027", 160, 1]], False), "197": (None, [["YOU DON’T DESERVE", 124, 0], ["A BETTER 2027", 160, 1]], False)}
 def config(n):
