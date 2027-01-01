@@ -22,4 +22,15 @@ and `brag-quiz/VIDEO-STYLE.md` first. Don't change the method unless the owner a
 5. Send the reel to the owner with a short note, and write a caption by the posting rule in `brag-quiz/IDEAS.md`.
    Check the caption with TypeSafe.
 
+## Cuts, glances and the ayah box (owner, 1 Jan 2027: a batch was sent back for these)
+
+- **Every cut is bang on**: it starts on the first sound of the word, never on a breath or dead air, and ends as the last word dies away.
+  `reels/shukr/tight.py` does it (voice by pitch, so breaths don't count). Before sending, measure the silence across every join (under about
+  0.3 s). Pauses for effect stay; thinking pauses go.
+- **Never looking down at the phone**: look at the frames either side of every cut, and the first second after it. `LIFT` in `tight.py` opens the
+  shot with the eyes on the lens; cover a glance mid-sentence with a flicker, or drop the line.
+- **An ayah or hadith always goes in the cream pop-up box** with the Arabic, the meaning and the reference: panel kind `card` in
+  `reels/template/layers.html`. Never loose Arabic. Captions carry on underneath it.
+- **Captions sit around mid-screen**, and hook text is measured to fit the width (900 px at most).
+
 The approved result is `reels/3-things` v5 (`config-v4.json`, rendered with the current template).

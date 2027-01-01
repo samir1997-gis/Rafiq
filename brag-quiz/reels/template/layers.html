@@ -50,10 +50,23 @@ html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
 .pn.app .bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#21343A,#0E181B 72%)}
 .pn .ph{position:absolute;left:220px;top:215px;width:640px;height:1368px;border-radius:80px;background:#17262B;padding:15px;box-shadow:0 0 0 2px rgba(241,236,224,.14),0 40px 90px rgba(0,0,0,.55)}
 .pn .ph img{width:610px;height:1338px;border-radius:65px;object-fit:cover;object-position:top;display:block;background:#F1ECE0}
+/* card: THE ayah and hadith box (the Ramadan reels', owner 15 Dec 2026 and 1 Jan 2027: "we usually have a pop-up box with the Arabic text and the reference"):
+   cream, teal and gold edge, the Arabic, the meaning, the reference; up from below with a soft whoosh, out downwards; captions carry on under it */
+@font-face{font-family:NN;src:url(fonts/NotoNaskhArabic-Bold.ttf)}@font-face{font-family:CZ;src:url(fonts/cinzel-latin-700-normal.woff2)}@font-face{font-family:KA;src:url(fonts/karla-latin-700-normal.woff2)}
+.pn.card .bg{display:none}
+.pn.card .bx{position:absolute;left:80px;right:80px;padding:34px 40px 30px;border-radius:22px;background:rgba(246,238,219,.98);color:#17262B;text-align:center;
+  box-shadow:0 24px 50px rgba(0,0,0,.4),inset 0 0 0 6px #e7d6ab,inset 0 0 0 9px #2E7263}
+.pn.card .pre{font-family:KA;font-size:34px;color:#2E7263;margin-bottom:2px}.pn.card .pre i{font-family:NN,KA;font-style:normal}
+.pn.card .aa{font-family:NN;font-size:78px;direction:rtl;line-height:1.65}.pn.card .aa s{text-decoration:none;color:#2E7263}
+.pn.card .ee{font-family:CZ;font-size:42px;line-height:1.3}.pn.card .ee b{color:#2E7263}
+.pn.card small{display:block;font-family:KA;font-size:33px;color:#5d6b66;margin-top:14px}
+/* hook: the opening line as text while he says it (no flicker) */
+#hookt{position:absolute;left:0;right:0;text-align:center;font-family:AN;color:#fff;line-height:1.06;text-shadow:0 6px 26px rgba(0,0,0,.65),0 0 3px rgba(0,0,0,.5);display:none}#hookt div{white-space:nowrap}#hookt .g{color:#E9B949}
+#ftitle{white-space:pre-line}
 </style></head><body>
 <div id="back"><div id="small" class="t"></div><div id="big" class="t"></div></div>
 <div id="front"><div id="panel"></div><div id="split"><img id="s0"><img id="s1" style="top:648px;filter:grayscale(1) brightness(.38) contrast(1.3)"><img id="s2" style="top:1296px"></div>
-<div id="flick"><img id="fimg"><div id="fshade"></div><div id="ftitle" class="t"></div><div id="fflash"></div></div><div id="cap" class="t"></div></div>
+<div id="flick"><img id="fimg"><div id="fshade"></div><div id="ftitle" class="t"></div><div id="fflash"></div></div><div id="hookt"></div><div id="cap" class="t"></div></div>
 <script>
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), eo = x => 1 - Math.pow(1 - cl(x), 3);
 let C = null;   // the timings, set from Python
@@ -87,7 +100,7 @@ function update(t, layer) {
     const open = f0 === 0 && k === 0;        // the reel's first frames show the speaker, never a white flash (frame 0 rule)
     document.getElementById('fimg').style.filter = r === 0 && !open ? 'brightness(2.4) saturate(.3)' : r === 2 ? 'brightness(1.35)' : 'none';
     document.getElementById('fflash').style.opacity = f < 2 && !open ? 1 - f * .45 : 0;
-    const ft = document.getElementById('ftitle'); ft.textContent = title; ft.style.fontSize = (size || 150) + 'px';
+    const ft = document.getElementById('ftitle'); ft.textContent = title; if (C.ftitle_top) ft.style.top = C.ftitle_top + 'px'; ft.style.fontSize = (size || 150) + 'px';
     ft.style.transform = `scale(${1 + .12 * Math.exp(-(t - f0) * 8)})`;
     const w = (t - (f1 - .3)) / .3;          // circle wipe back to the speaker (not at the very end of the reel)
     fl.style.webkitMaskImage = f1 < C.end - .1 && w > 0 ? `radial-gradient(circle at 50% 42%, transparent ${eo(w) * 1300}px, #000 ${eo(w) * 1300 + 2}px)` : 'none';
@@ -100,13 +113,18 @@ function update(t, layer) {
       words: () => `<div class="lab" style="top:1465px">${o.title}</div><div class="ww">${o.words.map(([a, e]) => `<div class="w"><span class="ar"${o.ar ? ` style="font-size:${o.ar}px;white-space:nowrap"` : ''}>${a}</span><span class="en">${e}</span></div>`).join('')}</div><div class="tr">${o.line}</div>`,
       chat: () => `<div class="lab" style="top:150px;color:#B4322A">${o.title}</div>${o.lines.map(([w, a, e], i) => `<div class="bub ${i ? 'r' : 'l'}"><div class="when">${w}</div><div class="ar">${a}</div><div class="en">${e}</div></div>`).join('')}`,
       wall: () => `<div class="lab" style="top:130px">${o.title}</div><div class="grid">${[...o.seq].map(c => `<i data-g="${c === 'g' ? 1 : 0}"></i>`).join('')}</div>${o.pre ? `<div class="pre stat" style="top:1300px;font-size:240px;color:#E9B949">${o.pre}</div>` : ''}<div class="stat big" style="top:1300px;font-size:240px">${o.big}</div><div class="sub" style="top:1600px">${o.sub}</div>`,
+      card: () => `<div class="bx" style="top:${o.top || 930}px">${o.pre ? `<div class="pre">${o.pre}</div>` : ''}<div class="aa"${o.size ? ` style="font-size:${o.size}px"` : ''}>${o.ar}</div><div class="ee">${o.en}</div>${o.ref ? `<small>${o.ref}</small>` : ''}</div>`,
       app: () => `<div class="lab" style="top:100px">${o.title || ''}</div><div class="ph"><img></div>`,
       gfx: () => `<img class="gx" style="position:absolute;left:0;top:0;width:1080px;height:1920px">`,
       count: () => `<div class="lab" style="top:150px">${o.title}</div><div class="days">${o.prayers.map(([p, n]) => `<div class="d"><div class="dots">${'<i></i>'.repeat(n)}</div><div class="dn">${p}</div></div>`).join('')}</div><div class="stat" id="pc17" style="top:960px;font-size:330px;color:#C8372D">${o.big}</div><div class="sub" id="pcs" style="top:1400px">${o.sub}</div><div class="stat" id="pcy" style="top:1560px;font-size:150px">${o.year}</div>`
     })[kind](); }
     pn.style.display = 'block';
+    if (kind === 'card') {
+      const e = 1 - Math.pow(1 - cl((t - p0) / .45), 3), u = cl((t - (p1 - .32)) / .32), q = u * u, bx = pn.querySelector('.bx');
+      pn.style.transform = 'none'; bx.style.opacity = e * (1 - q); bx.style.transform = `translateY(${(1 - e) * 90 + q * 90}px) scale(${.96 + .04 * e})`;
+    } else {
     const k = o.cutin ? 1 : eo((t - p0) / .3), out = o.cutout ? 0 : cl((t - (p1 - .25)) / .25);   // cutin/cutout: a hard cut, no slide (the Aḥad edit: graphics back to back)
-    pn.style.transform = `translateX(${(1 - k) * 1080 - eo(out) * 1080}px)`;
+    pn.style.transform = `translateX(${(1 - k) * 1080 - eo(out) * 1080}px)`; }
     if (kind === 'words') pn.querySelectorAll('.w').forEach((el, i) => { const s = o.words[i][2]; el.classList.toggle('on', t >= s); el.style.transform = `scale(${pop(s)})`; });
     if (kind === 'chat') pn.querySelectorAll('.bub').forEach((el, i) => { const s = o.lines[i][3], e = eo((t - s) / .35); el.style.opacity = e; el.style.transform = `translateY(${(1 - e) * 60}px) scale(${pop(s)})`; });
     if (kind === 'wall') { const g = [...pn.querySelectorAll('.grid i[data-g="1"]')], f = cl((t - o.light) / o.dur);
@@ -122,11 +140,14 @@ function update(t, layer) {
       d.forEach((el, i) => el.classList.toggle('on', i < Math.round(f * d.length)));
       [['pc17', o.big_t], ['pcs', o.big_t], ['pcy', o.year_t]].forEach(([id, s]) => { const el = document.getElementById(id), e = eo((t - s) / .3); el.style.opacity = e; el.style.transform = `scale(${pop(s)})`; }); }
   } else { pn.style.display = 'none'; pn.dataset.k = ''; }
+  const H = C.hookt, hk = document.getElementById('hookt');
+  if (H && t < H[0]) { if (!hk.innerHTML) hk.innerHTML = H[2].map(([x, z, g]) => `<div style="font-size:${z}px" class="${g ? 'g' : ''}">${x}</div>`).join('');
+    const o2 = eo((t - (H[0] - .18)) / .18); hk.style.display = 'block'; hk.style.top = H[1] + 'px'; hk.style.opacity = 1 - o2; hk.style.transform = `translateY(${-40 * o2}px) scale(${1 + .05 * Math.exp(-t * 7)})`; } else hk.style.display = 'none';
   const cap = document.getElementById('cap'); let cur = null;
   for (const c of C.caps) if (t >= c[0] && t < c[1]) cur = c;
   const inSplit = t >= S[0] && t < S[1], inFlick = F >= 0;
-  cap.style.top = inSplit ? '920px' : inFlick ? '1560px' : PN && PN[2] === 'app' ? '1615px' : '1250px';
-  if (!cur || (PN && PN[2] !== 'app')) { cap.style.opacity = 0; return; }   // panels carry their own words
+  cap.style.top = inSplit ? '920px' : inFlick ? '1560px' : PN && PN[2] === 'app' ? '1615px' : PN && PN[2] === 'card' ? (PN[3].cap_top || 1455) + 'px' : (C.cap_top || 1250) + 'px';
+  if (!cur || (PN && PN[2] !== 'app' && PN[2] !== 'card')) { cap.style.opacity = 0; return; }   // panels carry their own words
   if (cap.dataset.k !== String(cur[0])) { cap.dataset.k = String(cur[0]);
     cap.innerHTML = cur[2].map(([w, s, e]) => `<span class="w${e ? ' em' : ''}" data-s="${s}">${w}</span>`).join(''); }
   // kinetic (owner, 13 Oct): each word comes in as it's said (rises, unblurs; a key word lands big from a zoom),
