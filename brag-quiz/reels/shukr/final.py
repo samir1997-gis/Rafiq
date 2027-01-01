@@ -67,6 +67,6 @@ def mux(n):
     ex = []; bg = "[0:v]null[bb];"
     if C["titles"]: q = len(ev) + 2; ex = ["-framerate","30","-i",f"{D}/back/%05d.png","-framerate","30","-i",f"{D}/mask/%05d.png"]; bg = f"[0:v]split[v0][v1];[v0][{q}:v]overlay=0:0:format=auto[b0];[{q+1}:v]format=gray[m];[v1][m]alphamerge[fg];[b0][fg]overlay=0:0:format=auto[bb];"
     fc = bg + f"[bb][1:v]overlay=0:0:format=auto,format=yuv420p[v];[0:a]{CL},volume={g:.1f}dB,{LIM}[vo];" + "".join(f"[{i+2}:a]aresample=48000,pan=mono|c0=c0,volume={v},adelay={int(t*1000)}[w{i}];" for i, (t, v) in enumerate(ev)) + "[vo]" + "".join(f"[w{i}]" for i in range(len(ev))) + f"amix=inputs={len(ev)+1}:normalize=0:duration=first,alimiter=limit=0.84:level=false[a]"
-    subprocess.run(["ffmpeg","-v","error","-y","-i",f"{D}/base.mov","-framerate","30","-i",f"{D}/front/%05d.png",*ins,*ex,"-filter_complex",fc,"-map","[v]","-map","[a]","-c:v","libx264","-crf","12","-preset","medium","-c:a","aac","-b:a","320k","-movflags","+faststart",f"{D}/final.tmp.mp4"],check=True)
+    subprocess.run(["ffmpeg","-v","error","-y","-i",f"{D}/base.mov","-framerate","30","-i",f"{D}/front/%05d.png",*ins,*ex,"-filter_complex",fc,"-map","[v]","-map","[a]","-c:v","libx264","-crf","12","-preset","medium","-x264-params","aq-mode=3:aq-strength=1.1","-c:a","aac","-b:a","320k","-movflags","+faststart",f"{D}/final.tmp.mp4"],check=True)
     os.replace(f"{D}/final.tmp.mp4", f"{D}/final.mp4"); print(n, "done")
 for n in sys.argv[3:]: {"config": config, "mux": mux}[step](n)
