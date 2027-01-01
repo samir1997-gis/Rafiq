@@ -1,5 +1,5 @@
 # Shukr in the car: seven versions to trial, one per hook (#420; owner, 1 Jan 2027)
-Each about 30-45 s. Sources: shukr-samir.md. Post as trial reels, one a day at the same time; compare skip rate first, then shares.
+Each about 45-50 s. Sources: shukr-samir.md. Post as trial reels, one a day at the same time; compare skip rate first, then shares.
 
 ## 1. You prayed all year and STILL didn't thank Allah
 You prayed all year. And you still didn't thank Allah. (stop)
@@ -49,8 +49,8 @@ Save this, and do it tonight. Then tell me the first thing you wrote down.
 
 ## 6. Allah doesn't owe you a better year
 Allah doesn't owe you a better year. (stop)
-He doesn't owe me one either. But there's one type of person He's promised more to. And it's not who you'd think.
-It's not the one who works the hardest. It's not the one with the best plan.
+He doesn't owe me one either. But there's a type of person He's promised more to. And you might not expect it.
+He didn't say the one with the best plan. Or the longest list of goals.
 He said: la'in shakartum la-azidannakum. If you're thankful, I will surely give you more.
 The thankful one. And maybe that's someone who had a really hard 2026. And still sat down and said, ya Allah, thank You for what You left me with.
 If that's you, I'd love to know what you're thankful for. And if it's someone you know, send them this. They need to hear it today.
