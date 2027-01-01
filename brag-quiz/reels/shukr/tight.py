@@ -66,13 +66,17 @@ def plan(n, W):
     for f in F:                                      # lids shut in the last tenth of a second, after the word: trimmed as well
         c = 0
         while c < 3 and f[1] - f[0] > 15 and g[min(len(g) - 1, round((f[1] - 1) / 3))][3] > .4: f[1] -= 1; c += 1
+    for a, b in TRIM.get(n, []):                     # air and a breath the voice follower kept, heard and trimmed by hand
+        for f in F:
+            f[0] = b if f[0] == a else f[0]; f[1] = b if f[1] == a else f[1]
     left = [d for d in down if any(a / 30 <= d < b / 30 for a, b in F)]
     json.dump(F, open(f"{W}/{n}/keep.json", "w")); o = np.concatenate([x[int(a / 30 * 16000):int(b / 30 * 16000)] for a, b in F]); sf.write(f"{W}/{n}/tight.wav", o, 16000)
     S2 = speech(o); gaps = [round(b[0] - a[1], 2) for a, b in zip(S2, S2[1:])]; miss = [round(j, 1) for j in J if not any(abs(j - l[0]) < 1.2 and l[2] == "join" for l in log)]
     print(f"{n}: {END:.1f} → {len(o)/16000:.1f} s, {len(F)} pieces; longest gaps left {sorted(gaps)[-6:]}; joins with no gap found {miss}; head down while speaking at {left}")
+TRIM = {"194": [(1034, 1027), (1066, 1069)], "196": [(1356, 1349), (1359, 1361)], "197": [(2275, 2269)]}   # a cut's frame → where it goes instead
 # eyes still coming up from the phone as he starts to speak: (time in the tight cut, frames). The sound stays; the picture starts that many frames in
 # and runs slower until it has caught up (within a second), so the shot opens with his eyes on the lens
-LIFT = {"192": [(33.53, 8)], "196": [(10.37, 10), (31.5, 4), (35.1, 10)], "197": [], "A": [(17.63, 9), (39.9, 3), (44.63, 7), (59.97, 9)], "B": [(31.57, 9), (37.43, 6), (61.6, 7), (68.47, 5)]}
+LIFT = {"192": [(33.53, 8)], "196": [(10.37, 10), (31.5, 4), (34.8, 10)], "197": [], "A": [(17.63, 9), (39.9, 3), (44.63, 7), (59.97, 9)], "B": [(31.57, 9), (37.43, 6), (61.6, 7), (68.47, 5)]}
 def cut(n, W):
     """The pieces joined: the camera's drifting colour (green, then purple) evened out by the wall behind him, so a join doesn't show as a colour
     jump; every other piece a touch closer (8%), so a join reads as a new shot, not a skip."""

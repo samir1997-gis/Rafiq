@@ -114,8 +114,7 @@ elif STEP == "masks":
 elif STEP == "layers":
     from playwright.sync_api import sync_playwright
     C = J("config.json"); clips = os.path.join(REPO, "brag-output-v9-12", "clips")
-    if not os.path.exists("fonts"):
-        shutil.copytree(os.path.join(REPO, "brag-quiz", "fonts"), "fonts")
+    shutil.copytree(os.path.join(REPO, "brag-quiz", "fonts"), "fonts", dirs_exist_ok=True)   # always fresh: an old copy lacked the box's fonts
     shutil.copy(os.path.join(HERE, "layers.html"), "layers.html")
     for c in C["broll"]["split"]:      # B-roll: the app's own screen recordings until the owner films some
         if not os.path.exists(f"broll/{c}"):

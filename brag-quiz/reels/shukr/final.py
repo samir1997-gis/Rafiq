@@ -10,7 +10,7 @@ W, step = sys.argv[1:3]
 AY = dict(ar="﴿<s>لَئِن شَكَرْتُمْ</s> لَأَزِيدَنَّكُمْ﴾", en="“If you are <b>thankful</b>, I will surely give you <b>more</b>.”", ref="Ibrahim 14:7", size=84)
 HA = dict(pre="The Prophet <i>ﷺ</i> said", ar="لَا يَشْكُرُ اللَّهَ مَنْ <s>لَا يَشْكُرُ النَّاسَ</s>", en="“Whoever does not thank <b>people</b> has not thanked <b>Allah</b>.”", ref="Sunan Abi Dawud 4811", size=68)
 AB = dict(pre="The Prophet <i>ﷺ</i> said", ar="أَفَلَا أَكُونُ <s>عَبْدًا شَكُورًا</s>", en="“Should I not be a <b>thankful</b> servant?”", ref="Sahih al-Bukhari 4836", size=84)
-CO = dict(ar="﴿وَإِن تَعُدُّوا نِعْمَةَ اللَّهِ <s>لَا تُحْصُوهَا</s>﴾", en="“If you tried to count the blessings of Allah, you could <b>never</b> number them.”", ref="an-Nahl 16:18", size=70)
+CO = dict(ar="﴿وَإِن تَعُدُّوا نِعْمَةَ اللَّهِ <s>لَا تُحْصُوهَا</s>﴾", en="“If you tried to count the blessings of Allah, you could <b>never</b> number them.”", ref="an-Nahl 16:18", size=58)
 RT = dict(ar="<s>شُكْر</s>", en="thankfulness that <b>shows</b>", ref="root: ش ك ر", size=130)
 # box: (card, from these words, to the end of these words, extra seconds)
 BOX = {"192": [(HA, "The Prophet ﷺ said", "grateful to Allah", .1), (AY, "Allah already answered", "So before you start", .1)],
@@ -54,9 +54,9 @@ def config(n):
             u = flat[0]["s"] - .02
         C["hookt"] = [round(u, 2), 930 if len(lines) == 2 else 900, lines]; hid = 0 if both else u
     else:
-        u = seq[find({"A": "And before you skip", "B": "You know the more"}[n])[0]][1]; C["flicks"] = [[0, round(u - .05, 2), {"A": "AN ANIMAL\nIS MORE GRATEFUL\nTHAN YOU", "B": "STOP\nPLANNING 2027"}[n], {"A": 128, "B": 150}[n]]]; hid = u - .06 if n == "A" else 0
+        u = seq[find({"A": "And before you skip", "B": "You know the more"}[n])[0]][1]; C["flicks"] = [[0, round(u - .05, 2), {"A": "AN ANIMAL\nIS MORE GRATEFUL\nTHAN YOU", "B": "STOP\nPLANNING 2027"}[n], {"A": 122, "B": 138}[n]]]; hid = u - .06 if n == "A" else 0
         if n == "B":                                     # two glances down mid-sentence: covered by a flicker with the point on it
-            C["flicks"] += [[5.88, 6.66, "WHAT YOU\nWANT", 190], [14.84, 15.5, "THANK HIM", 230]]; P[0][0] = 15.5
+            C["flicks"] += [[5.88, 6.66, "WHAT YOU\nWANT", 190], [14.84, 15.5, "THANK HIM", 205]]; P[0][0] = 15.5
         s = lambda p, q: [round(seq[find(p)[0]][1] - .05, 2), round(seq[find(q)[1]][2] + .1, 2)]
         C["titles"] = {"A": lambda: [[*s("He allowed you to", "housed you for 365 days"), "", "365 DAYS", 250], [*s("Send this video", "being there for you"), "", "THANK THEM", 215]],
                        "B": lambda: [[*s("taken five minutes", "sit down with Allah"), "", "5 MINUTES", 245], [*s("Send this video", "proper thank you"), "", "THANK THEM", 215]]}[n]()
