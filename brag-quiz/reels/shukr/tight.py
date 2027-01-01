@@ -34,6 +34,10 @@ def speech(x, r=16000, hop=160):
     for s in S:
         k = s[0]                                        # a soft start ("the", "pr-") and a soft end ("-where", "-ful", "-nakum"): follow the voice until it dies away
         while k > 0 and s[0] - k < 12 and ((lo[k - 1] > pl - 33 and per[k - 1] > .45) or hi[k - 1] > ph - 22): k -= 1
+        z = next((m for m in range(k, max(0, k - 13), -1) if hi[m] > ph + 3), None)      # a long hiss ("sh-ukr"), or one before a closed mouth ("s-top", "s-tart"); a breath isn't this loud
+        if z is not None:
+            while z > 0 and s[0] - z < 40 and hi[z - 1] > ph - 8: z -= 1
+            k = z
         s[0] = k; k = s[1]
         while k < N - 1 and k - s[1] < 35 and lo[k] > pl - 40 and per[k] > .3: k += 1
         q = k                                           # and a hiss after a closed mouth ("wat-ched", "si-x")
