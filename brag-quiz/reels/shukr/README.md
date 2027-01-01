@@ -15,3 +15,6 @@ chain for all eight, effects well under it, crf 12). `tight.py plan` is the old 
   and writing" (read off the phone).
 - ffmpeg's subtitles draw Arabic unjoined and back to front: draw it in Chromium.
 - Check a file's length before sending it: a phone copy still being written was sent once.
+- Full-screen cards (`goals`) cover two shots in the recuts: a 0.9 s look at the phone (8, 0:50) and a shot that opens turned away (7, 0:20).
+- `reel.py layers` skips frames already drawn: clear `front/` and `back/` after any change to the cut or the captions.
+- The masters are on the owner's Drive: Rafiq videos / Shukr, 1 to 8.

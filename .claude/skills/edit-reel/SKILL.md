@@ -33,8 +33,9 @@ and `brag-quiz/VIDEO-STYLE.md` first. Don't change the method unless the owner a
 - **Every cut is bang on**: it starts on the first sound of the word, never on a breath or dead air, and ends as the last word dies away. Soft
   starts count ("s-top", "sh-ukr"). `reels/shukr/takes.py` (the cut list) and `tight.py cut` do it. Silence at a join stays under about 0.3 s;
   pauses for effect stay, thinking pauses go.
-- **Never looking down at the phone**: look at the frames either side of every cut. Fix the picture (`tight.py cut` leads it past the glance by a few
-  frames), or drop the line. Never shorten a word to hide a glance, and no flicker to cover one.
+- **Never looking down at the phone**: look at the eyes through the whole finished video (a sheet of his face, 6 frames a second), not only at the
+  cuts. Fix the picture (`tight.py cut` leads it past a glance by a few frames), cover a longer one with a full-screen card that shows what he's
+  saying (panel kind `goals`), or drop the line. Never shorten a word to hide a glance, and no flicker to cover one.
 - **Every video sounds the same**: one voice chain for all (`reels/shukr/final.py mux`), with the effects well under the voice.
 - **Natural picture**: no heavy grade or big zoom on phone footage, they bring up grain. Zoom into dark corners of a finished frame to check.
 - **An ayah or hadith always goes in the cream pop-up box** with the Arabic, the meaning and the reference: panel kind `card` in
