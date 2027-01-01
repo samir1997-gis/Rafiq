@@ -38,6 +38,9 @@ def config(n):
     for c, a, b, x in BOX[n]:
         i, _ = find(a); i += a == "worthy or deserving" and 3; st = seq[i][1] - .12; _, j = find(b, st); tail = {"thankful to Allah I'm": 1, "thankful to Allah So": 1}.get(b, 0); en = seq[j - tail][2] + x
         P.append([round(max(0, st), 2), round(min(en, END - .05), 2), "card", dict(c, top=930, cap_top=1455)])
+    if n == "B":                                         # he looks down at the phone here for 0.9 s: a goals list, written and crossed off on his words
+        i, j = find("isn't by planning and writing down your goals"); a = seq[i][1]; w = seq[i + 4][1]; z = seq[j][2]
+        P.append([round(a - .12, 2), round(z + .22, 2), "goals", dict(title="MY 2027 GOALS", cap_top=1455, items=[[x, round(a + .2 + .3 * k, 2), round(w + .22 * k, 2)] for k, x in enumerate(["Get fit", "Earn more", "Travel more", "Read more"])])]); P.sort()
     for a, b in zip(P, P[1:]): a[1] = min(a[1], b[0])
     C = dict(end=round(END, 2), split=None, steps=[], titles=[], title_top=135, cap_top=1090, ftitle_top=1000, flicks=[], punch=[], panels=P, broll=dict(split=[], flick=[f"self{k}" for k in range(6)]))
     if n in HOOK:
@@ -57,7 +60,7 @@ def config(n):
         caps.append([round(l[0]["s"], 2), round(e, 2), [[w["w"].replace("'", "’"), round(w["s"], 2), w["g"]] for w in l]])
     C["caps"] = caps; json.dump(C, open(f"{D}/config.json", "w"), ensure_ascii=False, indent=1)
     sh = [f"{c[0]}-{c[1]} {' '.join(w[0] for w in c[2])}" for c in caps if c[1] - c[0] < .28]
-    print(n, C["end"], "hook to", C.get("hookt", C["flicks"] and C["flicks"][0])[0 if n in HOOK else 1], "| boxes", [(p[0], p[1], p[3]["ref"]) for p in P], "| Arabic", [(round(a, 2), round(b, 2)) for a, b in AR], "| titles", [t[:2] + t[3:4] for t in C["titles"]], "| flashes", sh)
+    print(n, C["end"], "hook to", C.get("hookt", C["flicks"] and C["flicks"][0])[0 if n in HOOK else 1], "| boxes", [(p[0], p[1], p[3].get("ref", p[2])) for p in P], "| Arabic", [(round(a, 2), round(b, 2)) for a, b in AR], "| titles", [t[:2] + t[3:4] for t in C["titles"]], "| flashes", sh)
 def mux(n):
     D = f"{W}/{n}"; C = json.load(open(f"{D}/config.json")); wh = os.path.abspath(f"{os.path.dirname(os.path.abspath(__file__))}/../../sfx/soft/whoosh.wav")
     CL = "highpass=f=70,afftdn=nr=12:nf=-60:tn=1,acompressor=threshold=0.07:ratio=3:attack=5:release=120"; LIM = "alimiter=limit=0.82:level=false:attack=3:release=60"; g = 0.0
