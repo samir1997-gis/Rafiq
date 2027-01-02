@@ -1,0 +1,12 @@
+# The first message to small UK creators about the workbook (owner, 31 Dec 2026), sent by TikTok or Instagram DM.
+exec(open("tools/typesafe-exp/darasa_caption.py").read().split("CTX =")[0])
+WHO = {"mum": "a UK Muslim mum with 17,000 TikTok followers who gets a few brand messages a week", "imam": "a UK imam and Qur'an teacher with 30,000 followers", "small": "a UK Muslim mum with 2,800 followers who reviews things for families", "big": "a UK Muslim creator with 95,000 followers who gets many brand messages"}
+M = {"question": "Assalamu alaykum [name]! Quick question: do you know what every line of your salah means? Most of us don't, so we made a 30-day Ramadan workbook that teaches one line a day. I loved your video about [their video]. Can I send you a free copy? No obligation to post. If you like it and want to share it, you'd earn 20% of every sale.",
+     "short": "Assalamu alaykum [name], I loved your video about [their video]. We've made a 30-day Ramadan workbook that helps you understand your salah, one line a day. Can I send you a free copy? If you like it and want to share it, you'd earn 20% of every sale (about £3 a book). If it's not for you, no problem at all.",
+     "deal": "Assalamu alaykum [name]! We're launching Understand Your Salah, a 30-day Ramadan workbook, and we're picking 40 UK creators to share it. You get a free copy and 20% of every sale through TikTok Shop. You'd post one video within 14 days. Interested?"}
+Q = {"reply": {"type": "score", "instructions": "A direct message from a brand they don't know: `m` Reader: `who`. How likely are they to reply yes?", "criteria": ["Very unlikely", "Unlikely", "Likely", "Very likely"]},
+     "real": {"type": "score", "instructions": "A direct message from a brand they don't know: `m` Reader: `who`. How personal does it feel?", "criteria": ["Mass-sent spam", "A template", "Mostly personal", "Written for them"]},
+     "post": {"type": "score", "instructions": "They said yes to this message and got the book: `m` Reader: `who`. How likely are they to post a video about it?", "criteria": ["Very unlikely", "Unlikely", "Likely", "Very likely"]}}
+jobs = [(k, w) for k in M for w in WHO]
+with ThreadPoolExecutor(12) as ex: r = dict(ex.map(lambda j: (j, ask({"m": M[j[0]], "who": WHO[j[1]]}, Q)["answers"]), jobs))
+for k in M: print(f"{k:9}", {q: round(sum(r[(k, w)][q]["score"] for w in WHO) / 4, 2) for q in Q})

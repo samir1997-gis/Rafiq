@@ -1,9 +1,10 @@
 // emails — called only by the database (x-rafiq-hook secret):
 //   {kind:'welcome', user_id}   when an address is confirmed (trigger on auth.users)
+//   {kind:'book', user_id}      when the book's code makes an account free until Eid (claim_book)
 //   {kind:'trial_reminders'}    daily at 09:00 UTC (pg_cron): "2 days left", "last day", and "has ended" (the day after)
 // Each email is sent at most once per account (billing.*_sent_at).
 import { admin, fromHook, sendEmail } from '../_shared/common.ts';
-import { welcome, trialSoon, trialLast, trialEnded, text } from '../_shared/emails.ts';
+import { welcome, bookFree, trialSoon, trialLast, trialEnded, text } from '../_shared/emails.ts';
 
 const PAYING = ['active', 'trialing', 'past_due'];
 const H = 3600_000;
@@ -26,7 +27,16 @@ Deno.serve(async (req) => {
     if (!a) return new Response('skip');
     // mark first, so a retry can never send it twice
     await admin.from('billing').update({ welcome_sent_at: new Date().toISOString() }).eq('user_id', body.user_id);
-    await send(a.email, welcome(a.name, new Date(b.trial_ends_at)));
+    await send(a.email, welcome(a.name, new Date(b.trial_ends_at), b.book_claimed_at));
+    return new Response('sent');
+  }
+
+  if (body.kind === 'book' && body.user_id) {
+    const { data: b } = await admin.from('billing').select('*').eq('user_id', body.user_id).maybeSingle();
+    const a = b && b.book_claimed_at && !b.book_sent_at ? await account(body.user_id) : null;
+    if (!a) return new Response('skip');
+    await admin.from('billing').update({ book_sent_at: new Date().toISOString() }).eq('user_id', body.user_id);
+    await send(a.email, bookFree(a.name, new Date(b.trial_ends_at)));
     return new Response('sent');
   }
 
@@ -43,7 +53,7 @@ Deno.serve(async (req) => {
       const a = await account(b.user_id);
       if (!a) continue;
       await admin.from('billing').update({ [col]: iso(now) }).eq('user_id', b.user_id);
-      await send(a.email, left <= 24 * H ? trialLast(a.name) : trialSoon(a.name, new Date(b.trial_ends_at)));
+      await send(a.email, left <= 24 * H ? trialLast(a.name, b.book_claimed_at) : trialSoon(a.name, new Date(b.trial_ends_at), b.book_claimed_at));
       n++;
     }
     // "has ended": the free week ended in the last two days, no plan, not sent yet. The two-day window
@@ -55,7 +65,7 @@ Deno.serve(async (req) => {
       const a = await account(b.user_id);
       if (!a) continue;
       await admin.from('billing').update({ trial_ended_sent_at: iso(now) }).eq('user_id', b.user_id);
-      await send(a.email, trialEnded(a.name));
+      await send(a.email, trialEnded(a.name, b.book_claimed_at));
       n++;
     }
     return new Response(`sent ${n}`);

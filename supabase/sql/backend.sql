@@ -35,13 +35,28 @@ language sql immutable as $$
   select joined + interval '7 days'
 $$;
 
--- every new account starts its free week
+-- "Understand Your Salah" (book/): buyers get Rafiq free until Eid al-Fitr, however early they scan (owner, 30 Dec 2026):
+-- to the end of 10 March 2027, the later of the two days it's projected for. After Eid the code gives nothing extra.
+alter table public.billing add column if not exists book_claimed_at timestamptz;
+alter table public.billing add column if not exists book_sent_at timestamptz;      -- the "free until Eid" email
+create or replace function private.book_ends() returns timestamptz
+language sql immutable as $$
+  select timestamptz '2027-03-10 23:59+00'
+$$;
+create or replace function private.from_book(meta jsonb, joined timestamptz) returns boolean
+language sql immutable as $$
+  select coalesce(meta ->> 'book' = 'true', false) and joined < private.book_ends()
+$$;
+
+-- every new account starts its free week (free until Eid, for an email sign-up from the book's code; never less than the week)
 create or replace function private.billing_for_new_user() returns trigger
 language plpgsql security definer set search_path = public, private as $$
 begin
   -- never let this block a sign-up
   begin
-    insert into public.billing (user_id, trial_ends_at) values (new.id, private.trial_end_for(new.created_at))
+    insert into public.billing (user_id, trial_ends_at, book_claimed_at) values (new.id,
+      case when private.from_book(new.raw_user_meta_data, new.created_at) then greatest(private.book_ends(), private.trial_end_for(new.created_at)) else private.trial_end_for(new.created_at) end,
+      case when private.from_book(new.raw_user_meta_data, new.created_at) then now() end)
     on conflict (user_id) do nothing;
   exception when others then raise warning 'billing row not created for %: %', new.id, sqlerrm;
   end;
@@ -104,6 +119,31 @@ create trigger welcome_on_confirm after update of email_confirmed_at on auth.use
 drop trigger if exists welcome_on_signup on auth.users;
 create trigger welcome_on_signup after insert on auth.users
   for each row when (new.email_confirmed_at is not null) execute function private.welcome_on_confirm();
+
+-- The book's free access until Eid for the signed-in account (plan.js): existing accounts, and Google or Apple sign-ups. Never
+-- shortens what they have; the reminders start again for the new date; an email says it's on.
+create or replace function public.claim_book() returns timestamptz
+language plpgsql security definer set search_path = public, private as $$
+declare uid uuid := auth.uid(); ends timestamptz; url text; secret text;
+begin
+  if uid is null then raise exception 'sign in first'; end if;
+  update public.billing set trial_ends_at = greatest(trial_ends_at, private.book_ends()), book_claimed_at = now(),
+      trial_soon_sent_at = null, trial_last_sent_at = null, trial_ended_sent_at = null, updated_at = now()
+    where user_id = uid and book_claimed_at is null and now() < private.book_ends() returning trial_ends_at into ends;
+  if ends is null then return (select trial_ends_at from public.billing where user_id = uid); end if;   -- had it already, or Eid has passed
+  begin
+    select value into url from private.config where key = 'emails_url';
+    select value into secret from private.config where key = 'hook_secret';
+    if url is not null then
+      perform net.http_post(url, jsonb_build_object('kind','book','user_id',uid),
+        '{}'::jsonb, jsonb_build_object('Content-Type','application/json','x-rafiq-hook',secret));
+    end if;
+  exception when others then raise warning 'book email not queued for %: %', uid, sqlerrm;
+  end;
+  return ends;
+end $$;
+revoke all on function public.claim_book() from public, anon;
+grant execute on function public.claim_book() to authenticated;
 
 -- Free-week reminder emails: once a day at 09:00 UTC.
 create extension if not exists pg_cron;

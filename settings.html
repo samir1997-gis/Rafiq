@@ -28,7 +28,7 @@
 <script src="nav.js?v=20261105c"></script>
 <script src="tour.js?v=2" defer></script>
 <script src="sounds.js?v=1"></script>
-<script src="plan.js?v=20261104store"></script>
+<script src="plan.js?v=20261230book"></script>
 <style>
 main.wrap{max-width:680px}
 @media (min-width:1100px){main.wrap{max-width:1180px;columns:2;column-gap:40px}main.wrap>.head{column-span:all}main.wrap>.group{break-inside:avoid;display:inline-block;width:100%}}
@@ -557,7 +557,7 @@ async function resetProgress(){
       if(s.cancelAtPeriodEnd) acts.append(btn('Resume my plan', async e => { const r = await act('resume', e.target); if(r && r.ok){ await P.load(); loading(); } }));
       else acts.append(btn('Cancel subscription', () => { $('cancelText').innerHTML =
         s.status === 'trialing'
-          ? `You’re still in your free week, so you won’t be charged. You can keep using everything until <b>${P.dateText(s.periodEnd)}</b>.`
+          ? `You’re still in your ${s.freeName}, so you won’t be charged. You can keep using everything until <b>${P.dateText(s.periodEnd)}</b>.`
           : `If this is within 14 days of your first payment (or of a yearly renewal), it’s refunded in full and your plan ends now. Otherwise your plan stops on <b>${P.dateText(s.periodEnd)}</b>, the end of the period you’ve paid for, and you won’t be charged again. We’ll email you to confirm.`;
         $('cancelBox').hidden = false; $('cancelErr').textContent = ''; }, 'danger'));
       acts.append(btn('Manage billing', e => act('portal', e.target), 'ghost'));
@@ -567,12 +567,12 @@ async function resetProgress(){
       $('planInfo').textContent = 'Complete, free. Nothing to pay.';
       acts.append(btn('See plans', 'plans.html', 'a'));   // so an app reviewer on the review account can find the subscriptions (#351)
     } else if(s.kind === 'trial'){
-      $('planName').textContent = 'Free week';
+      $('planName').textContent = s.book ? 'Free until Eid' : 'Free week';
       $('planInfo').textContent = `${s.daysLeft} day${s.daysLeft===1?'':'s'} left, until ${P.dateText(s.trialEndsAt)}. No card needed.`;
       acts.append(btn('Choose a plan', 'plans.html', 'a'));
     } else if(s.kind === 'ended'){
       $('planName').textContent = 'No plan';
-      $('planInfo').textContent = 'Your free week has ended. Choose a plan to carry on learning. Your progress is saved.';
+      $('planInfo').textContent = `Your ${s.freeName} has ended. Choose a plan to carry on learning. Your progress is saved.`;
       acts.append(btn('Choose a plan', 'plans.html', 'a'));
       if(s.hasCustomer) acts.append(btn('Billing history', e => act('portal', e.target), 'ghost'));
     } else {
