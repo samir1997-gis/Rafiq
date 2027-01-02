@@ -3,13 +3,6 @@
 One file for every video we generate or edit. Dates are when the owner decided. The newest decision wins: when a rule changes, replace the line.
 How we post and what to make next: `IDEAS.md`. Steps for editing his footage: the `edit-reel` skill.
 
-**Waiting for the owner's answer (2 Jan 2027, #424).** Until then, work this way:
-- The red flicker is optional as an opening.
-- The Callum standard (section 6) is for quizzes and short teaching videos. On 15 Oct 2026 the owner said "make ONLY this", and has asked for other kinds since.
-- A story may run longer than 20-35 s.
-- Real recitation may be used. The October promo guide said none at all in promos.
-- TypeSafe doesn't choose hooks: that comes from one result, not from the owner.
-
 ## 1. Which kind is it?
 | Kind | Follow | Sound |
 |---|---|---|
@@ -29,7 +22,7 @@ When a format works, **copy it exactly and change the words** (11 Oct 2026).
    - **The limit:** the shock is about us, never a false statement about what Allah or the Prophet ﷺ said or accepts.
    - About this video's own payoff, never a general reminder. Not reused within a month. No more "most people study Arabic for years" (30 Dec 2026).
    - Spoken in English from the first moment, as well as on screen.
-   - TypeSafe can flag a problem; it doesn't pick the winner. Trial reels do.
+   - TypeSafe can flag a problem; it doesn't pick the winner. Trial reels do. (Our reading of one result, Dec 2026, not an owner rule.)
 2. **A reason to stay.** One line on what they get by staying.
 3. **Ask, don't answer yet (22 Dec 2026).** Put a question in their head early and answer it later. Keep one open until the last third. The
    hook and the lines after it never give the payoff away.
@@ -38,7 +31,7 @@ When a format works, **copy it exactly and change the words** (11 Oct 2026).
    line before. "Who came to your mind just now? Make sure they know this too" works; a blunt "send them this" feels cheap.
 6. **The end:** one short ask anyone can answer. People leave on a "send this to…" ending.
 
-Show it, don't only say it. One idea per video. **20-35 s** for quizzes and teaching; a story may run longer if a question stays open.
+Show it, don't only say it. One idea per video. **20-35 s** for quizzes and teaching. A story may run longer if a question stays open, ideally under a minute (2 Jan 2027).
 
 ## 3. Arabic and sources
 - Check every claim against a source, not memory: grammar against the Arabic, anything religious against the Qur'an, hadith or tafsir, cited on
@@ -46,6 +39,7 @@ Show it, don't only say it. One idea per video. **20-35 s** for quizzes and teac
 - **An ayah or hadith always goes in the cream pop-up box** with the Arabic, the meaning and the reference (panel kind `card` in
   `reels/template/layers.html`). Never loose Arabic (1 Jan 2027). Captions carry on underneath.
 - **The Qur'an is only ever recited by a real reciter**, in whole phrases, with nothing playing under it. Never a generated voice.
+  Posts that promote the app may use it too (owner, 2 Jan 2027).
 - Arabic is fully vowelled and every Arabic word is heard. New Arabic gets a teacher's glance.
 - Draw Arabic in Chromium: ffmpeg's subtitles break it. Check marks sit on the word and ﷺ shows.
 - Put what's in a reel's `CREDITS.md` in the caption.
@@ -93,6 +87,7 @@ thing in the middle; beats blur into each other, no camera moves; one big gold r
 (`sfx/soft/`).
 
 ## 6. The standard for quizzes and short teaching videos
+For these only, not for other kinds (owner, 2 Jan 2027).
 From `g4-past-i` (12 Oct 2026), our best-held quiz. Build with `build_formula.py`.
 1. **Callum** speaks all the English, from a spoken hook to the closing ask. **Rafiq's voice only says the Arabic**, as loud as Callum (`say_up()`).
 2. **One word is shouted** and slams on: crash, shake, flash. Not more than one. A calm hook suits a story.
@@ -170,7 +165,7 @@ Use the `edit-reel` skill and `reels/template/` (options in its README). **Watch
 - **Captions** build word by word, small white Anton, the key word big in gold; never a plain subtitle line or a bubbly box.
 - **Titles sit behind his head**, so it covers part of the word. Check a still.
 - **Zoom builds, then releases:** in, in, in, out, one step per stressed word, back out as the section ends.
-- **Flicker** (red frame, his own shots only, never app screens) is one way to open. Use it on purpose, not to hide something.
+- **Flicker** (red frame, his own shots only, never app screens) is one way to open. Not every talking video has one (owner, 2 Jan 2027), and it never hides something.
 - **Split frame** for a list or a "how".
 - **Sound:** a short crisp effect on each visual change, never the same twice running, well under his voice (`sfx_rules.py`). The ayah box gets
   only a soft whoosh. Place sounds on the real start of the word, not the transcript's time.

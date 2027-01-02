@@ -10,7 +10,7 @@ Where things stand. Replace this page each time, don't add to it: the history is
   #374 (sign up on a phone from an Instagram link), #403.
   To switch on #379: set `NUDGES_ON` to `true` in `tools/send-reminders.js` and update its self-test, after deciding whether these emails need an opt-out.
   To send #380: `ask-preview`, then `ask` with `SEND-ASK`.
-- **Questions from the clean-up (#424):** listed at the top of `brag-quiz/VIDEO.md` and `brag-quiz/IDEAS.md`. Also: a November guide said `path.js`, `session.html`,
+- **Questions from the clean-up (#424):** the alphabet one is at the top of `brag-quiz/IDEAS.md`. Also: a November guide said `path.js`, `session.html`,
   `drills.html`, every `*-data.js` and the audio belong to Samir and mustn't be edited. Ask before editing them until the owner says whether that still holds.
 - Videos: the an-Nahl 16:18 ayah in shukr video 8 (keep or take out); a new cut of the "FIGHT the Dajjal" reel; a spoken English hook for the friend vlog.
 
@@ -40,6 +40,7 @@ Where things stand. Replace this page each time, don't add to it: the history is
 - ffmpeg on 4K runs out of memory: cut each span to its own file, join, then grade in one pass with `-threads 2`.
 
 ## Decisions worth keeping
+- The finished videos stay in the repo (owner, 2 Jan 2027): most have no copy on Drive.
 - Kept only until their issues close, not as rules: `docs/return-visits-plan.md` (#379, #380, #382), `docs/retention-audit.md`, `docs/curriculum-audit.md` (#274), `brag-quiz/PROMOS.md` (the shot lists, #216).
 - The clean-up of 2 Jan 2027 (#424) removed old guides, drafts and cuts. Any of them comes back with `git checkout <commit before it> -- <path>`.
 - The course teaches حَمَّام for toilet (unit 10). The right form is أَقْرَبُ حَمّامٍ, not "aqrab al-ḥammām".

@@ -83,7 +83,17 @@ For questions about the codebase, use `graphify query "<question>"` (also `path 
 run `graphify update .` (about 30 s, free), and again after changing code. It isn't committed.
 
 ## The team
-Helpers with one job each, in `.claude/agents/`. Use them when a job is big enough to split, or the owner asks.
-- `reviewer`: checks finished work before it's called done, and tries to prove it wrong. Never edits.
-- `video-checker`: watches and listens to a finished video against `brag-quiz/VIDEO.md`. Never edits.
-- `arabic-checker`: checks Arabic, translations, ayat and hadith against sources. Never edits, and never replaces the teacher's check.
+Helpers with one job each, in `.claude/agents/`. Use them for these jobs (owner, 2 Jan 2027); small things are quicker done directly.
+
+| Job | Who makes it | Who checks it |
+|---|---|---|
+| A script or hooks | `script-writer` | `arabic-checker` |
+| Editing the owner's footage | `video-editor` | `video-checker` |
+| A generated video or carousel | `video-maker` | `arabic-checker`, then `video-checker` |
+| A caption | `caption-writer` | |
+| Course content | `lesson-writer` | `arabic-checker`, then the teacher |
+| A site or app change | the main session | `site-tester`, then `reviewer` |
+| Deleting files, big changes | the main session | `reviewer` |
+| Sign-ups, post figures | `growth-analyst` | |
+
+Whoever makes something never checks it. The checkers never edit. The main session commits, uploads to Drive, updates the board and talks to the owner.

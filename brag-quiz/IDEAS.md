@@ -3,12 +3,12 @@
 Read before making a video or carousel: make the unmade ideas first, keep the Avoid rules, and move what you make into "Already made".
 How to make one is in `VIDEO.md`. Sources and captions: the builders, `reels/*/`, `schedule/`, git history.
 
-**Waiting for the owner's answer (2 Jan 2027, #424):** one reel a day, or four or five a week (#389)? Must alphabet videos have a UK or Western hook?
+**Waiting for the owner's answer (#424):** must alphabet videos have a UK or Western hook?
 
 ## 1. How we post
 - **Reach and follows first.** About 4 posts in 5 are pure content: no app, no link, ending on a comment, share or follow. About 1 in 5 shows the app
   and says "free week, link in bio". TypeSafe's estimate: twice the growth of always linking (1.19 v 0.51), same sign-ups.
-- **One reel a day at 10:00 UK** (19 Dec 2026), never a gap over two days, never several on one day. Weekdays beat weekends about 2 to 1; Friday 10:00 is
+- **One reel a day at 10:00 UK** (owner, 2 Jan 2027), never a gap over two days, never several on one day. Weekdays beat weekends about 2 to 1; Friday 10:00 is
   the best slot; 18:00 is the second peak (Metricool, 22-28 Oct 2026).
 - **Never the same video twice.** Near-copies go out as Instagram trial reels (non-followers only), one a day at the same hour. Judge skip, hold and
   shares, then share the winner to the profile.
