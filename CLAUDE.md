@@ -70,7 +70,7 @@ App purchases (`app/app-store.js`, plans.html, settings.html) need two servers:
 ```
 python3 .claude/skills/webapp-testing/scripts/with_server.py --server "python3 -m http.server 8766 -d app/www >/dev/null 2>&1" --port 8766 --server "python3 -m http.server 8767 >/dev/null 2>&1" --port 8767 -- python3 tests/app_store.py
 ```
-Known failures: `tutor`, `salah_recitation`, `app_reminders` (#416). If another test you didn't touch fails, say so. A new test joins this table.
+Known failures: `tutor`, `salah_recitation`, `app_reminders` (#416). `book_free` often fails its first sign-up check because it reads the page too early; the page itself is right. If another test you didn't touch fails, say so. A new test joins this table.
 
 ## How to code
 1. **Think first.** Say what you're assuming. If there are two readings, or a simpler way, say so. If it's unclear, ask.
