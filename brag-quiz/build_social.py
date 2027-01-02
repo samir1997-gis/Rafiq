@@ -27,7 +27,7 @@ from build_ten import comp, cnt, countdown, reveal, ops
 from build_teach import e, mixed, GREEN, RED
 SOC = os.path.join(ROOT, "brag-social"); SCREENS = os.path.join(SOC, "screens")
 FONTS = "file://" + os.path.join(ROOT, "brag-output-v6/composition/assets/fonts")
-CHROME = "/opt/pw-browsers/chromium-1194/chrome-linux/chrome"
+CHROME = "/opt/pw-browsers/chromium"
 
 # the verb forms, as in toolkit-data.js VERBS (I, you m, you f, he, she, we), split so the part that changes can be coloured
 PRON = [("أَنا", "I"), ("أَنْتَ", "you (m)"), ("أَنْتِ", "you (f)"), ("هُوَ", "he"), ("هِيَ", "she"), ("نَحْنُ", "we")]

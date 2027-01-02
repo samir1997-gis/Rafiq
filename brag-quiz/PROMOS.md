@@ -1,5 +1,7 @@
 # Promo videos: shot lists (#215)
 
+> Kept for the shot lists (#216). The rules are in `VIDEO.md`; where they differ, `VIDEO.md` wins.
+
 Three short vertical videos for TikTok / Reels, in the look and sound of the quiz videos. You film the screen recording; the
 cards, captions and sound are built. Each rendered video has a labelled placeholder where your recording goes, so you can see the
 timing and the captions first.

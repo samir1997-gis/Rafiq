@@ -10,7 +10,7 @@ on:
       out:
         description: "Folder to save them in"
         required: true
-        default: "brag-output-v4/composition/assets/sfx-gen"
+        default: "brag-output-v6/composition/assets/sfx-gen"
       force:
         description: "Regenerate sounds that already exist? (yes/no)"
         required: false

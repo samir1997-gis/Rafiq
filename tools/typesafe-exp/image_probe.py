@@ -1,6 +1,6 @@
 # First image test (19 Nov 2026): one of our own carousel slides (no people), three question types and a Box.
 import sys, json; sys.path.insert(0, "tools/typesafe-exp"); from ts_image import ask_img, ref
-r = ref(); path = sys.argv[1] if len(sys.argv) > 1 else "brag-quiz/stills/jamil/jamil-2.png"
+r = ref(); path = sys.argv[1] if len(sys.argv) > 1 else "brag-quiz/stills/appstore-story/icon.png"
 Q = {"marks_on_letters": {"type": "noul", "instructions": "In `slide`, do the Arabic vowel marks sit directly on or under the letters they belong to?",
                           "criteria": {"true": "each small mark is just above or below its letter, as in a printed Qur'an",
                                        "false": "marks float well above the word, or sit over the wrong letters"}},

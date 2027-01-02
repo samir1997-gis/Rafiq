@@ -40,7 +40,8 @@ Where things stand. Replace this page each time, don't add to it: the history is
 - ffmpeg on 4K runs out of memory: cut each span to its own file, join, then grade in one pass with `-threads 2`.
 
 ## Decisions worth keeping
-- Guides retired on 2 Jan 2027 (the return-visits plan, the audits, the old video guides) are in git: `git show c89b0db:docs/return-visits-plan.md`.
+- Kept only until their issues close, not as rules: `docs/return-visits-plan.md` (#379, #380, #382), `docs/retention-audit.md`, `docs/curriculum-audit.md` (#274), `brag-quiz/PROMOS.md` (the shot lists, #216).
+- The clean-up of 2 Jan 2027 (#424) removed old guides, drafts and cuts. Any of them comes back with `git checkout <commit before it> -- <path>`.
 - The course teaches حَمَّام for toilet (unit 10). The right form is أَقْرَبُ حَمّامٍ, not "aqrab al-ḥammām".
 - His Madinah vlog was filmed in Madinah, not Makkah.
 - The body explorer was rebuilt (#392); the owner decides whether it stays.
