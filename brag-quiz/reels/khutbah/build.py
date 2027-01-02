@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """h4-khutbah in the new format (owner, 30 Oct 2026, #310: "edit it with interesting graphics"): the same lines
 (brag-quiz/voice/khutbah-lines.json) told with full-screen drawings over a Friday city at dusk (domes and minarets, a crescent, lanterns),
-Cinzel for the titles and Amiri for the Arabic, every move on its word, eased as MOTION-STYLE.md says:
+Cinzel for the titles and Amiri for the Arabic, every move on its word, eased as VIDEO.md says:
   1 "The imam giving your Friday khutbah… and your fiancé…": the minbar and its imam, FRIDAY, the ring; "same name": =; "Arabic": خَطِيب
   2 خَطِيب (Rafiq) · "the one who gives the khutbah… and also, your fiancé": the preacher and the fiancé either side of the word
   3 "Both come from khataba: to address": خ ط ب fall in; the imam's voice reaches the rows; a suitor speaks to a family at their door

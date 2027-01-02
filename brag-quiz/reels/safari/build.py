@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """h5-safari, the story of a word #5, in the drawn format of h3-lisan v2 and h4-khutbah v2 (#303, #310): the lines in
 brag-quiz/voice/safari-lines.json told with full-screen drawings over a road across the savanna, from night to full morning,
-because the root س ف ر means to uncover. Cinzel for the titles, Amiri for the Arabic, every move on its word, eased (MOTION-STYLE.md):
+because the root س ف ر means to uncover. Cinzel for the titles, Amiri for the Arabic, every move on its word, eased (VIDEO.md):
   1 "Safari comes from Arabic… what a journey reveals about you": SAFARI, سَفَر, a traveller walks in, the spotlight, YOU?
   2 سَفَر (Rafiq) · "a journey… Swahili… Arab traders… the coast… English, 1800s": a dhow sails the route ARABIC → SWAHILI → ENGLISH
   3 "the root means to uncover… like the dawn, uncovering the sky": س ف ر fall in, the clouds part, the dawn comes, al-Muddaththir 74:34

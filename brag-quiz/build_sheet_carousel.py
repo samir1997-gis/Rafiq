@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Carousels for the week of 21 Nov 2026 (#395), at TikTok's 9:16. Never the pastel page (owner, 10 Nov 2026; FORMATS.md): our colours,
+"""Carousels for the week of 21 Nov 2026 (#395), at TikTok's 9:16. Never the pastel page (owner, 10 Nov 2026; VIDEO.md): our colours,
 light (paper: cream, ink, rubric red, a warm light from the top, grain, cards with real shadows) or dark (deep teal lit from the top,
 gold Arabic with a soft glow, cream text, grain), Amiri for the Arabic, Instrument Serif for titles, Karla for the rest.
 

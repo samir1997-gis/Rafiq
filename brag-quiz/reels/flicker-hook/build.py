@@ -1,6 +1,6 @@
 """The flicker hook (owner, 12 Oct 2026): a locked landscape take of the owner in different spots of the room, ending in front
 of the camera with the hook line. The spots flicker inside a red-framed panel (the whole room, so it stays still while he
-jumps), the panel opens out to the vertical frame on him, and the line plays with the house standard (FORMATS.md): the first
+jumps), the panel opens out to the vertical frame on him, and the line plays with the house standard (VIDEO.md): the first
 word slammed on with a crash and a shake, the rest word by word, a zoom step on each stressed word. Graded with the template.
 
   python3 build.py /tmp/reel-flick1      (needs clip.mp4 from `reel.py <W> fetch <id>`; writes <W>/hook.mp4)

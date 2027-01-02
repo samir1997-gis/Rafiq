@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""h11-jamil, "beautiful" (owner, 10 Nov 2026), as motion graphics in our dark colours (the pastel page is banned, FORMATS.md):
+"""h11-jamil, "beautiful" (owner, 10 Nov 2026), as motion graphics in our dark colours (the pastel page is banned, VIDEO.md):
 a desert at golden hour in deep teal and gold, lit and textured (sky gradient, a low sun with bloom, layered dunes with gold rim light,
 film grain, drifting dust), camels walking in backlit silhouette, the camera moving through it in parallax.
 

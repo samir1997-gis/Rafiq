@@ -4,7 +4,7 @@ in shāʾ Allāh (#314, reels/insha/SCRIPT.md), aḥad (#315, reels/ahad/SCRIPT.
 1080x1920 clip per 🎬 cue, cut in full screen over his talking shots while he keeps talking, in the hijab video's look (its CSS and helpers,
 reels/hijab-video/graphics.py). Nothing is filmed yet, so each beat sits at a planned time in its clip (B below); when the footage comes, the
 edit re-times them to his words (as T in the hijab graphics) and the sound effects go on in the edit, checked as audible.
-Every ayah and hadith is on screen in Arabic and English with its reference. Faceless figures (owner, 27 Oct). Easing as MOTION-STYLE.md.
+Every ayah and hadith is on screen in Arabic and English with its reference. Faceless figures (owner, 27 Oct). Easing as VIDEO.md.
 
   python3 brag-quiz/reels/scripts-gfx/graphics.py [set|id ...]    sets: insha ahad dajjal → out/<id>.mp4
 """

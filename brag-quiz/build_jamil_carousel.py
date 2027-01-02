@@ -1,4 +1,4 @@
-"""Carousel: three things Allah calls beautiful (owner, 10 Nov 2026; built with the h11-jamil reel; no pastel, FORMATS.md): our dark
+"""Carousel: three things Allah calls beautiful (owner, 10 Nov 2026; built with the h11-jamil reel; no pastel, VIDEO.md): our dark
 colours, lit desert scenes (deep teal sky, gold sun and rim light, grain), the Arabic in gold, the lines in Instrument Serif.
 1 "Allah calls your patience beautiful. And 2 other things." (TypeSafe: 4.91 of 6) · 2 ṣabrun jamīl, Yūsuf 12:18 · 3 hajran jamīlā,
 al-Muzzammil 73:10 · 4 aṣ-ṣafḥ al-jamīl, al-Ḥijr 15:85 · 5 why: "Allah is jamīl and He loves beauty" (Muslim 91) · 6 comment 1, 2 or 3.

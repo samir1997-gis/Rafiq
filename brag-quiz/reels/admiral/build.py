@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """h8-admiral, the story of a word #7, in the drawn format of h5-safari and h6-zero (#317, #319): the lines in brag-quiz/voice/admiral-lines.json
 told with full-screen drawings over a sea at dusk, ships drifting on the horizon. Cinzel for the titles, Amiri for the Arabic, every move on its
-word, eased (MOTION-STYLE.md):
+word, eased (VIDEO.md):
   1 "Every admiral in the navy has an Arabic title… they just don't know it": ADMIRAL, the admiral on his deck, أَمِير, a question mark
   2 أَمِير (Rafiq) · "a commander: the one who gives the orders": the admiral points, the signal flags go up
   3 "In Norman Sicily, in the 1100s… ran his fleet… amir of amirs": Sicily and Etna, the king, his commander, the fleet, أَمِيرُ الْأُمَراء

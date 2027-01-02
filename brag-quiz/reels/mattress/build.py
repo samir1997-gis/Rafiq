@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """h9-mattress, the story of a word #8 (#340), in the drawn format of h5-safari and h8-admiral (#317, #323): the lines in
 brag-quiz/voice/mattress-lines.json told with full-screen drawings over a town's rooftops at night, under the moon. Cinzel for the
-titles, Amiri for the Arabic, every move on its word, eased (MOTION-STYLE.md):
+titles, Amiri for the Arabic, every move on its word, eased (VIDEO.md):
   1 "Every night, you fall asleep on an Arabic word… and you don't even know it": MATTRESS, a mattress on a rooftop, the sleeper
     flops onto it, مَطْرَح, a question mark
   2 مَطْرَح (Rafiq) · "something thrown down: a cushion you throw on the floor, to sit or sleep on": cushions drop onto the floor

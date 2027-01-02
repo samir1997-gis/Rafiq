@@ -18,10 +18,10 @@ def load(f, tempo=1.0):
 def lufs(x):
     r = subprocess.run(["ffmpeg", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", "ebur128", "-f", "null", "-"], input=np.concatenate([x] * 4).tobytes(), capture_output=True).stderr.decode()
     return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1])
-# line: (gap before it, tempo A, tempo B). The questions open early and close late (FORMATS.md, "Ask, don't answer yet")
+# line: (gap before it, tempo A, tempo B). The questions open early and close late (VIDEO.md, "Ask, don't answer yet")
 ORDER = [("h1", .04, 1.1, 1.08), ("h2", .06, 1.1, 1.16), ("q", .16, 1.12, 1.18), ("wr", .16, 1.1, 1.12), ("no", .20, 1.05, 1.05), ("a", .06, 1.06, 1.06), ("c3x", .12, 1.05, 1.05),
          ("w1", .22, 1, 1), ("c1", .08, 1.12, 1.14), ("gp", .24, 1.08, 1.12), ("w2", .34, 1, 1), ("c2", .08, 1.1, 1.18), ("e", .28, 1.1, 1.18)]
-ORDER = [(n, g * (.6 if STOP else .8), (b if STOP else a) * (1 if n in ("w1", "w2", "a") else 1.25 if TAW else 1.20 if STOP else 1.05)) for n, g, a, b in ORDER]   # 35 s at most (FORMATS.md)
+ORDER = [(n, g * (.6 if STOP else .8), (b if STOP else a) * (1 if n in ("w1", "w2", "a") else 1.25 if TAW else 1.20 if STOP else 1.05)) for n, g, a, b in ORDER]   # 35 s at most (VIDEO.md)
 AV = {"h1": "a-h1n", "h2": "a-h2n", "q": "../tawakkul/q2", "wr": "a-wr", "no": "a-no", "a": "../tawakkul/a", "c3x": "../tawakkul/c3c", "w1": "../tawakkul/w1", "c1": "../tawakkul/c1", "gp": "a-gp", "w2": "../tawakkul/w2", "c2": "a-c2", "e": "a-e"}
 BV = {**AV, "h1": "b-h1", "h2": "b-h2", "q": "../tawakkul-stop/q2b", "wr": "b-wrb", "no": "b-no", "c3x": "../tawakkul-stop/c3c", "c1": "../tawakkul-stop/c1", "gp": "b-gp", "c2": "b-c2", "e": "b-e"}
 if TAW: ORDER.insert(1, ("hw", .0, 1.0)); BV.update(h1="../tawakkul-v3/d-h1", hw="../tawakkul/w2", h2="../tawakkul-v3/d-h2")                                # Rafiq says the word: Callum says both alike

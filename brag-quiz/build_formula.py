@@ -104,7 +104,7 @@ HOOK_NUMS = [  # numbers counting up all over the hook page: (left, top, size px
     (420, 1730, 40, 2, 7, "years", "gold", 6)]
 
 def hook_in(c, body, hook, bg=None):
-    """An opening hook (owner, 12 Oct 2026) in the MOTION-STYLE moves. Each word swooshes in from alternating sides as the hook voice
+    """An opening hook (owner, 12 Oct 2026) in the moves of VIDEO.md. Each word swooshes in from alternating sides as the hook voice
     says it (the first is there at frame 0); a timer ring at the top counts the years up; numbers count up all over the page; the
     red word bumps, the circled word gets a gold hand-drawn circle, a flash and a shake; then a whip into the quiz.
     hook = (words, {word index: "red" | "circle"}, mp3 spoken with HOOK_VOICE[, (timer label, count)]); the timer counts YEARS to 7 unless given.
@@ -273,7 +273,7 @@ def root_video(vid, hook, big, root, root_mean, payoff, rows, turn_q, turn_big, 
     3. "Your turn": one more word from the root, the hint, 3-2-1, the answer, then a "send this to ..." ask
     4. the end card. big / rows / turn_big: word() parts; rows: (parts, arabic, meaning, why)."""
     c = Comp(vid, "ARABIC · ONE ROOT")
-    # the hook and its word are on screen from frame 0: the cover (FORMATS.md checklist, 11 Oct 2026)
+    # the hook and its word are on screen from frame 0: the cover (VIDEO.md checklist, 11 Oct 2026)
     say_any(c, big[1], 1.0, voice)
     c.t(f'tl.fromTo("#a .big .pr", {{color:"{T.INK}"}}, {{color:"{T.RED}", duration:0.35}}, 2.6);'); c.sfx("tap", 2.6)
     c.inn("#e1", 3.1); c.sfx("tap", 3.1)
@@ -328,7 +328,7 @@ def root_video(vid, hook, big, root, root_mean, payoff, rows, turn_q, turn_big, 
     c.write(body, round(E + 2.9, 2))
 
 def j1():
-    """Jumuʿah (9 Oct 2026): why Friday is الجُمُعَة, ج م ع "to gather" (brag-quiz/TEN.md's own source note), جَمْع, جامِعَة,
+    """Jumuʿah (9 Oct 2026): why Friday is الجُمُعَة, ج م ع "to gather", جَمْع, جامِعَة,
     your turn جَمِيع = all. Meanings: vocab-data.js (Friday, combining (of prayers), university, all)."""
     root_video("j1-jumuah", 'Why is Friday called <bdi class="ar" lang="ar">الجُمُعَة</bdi>?',
                ([("ال", ""), ("جُ", "r"), ("مُ", "r"), ("عَ", "r"), ("ة", "")], "الجُمُعَة"), "ج م ع", "to gather", "The day of gathering.",
@@ -356,7 +356,7 @@ def a1():
     c = Comp("a1-adhan", "ARABIC · ONE ROOT")
     ADHAN = [("أَ", "r"), ("ذا", "r"), ("ن", "r")]
     EAR = [("أُ", "r"), ("ذُ", "r"), ("ن", "r")]
-    # the hook and its word are on screen from frame 0: the cover (FORMATS.md checklist, 11 Oct 2026)
+    # the hook and its word are on screen from frame 0: the cover (VIDEO.md checklist, 11 Oct 2026)
     c.say("أَذان", 1.0)
     c.inn("#e1", 2.4); c.sfx("tap", 2.4)
     c.out_("#a", 4.0)
@@ -456,7 +456,7 @@ def r2():
     ROWS = [([("الْ", ""), ("حَ", "r"), ("مْ", "r"), ("دُ", "r")], "الْحَمْدُ", "all praise", "al-ḥamdu lillāh, in every rakʿah"),
             ([("حَ", "r"), ("مِ", "r"), ("دَ", "r"), ("هُ", "")], "حَمِدَهُ", "praises Him", "samiʿa Allāhu liman ḥamidah")]
     AH = [("أَ", ""), ("حْ", "r"), ("مَ", "r"), ("د", "r")]
-    # the hook and its word are on screen from frame 0: the cover (FORMATS.md checklist, 11 Oct 2026)
+    # the hook and its word are on screen from frame 0: the cover (VIDEO.md checklist, 11 Oct 2026)
     c.say("مُحَمَّد", 1.0)
     c.t(f'tl.fromTo("#a .big .pr", {{color:"{T.INK}"}}, {{color:"{T.RED}", duration:0.35}}, 2.2);'); c.sfx("tap", 2.2)
     c.inn("#e1", 2.7); c.sfx("tap", 2.7)
@@ -1289,7 +1289,7 @@ def f4():
     c.write("\n".join("      " + b for b in body), round(t + end + 0.9, 2))
 
 LADDER_CSS = (
-    # one page that moves (MOTION-STYLE rule 6, the owner's reference reel): the rounds sit one under another and the page slides up
+    # one page that moves (the owner's reference reel): the rounds sit one under another and the page slides up
     # to the next; a rail on the left keeps the share of people still in the game, its marker dropping a rung each round
     "#view { position:absolute; left:0; right:0; top:170px; height:990px; overflow:hidden; "
     "-webkit-mask-image:linear-gradient(#000 82%, transparent); mask-image:linear-gradient(#000 82%, transparent); }"

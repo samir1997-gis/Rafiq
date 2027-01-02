@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The mattress story as a silent reel (owner, 4 Nov 2026, #340), from h9-mattress, on the silent template (safari-silent, coffee-silent):
 our colours, Playfair Display, typed text with one word in italic serif, a fan of numbered cards, five numbered points with a wipe between
-them; no voice, only sound effects. Every move eased (MOTION-STYLE.md). Figures are faceless.
+them; no voice, only sound effects. Every move eased (VIDEO.md). Figures are faceless.
 
   python3 brag-quiz/reels/mattress-silent/build.py
   then  cd brag-quiz/reels/mattress-silent/out/v && npx hyperframes render -o ../raw.mp4

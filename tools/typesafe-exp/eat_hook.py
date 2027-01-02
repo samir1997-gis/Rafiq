@@ -1,5 +1,5 @@
 # Spoken hook for g6-i-she (owner, 4 Nov 2026, #347): teach يَأْكُلُ he eats → آكُلُ I eat → تَأْكُلُ she eats, then a quiz on يَقْرَأُ he reads:
-# I read? she reads? Callum's voice, the first word shouted and slammed on (FORMATS.md, the g4 standard).
+# I read? she reads? Callum's voice, the first word shouted and slammed on (VIDEO.md, the g4 standard).
 exec(open("tools/typesafe-exp/darasa_caption.py").read().split("CTX =")[0])
 CTX = ("The first line, shouted word first and on screen from frame 0, of a 40-second Instagram reel from a small account teaching the Arabic "
        "Muslims use. The reel teaches that one letter at the front of an Arabic verb says who is doing it: yakulu 'he eats', aakulu 'I eat' "

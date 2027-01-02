@@ -14,7 +14,7 @@ no fountain, no taps or chimes, no music.
   i5-salah-words    Three things you say in every prayer, word by word.
 
 Same look and helpers as build_teach.py (and through it build_quiz.py). Every Arabic word and its meaning is the app's own
-(vocab-data.js, salah-data.js) and is said with the app's recording; the notes in TEN.md list what isn't from the data.
+(vocab-data.js, salah-data.js) and is said with the app's recording.
 
   python3 brag-quiz/build_ten.py [id ...]            writes brag-quiz/out/<id>/composition
   then in each:  npx hyperframes render -o ../<id>.mp4

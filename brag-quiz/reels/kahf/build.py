@@ -2,7 +2,7 @@
 """k1-kahf: the first ten ayat of al-Kahf and the Dajjāl (owner, 15 Dec 2026; the script and its sources: SCRIPT.md, owner's "Go").
 Callum explains (brag-quiz/voice/kahf-lines.json); the Qur'an is only al-Husary's recitation (reciter 12, as in the app): 18:7 and
 the dua of 18:10, each word lit as he recites it (api.quran.com segments, brag-quiz/voice/kahf-recite/). A calm night in our dark
-teal and gold, Cinzel for titles, Noto Naskh for the Arabic, every move on its word, eased (MOTION-STYLE.md):
+teal and gold, Cinzel for titles, Noto Naskh for the Arabic, every move on its word, eased (VIDEO.md):
   1 hook: the night, a lamp; 10 counts up, ten ayah markers light
   2 سُورَةُ الْكَهْف · Muslim 809 · "recite its opening over him": Muslim 2937
   3 "Scholars explain…": three doors, 1 2 3

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The four videos for the week of 19 Dec 2026 (#402), all in the every-video standard (FORMATS.md), built like build_nov21.py:
+"""The four videos for the week of 19 Dec 2026 (#402), all in the every-video standard (VIDEO.md), built like build_nov21.py:
 Callum's spoken hook with one shouted word slammed on, a background that fits the hook's words, a click on every count, Rafiq's
 Arabic level with Callum, the closing ask heard in full, the fountain bed, the cream page (never the pastel one).
 

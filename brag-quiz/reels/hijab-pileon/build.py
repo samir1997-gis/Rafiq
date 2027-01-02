@@ -4,7 +4,7 @@
 mouth down, hands clasp; no eyes on anyone: owner, 27 Oct, she shrinks and trembles, a tear); then people join on their own "hijab" in the audio, one by one, then faster,
 each shouting with a bubble, until a crowd surrounds her shouting over each other, the camera pushing in, and it cuts dead to black.
 Every call is placed from the mixer's timings (brag-quiz/out/hijab/hijab-pileon.times.json, written by mix.py). Easing as
-MOTION-STYLE.md: entrances ease out, exits ease in, pops spring with a slight overshoot, nothing linear.
+VIDEO.md: entrances ease out, exits ease in, pops spring with a slight overshoot, nothing linear.
 
   python3 brag-quiz/reels/hijab-pileon/mix.py && python3 brag-quiz/reels/hijab-pileon/build.py
   then  cd brag-quiz/reels/hijab-pileon/out/v && npx hyperframes render -o ../hijab-pileon-raw.mp4"""

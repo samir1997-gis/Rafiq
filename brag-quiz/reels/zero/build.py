@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """h6-zero, the story of a word #6, in the drawn format of h5-safari (#317): the lines in brag-quiz/voice/zero-lines.json told with
 full-screen drawings over Baghdad at night, numbers drifting in the sky. Cinzel for the titles, Amiri for the Arabic, every move on its word,
-eased (MOTION-STYLE.md):
+eased (VIDEO.md):
   1 "Zero comes from an Arabic word… and so does the word for a secret code": ZERO, a giant 0, صِفْر, a padlock
   2 صِفْر (Rafiq) · "empty… Indian numbers reached Baghdad… the sign for nothing": an empty box, ١ to ٩ and the empty place ٠
   3 "In 1202, Fibonacci took it to Italy as zephirum… zefiro… zero": Baghdad → Pisa, the words shrinking down to ZERO

@@ -34,7 +34,7 @@ frame 0, the man's question starts at 6 s, and the ending is a question about th
 # Tawakkul vs tawākul (h12-tawakkul, animated word story, pure content: no app), 35 s
 
 **Re-cut 22 Dec 2026 (owner): the answers come late.** The first cut's hook gave the point away and explained both words in the first half.
-Now a question opens early, the wrong answer is offered before the right one, and tawākul isn't named until the last third (FORMATS.md, "Ask, don't answer yet").
+Now a question opens early, the wrong answer is offered before the right one, and tawākul isn't named until the last third (VIDEO.md, "Ask, don't answer yet").
 
 | Part | A `-never-2` | B `-stop-2` (acted, v3 tags) | Question |
 |---|---|---|---|

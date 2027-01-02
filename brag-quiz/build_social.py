@@ -15,7 +15,7 @@
     c5-study       دَرَسَ "to study", one slide per person, I to we.
 
 Words, forms and meanings: vocab-data.js, drills-data.js, toolkit-data.js (VERBS). Screens: brag-social/screens/, captured
-from the app running locally with a test account (no made-up progress). Notes and captions: brag-social/SOCIAL.md.
+from the app running locally with a test account (no made-up progress).
 
   python3 brag-quiz/build_social.py [id ...]          videos -> brag-quiz/out/<id>/composition, carousels -> brag-social/<id>/
   then for each video:  npx hyperframes render -o ../<id>.mp4   and   python3 brag-quiz/build_social.py --level [id ...]

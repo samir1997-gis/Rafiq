@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The sofa story as a silent reel (#355), on the silent template (safari-silent, mattress-silent, magazine-silent): our colours,
 Playfair Display, typed text with one word in italic serif, a fan of numbered cards, five numbered points with a wipe between them;
-no voice, only sound effects. Every move eased (MOTION-STYLE.md). Figures are faceless.
+no voice, only sound effects. Every move eased (VIDEO.md). Figures are faceless.
 
   python3 brag-quiz/reels/sofa-silent/build.py
   then  python3 brag-quiz/framecap.py brag-quiz/reels/sofa-silent/out/v brag-quiz/reels/sofa-silent/out/raw.mp4

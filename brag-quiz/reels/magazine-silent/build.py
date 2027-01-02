@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The magazine story as a silent reel (#353), from h10-magazine, on the silent template (safari-silent, mattress-silent): our colours,
 Playfair Display, typed text with one word in italic serif, a fan of numbered cards, five numbered points with a wipe between them;
-no voice, only sound effects. Every move eased (MOTION-STYLE.md). Figures are faceless.
+no voice, only sound effects. Every move eased (VIDEO.md). Figures are faceless.
 
   python3 brag-quiz/reels/magazine-silent/build.py
   then  cd brag-quiz/reels/magazine-silent/out/v && npx hyperframes render -o ../raw.mp4

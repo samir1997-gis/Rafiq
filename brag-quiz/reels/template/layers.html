@@ -6,7 +6,7 @@ html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
 .t{position:absolute;left:0;right:0;text-align:center;line-height:.95;white-space:nowrap}
 #small{top:150px;font-family:AN,AR;font-size:84px;color:#E9B949;letter-spacing:1px}
 #big{top:240px;font-family:AN,AR;font-size:280px;color:#C8372D}
-#cap{top:1250px;left:70px;right:70px;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:16px;row-gap:0;
+#cap{top:900px;left:70px;right:70px;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:16px;row-gap:0;
   font-family:AN;font-size:62px;letter-spacing:1px;color:#fff;text-transform:uppercase;white-space:normal;line-height:1.05;
   text-shadow:0 4px 18px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.45)}
 #cap .w{display:inline-block;transform-origin:50% 80%;will-change:transform,opacity,filter}
@@ -155,7 +155,7 @@ function update(t, layer) {
   const cap = document.getElementById('cap'); let cur = null;
   for (const c of C.caps) if (t >= c[0] && t < c[1]) cur = c;
   const inSplit = t >= S[0] && t < S[1], inFlick = F >= 0;
-  cap.style.top = inSplit ? '920px' : inFlick ? '1560px' : PN && PN[2] === 'app' ? '1615px' : PN && (PN[2] === 'card' || PN[2] === 'goals') ? (PN[3].cap_top || 1455) + 'px' : (C.cap_top || 1250) + 'px';
+  cap.style.top = inSplit ? '920px' : inFlick ? '1560px' : PN && PN[2] === 'app' ? '1615px' : PN && (PN[2] === 'card' || PN[2] === 'goals') ? (PN[3].cap_top || 1455) + 'px' : (C.cap_top || 900) + 'px';
   if (!cur || (PN && !['app', 'card', 'goals'].includes(PN[2]))) { cap.style.opacity = 0; return; }   // panels carry their own words
   if (cap.dataset.k !== String(cur[0])) { cap.dataset.k = String(cur[0]);
     cap.innerHTML = cur[2].map(([w, s, e]) => `<span class="w${e ? ' em' : ''}" data-s="${s}">${w}</span>`).join(''); }

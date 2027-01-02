@@ -3,7 +3,7 @@
 removed to pure black). He sits small in the bottom half (keyed on the black, so his dark top stays); above him, each question as he asks it:
 the word, four options, a countdown with a click on every tick, and the answer just before he moves on. Q4 is أَثاث, furnishings (an-Naḥl
 16:80; owner: "it's athaath", the transcriber wrote "FF"). Sounds set against his voice as recorded and checked in the mix.
-Easing as MOTION-STYLE.md.
+Easing as VIDEO.md.
 
   python3 brag-quiz/reels/quiz-1030/build.py WORK      (WORK/src.mp4 is his video) → brag-quiz/out/quiz/quiz-1030.mp4
 """

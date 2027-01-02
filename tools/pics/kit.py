@@ -1,5 +1,5 @@
 """The drawing kit for the word pictures (#332): flat shapes with an ink outline, faceless figures (owner, 27 Oct 2026), the
-carousels' colours, and a gentle loop on each picture that eases in and out (MOTION-STYLE.md). Every picture is a 200 x 200 SVG
+carousels' colours, and a gentle loop on each picture that eases in and out (VIDEO.md). Every picture is a 200 x 200 SVG
 with its own small <style>, so it animates as a plain <img> and stops for people who ask for reduced motion.
 
 A primitive returns an SVG fragment at absolute coordinates. Anything that animates is wrapped as A('<class>', fragment), never

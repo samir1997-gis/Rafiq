@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""The strangers video (owner, 19 Oct 2026; #269): the carousel as one big page the camera travels over (MOTION-STYLE.md, the moves of
-reels/quran-count/build2.py), with the hook standard of FORMATS.md (Callum, the shouted word slammed with crash, shake, rings, flash).
+"""The strangers video (owner, 19 Oct 2026; #269): the carousel as one big page the camera travels over (VIDEO.md, the moves of
+reels/quran-count/build2.py), with the hook standard of VIDEO.md (Callum, the shouted word slammed with crash, shake, rings, flash).
 Hook ISLAM IS SO STRANGE! → the hadith (Sahih Muslim 145) built word by word as Rafiq recites it → the camera zooms into لِلْغُرَباءِ while
 the rest flies off → غُرَباء, one stranger غَرِيب → it breaks into its letters, the ي drops out: the root غ ر ب → down the page, the sun
 sets: "to go away" → a whip to the family (الْمَغْرِب, غَرْب, غُرْبَة) → down: a stranger is far from home, Bukhari 6416 → the comment ask.

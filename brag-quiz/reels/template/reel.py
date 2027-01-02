@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Rafiq reel template (VIDEO-STYLE.md): one talking-head clip in, a finished reel out.
+"""The Rafiq reel template (VIDEO.md): one talking-head clip in, a finished reel out.
 
   python3 reel.py WORK fetch <google-drive-file-id>   download the clip to WORK/clip.mp4
   python3 reel.py WORK words      transcribe (WORK/words.json)

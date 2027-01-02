@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """h6-muaddib, the story of a word, Dune edition #2 (owner, 15 Dec 2026: "do another post related to Dune", the week Dune: Part Three
 (Dune Messiah) comes out; h3-lisan reached 7k views). The lines in brag-quiz/voice/muaddib-lines.json told on the same cinematic dusk
-desert as h3-lisan (#303), Cinzel for the titles and Amiri for the Arabic, every move on its word, eased (MOTION-STYLE.md):
+desert as h3-lisan (#303), Cinzel for the titles and Amiri for the Arabic, every move on its word, eased (VIDEO.md):
   1 "Everyone calls Paul Muad'Dib… something nobody expects": robed figures on the ridge, MUAD'DIB turns into مُؤَدِّب on "Arabic"
   2 مُؤَدِّب (Rafiq) · "the muad'dib is a little desert mouse… Paul takes its name": a jerboa hops across the dune, PAUL → MUAD'DIB
   3 "a mu'addib is a teacher… adab… how to carry yourself": TEACHER, a teacher with a book and a pupil, أَدَب

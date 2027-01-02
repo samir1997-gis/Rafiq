@@ -62,7 +62,7 @@ os.makedirs(W, exist_ok=True); os.chdir(W)
 sh = lambda *a: subprocess.run(list(a), check=True)
 dur = lambda f: float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]))
 
-# The grade (VIDEO-STYLE.md: rich colour, warm skin, slightly cool shadows, gentle vignette, a little sharpening; never darken the face):
+# The grade (VIDEO.md: rich colour, warm skin, slightly cool shadows, gentle vignette, a little sharpening; never darken the face):
 # his footage is flat and bright, so a little contrast and warmth, the highlights (the white ceiling and wall) brought down a touch.
 GRADE = ("scale=1080:1920:flags=lanczos,eq=contrast=1.08:saturation=1.12:gamma=0.97,"
          "colorbalance=rs=-0.02:bs=0.03:rm=0.04:bm=-0.03:rh=0.02:bh=-0.02,"
@@ -411,7 +411,7 @@ window.__timelines = window.__timelines || {{}}; window.__timelines["main"] = tl
 """)
     print("page", END, "s,", k, "caption lines,", len(P["cards"]), "cards")
 
-if CMD == "finish":                                     # two-pass loudnorm to -14 LUFS (VIDEO-STYLE: about -14.5, true peak under -0.5)
+if CMD == "finish":                                     # two-pass loudnorm to -14 LUFS (VIDEO.md: about -14.5, true peak under -0.5)
     J = subprocess.run(["ffmpeg", "-i", "raw.mp4", "-af", "loudnorm=I=-14:TP=-1:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
     m = json.loads(J[J.rindex("{"):J.rindex("}") + 1])
     sh("ffmpeg", "-v", "error", "-y", "-i", "raw.mp4", "-c:v", "copy", "-af",

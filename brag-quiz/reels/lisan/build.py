@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """h3-lisan in the new format (owner, 28 Oct 2026, #303: "fix H3 Lisan like we did yesterday, nicer graphics, nicer font"): the same lines
 (brag-quiz/voice/lisan-lines.json) told with full-screen drawings on a cinematic dusk desert (layered dunes, a low sun, two moons, drifting
-sand), Cinzel for the titles and Amiri for the Arabic, every move on its word, eased as MOTION-STYLE.md says:
+sand), Cinzel for the titles and Amiri for the Arabic, every move on its word, eased as VIDEO.md says:
   1 "Everyone in Dune chants Lisan al-Gaib…": robed figures on the ridge raise their fists; on "Arabic" the title turns into لِسانُ الْغَيْب
   2 لِسان (Rafiq) · "tongue… and language": a tongue, then speech bubbles in many scripts
   3 "The Qur'an says it came down in a clear Arabic lisan": light comes down onto an open mushaf; 26:195 with lisan lit

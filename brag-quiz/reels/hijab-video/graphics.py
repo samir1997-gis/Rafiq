@@ -3,7 +3,7 @@
 talking shots while he keeps talking (as reels/tomorrow). Every beat is placed from his own words in his take (TIMES: when each graphic
 starts and ends in the take, its beats in take seconds), so the same clips serve all three versions. Every ayah he mentions is on screen in
 Arabic and English with its reference (the text from api.quran.com, imlaei script; the English after Sahih International). Faceless figures
-(owner, 27 Oct). Easing as MOTION-STYLE.md: entrances ease out, exits ease in, pops spring with a slight overshoot, nothing linear.
+(owner, 27 Oct). Easing as VIDEO.md: entrances ease out, exits ease in, pops spring with a slight overshoot, nothing linear.
 
   python3 brag-quiz/reels/hijab-video/graphics.py [id ...]     → brag-quiz/reels/hijab-video/out/<id>/ ; then render each to out/<id>.mp4
 """

@@ -1,6 +1,6 @@
 # Reel template
 
-Turns one talking-head clip into a finished reel in the house style (`brag-quiz/VIDEO-STYLE.md`):
+Turns one talking-head clip into a finished reel in the house style (`brag-quiz/VIDEO.md`):
 silences cut, grade, titles behind the speaker, gold pops and punch-ins on stressed words, a split frame, a flicker,
 sound effects, and clean, loud-enough audio.
 
@@ -25,16 +25,17 @@ Times are in the cut (`cutwords.json`).
 - `punch`: `[word start, word end]` for the biggest moments (6 to 9, not inside a flicker). Each takes the zoom one level
   deeper until the section ends.
 - `split`: `[start, end]` for the three-strip app frame. Use `null` for none.
-- `flicks`: `[[start, end, "TITLE", size], ...]`: the flicker. Always one at 0 as the hook (2-3 s, under the first line),
-  usually one at the end, and one wherever the camera angle changes. Its clips are the speaker's own footage plus app screens.
+- `flicks`: `[[start, end, "TITLE", size], ...]`: the flicker. Optional: one at 0 (2-3 s, under the first line) is one way to
+  open. Never use one to hide a glance or a bad cut. Its clips are only the speaker's own footage, never app screens.
+- `cap_top`: where the captions start, in px from the top (900 unless set: around mid-screen). Move titles and panels clear of them.
 - `steps`: `[[[word starts], end], ...]` where a phrase counts or builds ("these · three · things"): one zoom level per word.
 - `sections`: `[[start, end], ...]` where each slow push restarts. This is usually each title.
-- `broll`: which of the app's recordings (`brag-output-v9-12/clips/`) go in the split and the flicker.
+- `broll.split`: which of the app's recordings (`brag-output-v9-12/clips/`) go in the split.
 
 **Picking takes by hand** (a take with retakes and pauses to read the script, so `cut` alone isn't enough): never set the
 cut points from the transcript's word times (they end early and clip the last word: owner, 2 Nov 2026, the Dajjāl video). Choose the
 spans by words, then let the audio decide where to cut, as `reels/dajjal-video/edit.py` does: speech measured against the room, a word
-kept if its middle is in a span, cuts only in real gaps (a 0.20 s tail after a word, 0.08 s before one), soft words in short gaps kept.
+kept if its middle is in a span, cuts only in real gaps (start on the word's first sound, end as the last word dies away), soft words in short gaps kept.
 Then listen for doubles at every join (transcribe the cut with the `medium` model and list the gaps and repeats) before `base`.
 
 After editing the titles or captions, rerun `masks`, `layers` and `mix`. Changing only the sound needs just `mix`.

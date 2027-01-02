@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The safari story as a silent reel (owner, 4 Nov 2026, #317), the same look as the silent coffee and algebra reels (#300, #299):
 our colours, Playfair Display, text typed out with one word in italic serif, a fan of numbered cards, numbered points with a wipe
-between them; no voice, only sound effects. Every move eased as MOTION-STYLE.md says. Figures are faceless.
+between them; no voice, only sound effects. Every move eased as VIDEO.md says. Figures are faceless.
 
   python3 brag-quiz/reels/safari-silent/build.py
   then  cd brag-quiz/reels/safari-silent/out/v && npx hyperframes render -o ../raw.mp4

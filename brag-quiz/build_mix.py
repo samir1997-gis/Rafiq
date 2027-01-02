@@ -12,7 +12,7 @@
   m09-speed       Read it before the timer, and it gets faster: باب, قَلَم, شاي, بَحْر, سَيَّارَة
   m10-heart-dog   قَلْب or كَلْب: one letter between "heart" and "dog"
 
-Every word and its meaning are the app's own (vocab-data.js, alphabet-data.js, drills-data.js); brag-quiz/MIX.md lists them.
+Every word and its meaning are the app's own (vocab-data.js, alphabet-data.js, drills-data.js).
 
   python3 brag-quiz/build_mix.py [id ...]     then render each, then  --level
 """

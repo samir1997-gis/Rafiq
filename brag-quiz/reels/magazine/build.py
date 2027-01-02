@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """h10-magazine, the story of a word #9 (#353), in the drawn format of h8-admiral and h9-mattress (#323, #340): the lines in
 brag-quiz/voice/magazine-lines.json told with full-screen drawings over an old market's arched storehouses at dusk. Cinzel for the
-titles, Amiri for the Arabic, every move on its word, eased (MOTION-STYLE.md):
+titles, Amiri for the Arabic, every move on its word, eased (VIDEO.md):
   1 "Every magazine you've ever read is named after an Arabic word… and it has nothing to do with reading": MAGAZINE, a magazine
     drops onto the table, مَخازِن, a question mark
   2 مَخازِن (Rafiq) · "storehouses: where you keep the grain, the oil, the goods": a sack, a jar and a crate drop into the arches

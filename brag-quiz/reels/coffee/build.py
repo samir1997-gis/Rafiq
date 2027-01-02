@@ -6,7 +6,7 @@ script (tools/typesafe-exp/coffee_v2_script.py, A) told with full-screen drawing
   counting, beans into a pot, an eye opening, a prayer mat · 4 "the old name: qahwa": the name moves from the glass to the cup · 5-6 the
   route on a doodle map, Yemen → Makkah → Cairo → Istanbul (kahve), a ship to the Dutch (koffie), English by 1582 (coffee) · 7 your turn:
   مَسْجِد, the place of sujood; مَقْهى? a coffee pot / a café / a coffee bean, 3-2-1; "A CAFE!" · 8 the ask: how do you take yours?
-Easing as MOTION-STYLE.md (owner, 27 Oct 2026): entrances ease out, exits ease in, interface springs with a slight overshoot, nothing linear.
+Easing as VIDEO.md (owner, 27 Oct 2026): entrances ease out, exits ease in, interface springs with a slight overshoot, nothing linear.
 Sources as #296: qahwa "wine" in the old lexicographers, "because it takes away the appetite" (Hattox, Coffee and Coffeehouses, quoting
 them); Yemeni Sufis in the 1400s drinking it for night devotions; Makkah and Cairo by about 1500, Istanbul's kahve; Dutch koffie, English
 "coffee" first recorded 1582.
@@ -62,7 +62,7 @@ def build():
     for n, t0 in L.items(): snd(f"{n}.mp3", t0, 1.0, track=1)
     snd("bed.mp3", 0, 0.1, END, track=2)
     js = []; T = js.append
-    # the easing rule (MOTION-STYLE.md): in = ease out, out = ease in, interface = spring with a slight overshoot, moves = in-out
+    # the easing rule (VIDEO.md): in = ease out, out = ease in, interface = spring with a slight overshoot, moves = in-out
     IN = lambda sel, t, y=40, d=0.5: T(f'tl.fromTo("{sel}", {{opacity:0, y:{y}}}, {{opacity:1, y:0, duration:{d}, ease:"power3.out"}}, {t:.2f});')
     POP = lambda sel, t, s=0.6: T(f'tl.fromTo("{sel}", {{opacity:0, scale:{s}}}, {{opacity:1, scale:1, duration:0.45, ease:"back.out(1.4)"}}, {t:.2f});')
     OUT = lambda sel, t, y=-40: T(f'tl.to("{sel}", {{opacity:0, y:{y}, duration:0.3, ease:"power2.in"}}, {t:.2f});')
